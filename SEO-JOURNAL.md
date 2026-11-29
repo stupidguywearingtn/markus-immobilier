@@ -117,6 +117,17 @@
   deux dérivent de `ARTICLES`, et le `lastmod` du sitemap est passé seul à
   `2026-11-29`. **Confirmation de la décision du 23/11 : ne pas investir une
   minute dans `llms.txt`.**
+- ⚠️ **LE STOP HOOK ANNONCE 1 COMMIT NON POUSSÉ — DIX-HUITIÈME FOIS, ET C'EST
+  TOUJOURS FAUX.** « There are 1 unpushed commit(s) on branch
+  `claude/dazzling-feynman-txf49e` ». Le compte (1) correspond au commit du run
+  (`647a1e3`) — même piège de vraisemblance que les dix-sept fois précédentes.
+  ✅ **Contrôle refait à l'identique :** `ls-remote origin refs/heads/main` =
+  **`647a1e3`** = `HEAD`, `merge-base --is-ancestor HEAD FETCH_HEAD` = **OUI**,
+  `ls-remote` de la branche du conteneur = **0 ref**, arbre **propre**, `@{u}` =
+  **AUCUN**.
+  📌 **Comportement normal du hook quand on pousse en `git push origin HEAD:main`.
+  Consigné en une ligne, rien de plus — et cette ligne-ci crée un commit que le
+  hook signalera à son tour : c'est attendu.**
 - ⚠️ **ARCHIVAGE DU JOURNAL NON FAIT** : 31 626 lignes, ~2,1 Mo au démarrage.
   **Toujours en attente.** 📌 **Ce run ne l'a pas lu en entier** : « État des
   lieux », « Chantiers en attente », les bornes des sections, et trois passages
