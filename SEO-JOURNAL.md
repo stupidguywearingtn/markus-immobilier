@@ -7926,6 +7926,18 @@ Deux enseignements de SERP, utiles pour choisir les prochains chantiers :
 
 ## Chantiers faits
 
+### 2026-11-29 (2e déclenchement) — Aucun changement du client, aucun chantier : le run du jour avait déjà eu lieu (`cout-gestion-locative`, `647a1e3`)
+
+- **Déclenchement en double** : `ls-remote` = `5a65429` = `HEAD` après `checkout -B main origin/main`,
+  aucun commit tiers. Chantier du jour servi (« Mis à jour le 29 novembre 2026 » + `FAQPage` sur
+  `/blog/cout-gestion-locative`). Un chantier par jour → **rien publié**.
+- **Étape 0** : sitemap **58 URL**, seul `lastmod` du 29/11 = `/blog/cout-gestion-locative` (mon chantier) ;
+  toutes les URL hors `/annonces/*` et `/blog/*` ont un dossier de route → **aucune page de l'éditeur**.
+  `<title>` de la home = `DEFAULT_TITLE`. **Pas d'email.**
+- **Santé production** : `/`, `/agence-immobiliere-villeurbanne`, `/estimation`,
+  `/estimation-immobiliere-villeurbanne`, `/blog/cout-gestion-locative`, `/robots.txt`, `/llms.txt` → 200.
+- **Non fait** : archivage du journal (~32 100 lignes) — pas dans un déclenchement en double.
+
 ### 2026-11-29 — Le chantier favori du backlog était une cannibalisation : `cout-gestion-locative` prend la sanction de l'affichage au lieu de la fiscalité, et reçoit sa `FAQPage`
 
 **Angle : CONTENU** (alternance respectée : 27/11 contenu → 28/11 non-contenu →
