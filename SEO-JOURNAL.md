@@ -14,6 +14,115 @@
 
 *(mis à jour à chaque run, à partir de mesures réelles — pas de recopie de notes)*
 
+**Au 2026-11-29 (dimanche)**
+
+- ✅ **LE RUN A EU LIEU, IMMÉDIATEMENT APRÈS CELUI DU 28/11.** Aucun manque
+  depuis le 18/11. **Deux manques en 93 jours** (05/11 et 18/11).
+- ✅ **AUCUN ÉCART DE `main`, CONTRÔLE FAIT AVANT TOUT `fetch`.** `HEAD` de
+  départ = **`c39e93f`**, `git ls-remote origin refs/heads/main` = **`c39e93f`** :
+  identiques. **Aucun commit tiers.** Recontrôlé identique avant le commit.
+- ⚠️ **Conteneur démarré sur `claude/dazzling-feynman-txf49e`**, pas sur `main`.
+  **Vingt-huitième constat consécutif**, nom différent chaque fois.
+- ⚠️ **`node_modules` absent au démarrage** — `npm ci` avant tout contrôle.
+  **Soixante-troisième constat identique** (21/09 → 29/11).
+- ⚠️ **Auteur Git du conteneur = `Claude <noreply@anthropic.com>` au démarrage.**
+  Reconfiguré en `Yanis Ouammou` avant le commit. **Quarante-sixième confirmation.**
+- ✅ **LE CHANTIER DU 28/11 EST CONFIRMÉ EN PRODUCTION, 5 LIENS SUR 5**, contrôle
+  d'usage fait en premier comme le backlog le demandait. Les trois chaînes
+  témoins sont servies (« Ces durées, nous les avons reprises une par une » sur
+  `/blog/vendre-appartement-lyon-etapes`, « Ce tableau ne porte pas l'impôt sur
+  les loyers » sur `/blog/rentabilite-locative-lyon`, « la dernière des sept
+  étapes » sur `/blog/compromis-de-vente-delais`) et **le contrôle qui comptait
+  vraiment est positif : `/blog/lmnp-location-meublee` reçoit bien ses DEUX
+  liens entrants**, depuis `rentabilite-locative-lyon` et depuis
+  `preavis-depot-garantie-location-villeurbanne`. **L'orphelin est clos en
+  production.** 📌 **Le chantier du 28/11 est clos : ne pas le rouvrir.**
+
+- 🔴 **LE *CORE UPDATE* DE DÉCEMBRE TOURNE TOUJOURS — J+5.** Relevé comme les
+  quatre veilles sur la **source primaire** (historique « Ranking » du tableau
+  de bord d'état de Google Search), **dé-balisé depuis le HTML brut** :
+  « December 2026 core update », **24 Nov 2026**, colonne « Duration » =
+  **« Information »** ; « November 2026 core update », 10 Nov 2026,
+  **« 13 days, 20 hours »** (close le 24/11).
+  ⛔ **Donc rien de ce qui est mesuré aujourd'hui n'est interprétable**, et
+  ⛔ **toujours aucune prédiction de date de fin** : le seul signal reste
+  l'apparition d'une durée. **Le contrôle a coûté une ligne de `curl`.**
+
+- 🟡 **SERP DE SUJET DU JOUR, MESURÉE AVANT D'ÉCRIRE — SITE ABSENT, ET AUCUN
+  ACTEUR LOCAL SUR 16 RÉSULTATS.** Requête :
+  « frais de gestion locative déductibles micro-foncier ou régime réel vaut-il
+  le coup ». **16 résultats, site absent** — `assemblee-nationale` (×5 PDF de
+  questions écrites), `pap.fr` (×3), `legifiscal.fr` (×2), `socic.fr`,
+  `bailfacile.fr`, `etreproprio.com`, `empruntis.com`, `e-immobilier.credit-agricole.fr`.
+  📌 **Zéro agence, zéro acteur lyonnais ou villeurbannais.** Tous publient la
+  même règle générique des 30 % **sans jamais la chiffrer sur un loyer réel**.
+  ⚠️ **Mesurée à J+5 d'un core update : relevé, pas conclu. Remesure : 13/12.**
+  ⛔ **MAIS CETTE SERP N'A PAS SERVI DE CIBLE AU CHANTIER — voir ci-dessous,
+  c'est la découverte du jour.**
+
+- 🔴 🆕 **LA DÉCOUVERTE DU JOUR EST UN ÉVITEMENT, ET IL FAUT LE LIRE AVANT TOUT :
+  LE CHANTIER FAVORI DU BACKLOG ÉTAIT UNE CANNIBALISATION.** Le backlog désignait
+  « donner une FAQ à `cout-gestion-locative` » comme favori, et l'angle naturel
+  trouvé en mesurant était la déductibilité (l'article affirme en introduction
+  « Ces frais sont en partie déductibles de vos revenus fonciers » et ne la
+  développe nulle part). ⛔ **Un `grep` de `micro-foncier` sur le dépôt, fait
+  AVANT d'écrire, a montré que `/gestion-locative` publie déjà TOUT cet angle** :
+  seuil de 15 000 €, abattement de 30 %, abattement en euros, tableau du coût
+  net par tranche marginale, seuil de bascule à ~86 m², CGI art. 31 I-1°-e et
+  BOI-RFPI-BASE-20-10 § 20 et § 60. **Et `/faire-gerer` porte déjà la FAQ
+  « Les honoraires de gestion locative sont-ils déductibles des impôts ? ».**
+  📌 **Le chantier a donc été réorienté sur le territoire PROPRE de l'article
+  (l'affichage et la comparabilité du barème), et la recherche fiscale du
+  matin — BOFiP, CGI art. 31 et 32 lus à la source — a été JETÉE plutôt que
+  publiée.** ⚠️ **Règle à retenir : le `grep` d'anti-cannibalisation vient
+  AVANT la recherche documentaire, pas après. Il aurait économisé une heure.**
+
+- 🔴 🆕 **ET IL A TROUVÉ UNE CONTRADICTION INTERNE AU SITE, SUR UN POINT
+  FISCAL.** `cout-gestion-locative` affirmait sans condition « Ces frais sont en
+  partie déductibles de vos revenus fonciers », **quand la page canonique du
+  sujet, `/gestion-locative`, répond mot pour mot « Non, pas automatiquement —
+  et c'est l'inverse de ce qu'affirment la plupart des pages sur le sujet »** et
+  démontre qu'au micro-foncier aucune charge ne se déduit. **Deux pages du même
+  site, deux réponses opposées à la même question.** ✅ **Corrigé ce jour** :
+  la phrase devient conditionnelle et renvoie à la page canonique.
+
+- 🟢 🔴 **CHANTIER DU JOUR — CONTENU, conformément à l'alternance (27/11 contenu
+  → 28/11 non-contenu → 29/11 contenu) : `cout-gestion-locative` reçoit la
+  FAQPage qui lui manquait ET la sanction de l'affichage des honoraires, que le
+  site ne publiait nulle part.**
+- ✅ **L'APPORT, ET IL EST SOURCÉ SUR TEXTE PRIMAIRE** : la chaîne
+  **code de la consommation art. L112-1 → arrêté du 10 janvier 2017 → art.
+  L131-5**, qui plafonne l'amende administrative à **3 000 € pour une personne
+  physique et 15 000 € pour une personne morale**. L131-5 vise expressément
+  « tout manquement aux dispositions de l'article L. 112-1 […] ainsi qu'aux
+  dispositions des arrêtés pris pour son application ». **Aucune des 16 pages de
+  la SERP du jour ne la cite, et le site ne la portait pas.**
+- ✅ **ET UNE NUANCE QUE PERSONNE N'ÉCRIT** : le III de l'article 2 de l'arrêté
+  admet des **tranches de prix cumulatives** — un palier n'est donc **pas** une
+  fourchette. **La phrase sur les fourchettes reste attribuée à l'ANIL, jamais
+  à l'arrêté** (consigne du 13/11, respectée).
+- ✅ **FAQPage de 5 questions, toutes disjointes des FAQ de `/honoraires`, de
+  `/faire-gerer` et de `/gestion-locative`** — vérifié question par question
+  avant d'écrire. **Il ne reste donc plus qu'UN article sans `FAQPage` :
+  `capacite-emprunt-immobilier`, qui est bloqué pour une autre raison.**
+- ✅ **MESURES APRÈS** : `/blog/cout-gestion-locative` passe de **1 023 à 1 989
+  mots rendus**, de **4 à 5 H2** (tous en questions), de **0 à 1 `FAQPage`**.
+  **Parité visible ↔ JSON-LD vérifiée par programme sur les 5 questions ET les
+  5 réponses : OK.** `tsc --noEmit` = 0, `eslint lib/blog.ts` = 0, `next build`
+  = OK. **390 px : `scrollWidth - clientWidth` de la page = 0.** Le seul
+  débordement interne relevé est le `btn-cta` à 42 px, **et il est ANTÉRIEUR** :
+  le même contrôle sur `mandat-simple-ou-exclusif`, page non touchée, le rend à
+  38 px. **Ce n'est pas une régression, c'est le gabarit.**
+- ✅ **`llms.txt` ET `sitemap.xml` N'ONT DEMANDÉ AUCUNE INTERVENTION** : tous
+  deux dérivent de `ARTICLES`, et le `lastmod` du sitemap est passé seul à
+  `2026-11-29`. **Confirmation de la décision du 23/11 : ne pas investir une
+  minute dans `llms.txt`.**
+- ⚠️ **ARCHIVAGE DU JOURNAL NON FAIT** : 31 626 lignes, ~2,1 Mo au démarrage.
+  **Toujours en attente.** 📌 **Ce run ne l'a pas lu en entier** : « État des
+  lieux », « Chantiers en attente », les bornes des sections, et trois passages
+  retrouvés par `grep` ciblé (la voie `codes.droit.org`, les faits du 13/11 sur
+  l'arrêté, la leçon du 23/11 sur la nature des SERP).
+
 **Au 2026-11-28 (samedi)**
 
 - ✅ **LE RUN A EU LIEU, IMMÉDIATEMENT APRÈS CELUI DU 27/11.** Aucun manque
@@ -7806,6 +7915,89 @@ Deux enseignements de SERP, utiles pour choisir les prochains chantiers :
 
 ## Chantiers faits
 
+### 2026-11-29 — Le chantier favori du backlog était une cannibalisation : `cout-gestion-locative` prend la sanction de l'affichage au lieu de la fiscalité, et reçoit sa `FAQPage`
+
+**Angle : CONTENU** (alternance respectée : 27/11 contenu → 28/11 non-contenu →
+29/11 contenu).
+
+**Ce qui était prévu, et pourquoi ça ne s'est pas fait.** Le backlog désignait
+« donner une FAQ à `cout-gestion-locative` » comme favori. En mesurant, l'angle
+qui s'imposait était la **déductibilité** : l'introduction de l'article affirme
+« Ces frais sont en partie déductibles de vos revenus fonciers » et ne développe
+jamais. La recherche documentaire a été faite à la source primaire — BOFiP
+**BOI-RFPI-BASE-20-10** (§ 60, § 70, § 220 à 260), **CGI art. 31 I-1°-e** et
+**art. 32** lus sur le payload XML de `codes.droit.org` — et elle donnait de la
+matière : le forfait de 20 € par local qui s'ajoute aux honoraires réels et ne
+peut pas être dépassé, l'exclusion des frais d'acquisition ou de cession, les
+honoraires de syndic qui passent par la provision pour charges. **Tout cela a
+été jeté.** Le `grep` de `micro-foncier` sur le dépôt, fait avant d'écrire, a
+montré que `/gestion-locative` publie déjà le seuil de 15 000 €, l'abattement de
+30 %, le tableau du coût net par tranche marginale, le seuil de bascule à ~86 m²
+et les mêmes références CGI/BOFiP, et que `/faire-gerer` porte déjà la FAQ
+« Les honoraires de gestion locative sont-ils déductibles des impôts ? ».
+⛔ **Écrire cet angle ici aurait été une cannibalisation frontale, contraire à
+l'arbitrage demandé par le client le 29/10 (« une seule page par mot-clé ») et à
+la répartition des rôles écrite en tête de `app/gestion-locative/page.tsx`.**
+
+**Ce qui a été fait à la place — le territoire propre de l'article.**
+
+1. **La contradiction interne a été levée.** L'introduction affirmait sans
+   condition que les frais sont « en partie déductibles » ; `/gestion-locative`
+   répond « Non, pas automatiquement ». La phrase devient : la déductibilité
+   « ne dépend pas de l'agence mais de votre régime d'imposition : elle n'existe
+   qu'au régime réel, et pas au micro-foncier », avec renvoi à la page
+   canonique. **Une page du site cesse de contredire une autre.**
+
+2. **Un H2 neuf, sourcé sur texte primaire, sur une question que personne de la
+   SERP ne traite : « Que risque une agence qui n'affiche pas son barème de
+   gestion ? »** Réponse en tête : **amende administrative plafonnée à 3 000 €
+   (personne physique) / 15 000 € (personne morale)**. La chaîne est écrite en
+   trois textes : **art. L112-1** du code de la consommation (obligation
+   d'information sur les prix, « selon des modalités fixées par arrêtés du
+   ministre chargé de l'économie »), **arrêté du 10 janvier 2017** qui fixe ces
+   modalités pour l'immobilier et dont l'article 2 vise expressément la gestion
+   immobilière, **art. L131-5** qui punit « tout manquement aux dispositions de
+   l'article L. 112-1 […] ainsi qu'aux dispositions des arrêtés pris pour son
+   application ». Puis la conséquence pratique (demander un barème n'est pas
+   demander une faveur), puis la nuance **tranches ≠ fourchette** (III de
+   l'article 2), puis le paragraphe de sources daté.
+
+3. **La `FAQPage` manquante, 5 questions**, toutes vérifiées disjointes des FAQ
+   de `/honoraires`, `/faire-gerer` et `/gestion-locative` : la sanction ;
+   « entre 6 et 8 % » n'est pas un barème ; comment départager deux agences à
+   6 % ; l'assiette (loyer ou encaissements) ; un barème envoyé par e-mail ne
+   remplace pas la publication.
+
+4. **`updated` → `2026-11-29`**, visible dans le hero (« Mis à jour le
+   29 novembre 2026 »).
+
+5. **Note de provenance ajoutée à l'en-tête de `lib/blog.ts`**, selon la
+   convention du fichier : sources et dates de lecture, partage des rôles à
+   respecter (rien de fiscal ici), nuance tranches/fourchette à ne pas écraser,
+   et **l'avertissement de ne pas confondre les deux amendes 3 000 € / 15 000 €
+   du corpus** — celle-ci (L131-5 code conso, affichage des prix) et celle de
+   `vendre-appartement-lyon-etapes` (L126-33 II du CCH, mentions DPE de
+   l'annonce). Même montant, base légale et manquement différents.
+
+**Mesures avant → après** : 1 023 → **1 989 mots rendus** ; 4 → **5 H2**, tous
+en questions ; 0 → **1 `FAQPage`** de 5 questions. **Parité visible ↔ JSON-LD
+contrôlée par programme sur les 5 questions et les 5 réponses : OK.**
+`tsc --noEmit` = 0 · `eslint lib/blog.ts` = 0 · `next build` = OK ·
+390 px : débordement horizontal de page = **0**.
+
+**Ce que j'ai décidé de NE PAS faire, et pourquoi :**
+- ⛔ **Ne pas publier la recherche fiscale du matin** (forfait de 20 € par local,
+  exclusion des frais d'acquisition, syndic par la provision). **Cannibalisation
+  de `/gestion-locative` et de `/faire-gerer`.** → **reversée au backlog**, à
+  placer sur la page qui en est propriétaire si elle le mérite.
+- ⛔ **Ne pas publier le numéro de ligne « 221 » du formulaire 2044**, que le
+  résumé du moteur avance : **non vérifié sur source officielle**, et le résumé
+  lui-même le signale.
+- ⛔ **Ne pas toucher aux paragraphes existants** sur la négociabilité : ils sont
+  justes, sourcés le 13/11, et le run du jour n'ajoute que des blocs neufs.
+- ⛔ **Ne pas réécrire `capacite-emprunt-immobilier`** pour « finir » les
+  `FAQPage` : il reste bloqué sur son 35 % / 25 ans non lu à la source.
+
 ### 2026-11-28 (2e déclenchement, 06h42 UTC) — Aucun changement du client, aucun chantier : le run du jour avait déjà eu lieu (maillage des orphelins, `08c43c2`)
 
 - **Déclenchement en double** : `ls-remote` = `e98e2d3` = `HEAD` après `checkout -B main origin/main`,
@@ -14251,6 +14443,182 @@ local sur 2022. Contrôle de routine, pas de temps de chantier (règle du 28/09)
 
 Par ordre d'impact estimé. **Alterner les angles** — ne pas refaire deux jours
 de suite un chantier « contenu blog ».
+
+**Angle du dernier run : CONTENU — `cout-gestion-locative` prend la sanction de
+l'affichage des honoraires et reçoit sa `FAQPage`** (29/11 : 1 023 → **1 989
+mots rendus**, 4 → **5 H2** tous en questions, **`FAQPage` de 5 questions**
+créée ; l'apport est la chaîne **code de la consommation L112-1 → arrêté du
+10 janvier 2017 → L131-5**, amende administrative de **3 000 € / 15 000 €**, que
+le site ne publiait nulle part et qu'aucun des 16 résultats de la SERP du jour
+ne cite ; **une contradiction interne au site a été levée au passage** —
+l'introduction affirmait une déductibilité que `/gestion-locative` nie).
+
+→ 🔴 **L'ANGLE DU PROCHAIN RUN (30/11, lundi) DOIT ÊTRE DU NON-CONTENU**
+(alternance : 27/11 contenu → 28/11 non-contenu → **29/11 contenu**).
+🔴 **ET LA VEILLE DU LUNDI EST DUE LE 30/11 — À FAIRE AVANT DE CHOISIR LE
+CHANTIER** (étape 5 : état de l'art AI Overviews / ChatGPT / Perplexity,
+nouveaux types de données structurées, changements d'algorithme, sources
+sérieuses et récentes uniquement).
+
+🔴 🆕 **LA LEÇON DU 29/11, À APPLIQUER DÈS DEMAIN : LE `grep` D'ANTI-
+CANNIBALISATION VIENT AVANT LA RECHERCHE DOCUMENTAIRE, PAS APRÈS.** Le chantier
+favori du backlog était une cannibalisation de `/gestion-locative`, et une heure
+de lecture du BOFiP et du CGI a été jetée parce que le contrôle a été fait trop
+tard. **Avant d'ouvrir une source : `grep -rn "<mot-clé du sujet>" --include=*.ts
+--include=*.tsx .` et lire les FAQ des pages voisines.** C'est trente secondes.
+
+🟡 **CONTRÔLE D'USAGE DÛ AU DÉMARRAGE DU 30/11, ET IL COÛTE UNE MINUTE** :
+vérifier que le chantier du 29/11 est servi en production.
+⚠️ **Suivre les redirections (`curl -sL`)** : le domaine sans `www` répond 308.
+**Chaînes qui n'existaient pas avant ce run**, sur `/blog/cout-gestion-locative` :
+« Que risque une agence qui n'affiche pas son barème de gestion »,
+« Un barème peut en revanche comporter des paliers » et
+« ne dépend pas de l'agence mais de votre régime d'imposition ».
+📌 **Et le contrôle qui compte : la page doit désormais servir un `FAQPage`**
+(`grep -c FAQPage` ≥ 1 — il rendait **0** avant ce run), **avec 5 questions**.
+📌 **Le `<title>` et la `metaDescription` n'ont PAS changé** : ne pas les
+chercher différents.
+
+🔴 **À LIRE AVANT TOUTE CONCLUSION SUR UNE POSITION : LE « DECEMBER 2026 CORE
+UPDATE », DÉMARRÉ LE 24/11, TOURNAIT TOUJOURS LE 29/11 (J+5).** Relevé sur le
+tableau de bord d'état de Google Search, dé-balisé depuis le HTML brut. La mise
+à jour de novembre est close (13 j 20 h). ⛔ **Relever à l'échéance, ne pas
+conclure.** ⛔ **Ne pas prédire de date de fin** (11 j 21 h à 45 j sur les
+41 entrées du tableau) : **le seul signal est l'apparition d'une durée.**
+📌 **À recontrôler chaque jour, c'est une ligne de `curl`.**
+
+🟢 **CANDIDATS NON-CONTENU POUR LE 30/11, par ordre d'impact :**
+  1. 🔴 **FAIRE LIER `vendre-appartement-lyon-etapes` PAR `app/vendre/page.tsx`.**
+     **Relevé du 28/11 : la page de destination du parcours vendeur lie neuf
+     articles de blog et PAS la chronologie d'une vente**, alors que c'est
+     l'article qui porte les sept étapes. **Aucune page de site ne lie encore
+     cet article.** ⚠️ **C'est une retouche de `.tsx` avec de la prose en JSX** :
+     écrire une phrase, ne pas réancrer de texte existant, recontrôler en 390 px.
+     📌 **Faire le n°4 dans le même passage, c'est le même fichier.**
+  2. 🟢 **ÉTENDRE L'AUDIT DU 28/11 AUX PAGES HORS BLOG** — `/annonces`,
+     `/equipe`, `/honoraires`, `/faire-gerer`, les quatre pages de quartier.
+     **Le relevé du 28/11 n'a compté les liens entrants que des 30 articles.**
+     📌 **Le script existe (`iles.py`), il suffit d'élargir la liste des cibles.**
+  3. 🆕 🟡 **FAIRE LIER LE NOUVEAU H2 DEPUIS `/honoraires`.** La page `/honoraires`
+     lie déjà `cout-gestion-locative`, mais sa FAQ « Pourquoi une agence
+     doit-elle afficher son barème ? » **ne dit pas ce que risque celle qui ne
+     l'affiche pas**, alors que la réponse est maintenant publiée à un clic.
+     ⚠️ **Écrire une phrase neuve, ne pas réancrer.**
+  4. 🟡 **ALIGNER `app/vendre/page.tsx` SUR LA FORMULATION DES 1° ET 2°.**
+     Levée d'ambiguïté, pas correction d'erreur.
+  5. 🟡 **CHERCHER D'AUTRES PAIRES DE PAGES QUI TRAITENT LE MÊME MOMENT SANS SE
+     CITER.** Recette dans « Techniques apprises » du 24/11. ⚠️ **Ne poser un
+     lien que si le relevé donne 0 occurrence croisée.**
+  6. 🟡 **TRANCHER L'HYPOTHÈSE DU 19/11 SUR `vendre-sans-agence`** (sanction
+     attachée à la remise de l'état des risques en première visite). **Une
+     lecture du V de `L125-5` alinéa par alinéa suffit.** 🆕 📌 **ET LA VOIE EST
+     PLUS SÛRE QU'HIER** : `codes.droit.org` a été éprouvé une troisième fois le
+     29/11, sur le **code de la consommation** cette fois. ⚠️ **Trois pages
+     dépendent de cette lecture.**
+  7. 🟡 **DONNER AUX FICHES D'ANNONCE UN LIEN VERS LEUR PAGE DE QUARTIER.**
+     Écarté le 22/11. 📌 **Ne l'ouvrir qu'en écrivant une phrase inconditionnelle.**
+  8. 🟢 **AUDITER LES AUTRES TEXTES PORTÉS PAR DU CODE ET RENDUS PAR UN BLOC DE
+     L'ÉDITEUR** (leçon du 11/11).
+  9. 🟡 **RELANCER `justice.fr`** (maintenance les 31/10 et 02/11, **vingt-huit
+     runs** sans recontrôle). **Contrôle à deux temps obligatoire.**
+ 10. 🟢 **VÉRIFIER QUE L'INSTITUTION DU DPU N'A PAS BOUGÉ DEPUIS LE 13/05/2019.**
+ 11. 🟢 **CORRIGER `lib/page-builder/definitions.tsx`** (« une vente plus
+     rapide ») — **0 occurrence en production**, donc **jour creux uniquement.**
+ 12. 🟢 **CORRIGER LES DEUX `<a>` INTERNES DE `/mentions-legales`.** **Jour creux.**
+ 13. 🟡 **ARCHIVER LE JOURNAL.** **31 626 lignes, ~2,1 Mo au démarrage du 29/11.**
+     ⚠️ **Ne jamais archiver « État des lieux » ni « Chantiers en attente ».**
+ 14. ⛔ **L'AUDIT DES ORPHELINS ET DES ÎLOTS DU BLOG EST FAIT (28/11), ET
+     CONFIRMÉ EN PRODUCTION LE 29/11 : 0 ORPHELIN, 0 ÎLOT. NE PAS LE ROUVRIR.**
+     📌 **La règle reste : tout article neuf reçoit le jour même un lien entrant
+     depuis une page à fort degré entrant, et le contrôle porte sur le DEGRÉ
+     ENTRANT de chaque source, pas sur le nombre de liens.**
+ 15. ⛔ **LE `HowTo.name` EST FAIT (26/11) SUR LES 13 ARTICLES À BLOC `steps`.**
+ 16. ⛔ **LES TABLEAUX QUI DÉFILENT À 390 px NE SONT PAS UN DÉFAUT** tant que le
+     défilement interne vaut **130-132 px** (plancher `min-w-[480px]` du
+     gabarit, reconfirmé le 29/11 sur `mandat-simple-ou-exclusif`).
+     🆕 **ET LE `btn-cta` DÉBORDE DE 38 À 42 px SUR TOUTES LES PAGES D'ARTICLE :
+     c'est le gabarit, pas une régression.** Constaté le 29/11 sur une page
+     touchée (42 px) et une page non touchée (38 px). **Ne pas le « corriger ».**
+ 17. ⛔ **NE PLUS CHERCHER DE TROU DANS LE BALISAGE D'ÉTABLISSEMENT.** Fermée (20/11).
+ 18. ⛔ **LE MAILLAGE DES FICHES (22/11) ET CELUI DES QUARTIERS (24/11) SONT CLOS.**
+
+🟢 **CANDIDATS CONTENU POUR LE RUN D'APRÈS (01/12), par ordre d'impact :**
+  1. 🔴 **`mandat-simple-ou-exclusif` MÉRITE D'ÊTRE ROUVERT** : `salengro-immo.fr`
+     a occupé le créneau local (SERP du 22/11). **2 315 mots rendus** — pas un
+     article faible, un article **concurrencé**. ⚠️ **Lire la page de Salengro
+     avant d'écrire.** 📌 **C'est désormais le favori : le chantier
+     `cout-gestion-locative` est clos.**
+  2. 🆕 🟡 **LA MATIÈRE FISCALE LUE LE 29/11 EST EN RÉSERVE, MAIS PAS POUR LE
+     BLOG : ELLE APPARTIENT À `/gestion-locative` OU À `/faire-gerer`.**
+     Trois points sourcés, lus à la source primaire le 29/11 et **non publiés** :
+     (a) **le forfait de 20 € par local du `e` de l'art. 31 I-1° s'AJOUTE aux
+     honoraires réels et ne peut pas être dépassé**, même si les « autres frais
+     de gestion » réels sont supérieurs (BOI-RFPI-BASE-20-10 § 240), et « par
+     local » s'entend du bien **et de ses dépendances louées au même locataire,
+     même sous plusieurs baux** ; (b) **les frais versés à un tiers pour
+     l'ACQUISITION ou la CESSION du bien loué ne sont pas déductibles** des
+     revenus fonciers (§ 70) — donc les honoraires de transaction ne le sont
+     pas, ce que le site ne dit nulle part ; (c) **les honoraires de syndic ne
+     se déduisent pas directement** mais par la provision pour charges de
+     copropriété, avec régularisation l'année suivante (§ 250, et `a quater` de
+     l'art. 31 I-1°). ⚠️ **Ne JAMAIS écrire cela sur `cout-gestion-locative` :
+     c'est la cannibalisation évitée le 29/11.** ⚠️ **Et vérifier avant d'écrire
+     que `/gestion-locative` ne le porte pas déjà.**
+  3. 🟡 **LA SERP « estimation immobilière Villeurbanne » DÉSIGNE UN CRÉNEAU** :
+     8 des 9 résultats sont des outils ou des pages de prix, **et leurs chiffres
+     divergent** (3 641 / 3 849 / 4 017 / « environ 3 800 » €/m²). ⚠️ **À mesurer
+     avant d'écrire, et ⛔ sans jamais toucher à l'outil d'estimation.**
+  4. 🟡 **SI `compromis-de-vente-delais` EST ROUVERT, L'APPORT EST DÉJÀ
+     IDENTIFIÉ, ET CE N'EST PAS UN CHIFFRE** : les « 30 jours / un mois
+     minimum », les « 45 à 60 jours » et les « 3 mois » lus le 26/11 **ne
+     portent pas sur le même objet**. **Écrire la distinction, pas une
+     quatrième durée.** ⚠️ **Réécrit le 12/11, phrase ajoutée le 28/11.**
+  5. 🟡 **LE SUJET DU PRORATA EST MESURÉ DEUX FOIS SANS RÉPONSE LOCALE**
+     (`taxe-fonciere-vente-qui-paie`). **Remesurer le 08/12 AVANT de décider.**
+  6. 🟡 **LA FAMILLE DU MEUBLÉ EST OUVERTE, ET ELLE EST VIDE SUR LE SITE.**
+     « bail mobilité », « colocation meublée Villeurbanne », « louer à un
+     étudiant Villeurbanne ». 📌 **`lmnp-location-meublee` est la seule page du
+     site à écrire « LMNP » et « micro-BIC ».** ⚠️ **Triple contrôle du 03/11.**
+  7. 🟡 **LA FAMILLE « ZÉRO OCCURRENCE » À ROUVRIR** : `donation-partage`,
+     `SCI familiale`, `prêt à taux zéro`, `déficit foncier`, `copropriété en
+     difficulté`. ⚠️ **Triple contrôle du 03/11.**
+  8. 🆕 🟢 **LA DURÉE ET LA RÉSILIATION D'UN MANDAT DE GESTION LOCATIVE SONT À
+     ZÉRO SUR LE SITE.** Repéré le 29/11 en cherchant une 6ᵉ question de FAQ :
+     `/faire-gerer` publie la durée du mandat de SYNDIC, personne ne publie
+     celle du mandat de GESTION. ⚠️ **Exige une lecture du décret n° 72-678 à la
+     source avant d'écrire — ne rien affirmer de mémoire.**
+  9. ⛔ **`capacite-emprunt-immobilier` RESTE BLOQUÉ** (35 % / 25 ans non lus sur
+     un texte primaire) — **et c'est le DERNIER article sans `FAQPage`.**
+     🆕 📌 **La voie `codes.droit.org` pour le CODE DE LA CONSOMMATION est
+     désormais ÉPROUVÉE** (29/11, art. L112-1 et L131-5 extraits sans peine) :
+     **le blocage ne vient plus de l'accès au texte.** ⚠️ **Mais le 35 % et les
+     25 ans sont des normes HCSF, pas du code de la consommation : vérifier où
+     ils vivent réellement avant de rouvrir.**
+ 10. ⛔ **NE PAS RÉÉCRIRE** : `cout-gestion-locative` (29/11) → **13/12** ·
+     `vendre-vite-lyon` (27/11) → **11/12** ·
+     `vendre-appartement-lyon-etapes` (25/11) → **09/12** ·
+     `faire-offre-achat` (23/11) → **07/12** ·
+     `achat-immobilier-lyon-checklist` (21/11) → **05/12** ·
+     `questions-a-poser-visite` (19/11) → **03/12** ·
+     `lmnp-location-meublee` (16/11) → **30/11** ·
+     `prix-immobilier-villeurbanne-2026` → **03/12** ·
+     `preavis-depot-garantie-location-villeurbanne` et
+     `rentabilite-locative-lyon` (21/11) → **05/12**.
+     📌 **Rappel : un gel interdit la RÉÉCRITURE, pas l'ajout d'une phrase de
+     renvoi.**
+ 11. ⛔ **NE PAS ÉCRIRE SUR LES HONORAIRES** : le contenu existe, le manque était
+     de la visibilité. **Remesurer le 05/12.**
+
+📅 **ÉCHÉANCE AJOUTÉE LE 29/11** — la liste complète des SERP suivies est dans
+le bloc du 28/11, juste en dessous ; une seule entrée s'y ajoute :
+- 🆕 **SERP DE SUJET DU 29/11 (déductibilité / micro-foncier contre réel)** →
+  **13/12**. **Point zéro : site absent, 16 résultats, aucun acteur local.**
+  ⚠️ **Requête témoin d'un sujet que le blog NE TRAITE PAS et ne doit pas
+  traiter** (il appartient à `/gestion-locative`) : ce relevé mesure donc la
+  visibilité de la PAGE DE SITE, pas celle de l'article. **Ne pas en conclure
+  quoi que ce soit sur `cout-gestion-locative`.**
+
+---
 
 **Angle du dernier run : NON-CONTENU — l'audit des articles orphelins, et l'îlot
 de trois pages qu'il a révélé en plus** (28/11 : relevé par programme sur les
@@ -22734,6 +23102,62 @@ apparaissent recrawlées — ce qui, là encore, **demanderait Search Console**.
 
 ## Erreurs commises et corrigées
 
+**2026-11-29 — J'AI LU LE BOFiP ET LE CGI PENDANT UNE HEURE POUR UN ANGLE QUE LE
+SITE PUBLIAIT DÉJÀ, PARCE QUE J'AI FAIT LE CONTRÔLE D'ANTI-CANNIBALISATION
+APRÈS LA RECHERCHE AU LIEU DE LE FAIRE AVANT.** Le backlog désignait « donner
+une FAQ à `cout-gestion-locative` » ; l'angle évident était la déductibilité ;
+j'ai mesuré la SERP, lu BOI-RFPI-BASE-20-10 en entier, extrait les articles 31
+et 32 du CGI, calculé le seuil de bascule micro-foncier/réel sur le loyer médian
+villeurbannais (15 000 / (14,60 × 12) = **85,6 m²**) et l'écart à combler
+(**2 315 €** de charges autres que la gestion) — **puis** j'ai tapé
+`grep -rn "micro-foncier" --include=*.tsx .` et découvert que
+`app/gestion-locative/page.tsx` publie **exactement** ces chiffres depuis des
+semaines, seuil de ~86 m² compris, avec un tableau par tranche marginale que je
+n'avais pas.
+📌 **LA RÈGLE, ET ELLE COÛTE TRENTE SECONDES : avant d'ouvrir la moindre source
+sur un sujet, `grep` le mot-clé du sujet dans `app/` et `lib/`, et lire les
+questions des FAQ voisines.** C'est le même contrôle que la règle du 12/11
+(« vérifier avant d'écrire que le fait neuf en est un »), mais appliqué **au
+choix du sujet** et non à la phrase. ⚠️ **Le travail n'a pas été publié : il est
+en réserve dans « Chantiers en attente », candidat contenu n°2, explicitement
+fléché vers `/gestion-locative` ou `/faire-gerer` et INTERDIT sur le blog.**
+
+**2026-11-29 — J'AI FAILLI LAISSER CROIRE QUE NOTRE BARÈME DE TRANSACTION EST
+CUMULATIF, ET IL NE L'EST PAS. RATTRAPÉ À LA RELECTURE DU DIFF, AVANT LE
+COMMIT.** La phrase écrite d'abord disait que le III de l'article 2 de l'arrêté
+admet des tranches de prix « à condition d'indiquer clairement leur caractère
+cumulatif — **c'est ainsi que fonctionne notre barème de transaction**,
+dégressif par tranches ». ⛔ **Faux.** Le barème de `app/honoraires/page.tsx`
+applique **un seul taux à la totalité du prix selon la tranche** (2 000 € /
+5 000 € / 9 000 € / 6 % / 5 % / 4 % / 3,5 % / 3 %) : il n'est **pas** cumulatif,
+et c'est précisément pour ça qu'il produit un **effet de seuil**, déjà documenté
+sur Cyprian – Les Brosses. Un barème cumulatif n'a pas d'effet de seuil.
+✅ **Corrigé avant le commit** : la phrase énonce la règle de l'arrêté et ne
+prétend plus que notre barème l'illustre.
+📌 **La leçon : un exemple « maison » collé à une règle de droit est le pire
+endroit où se tromper, parce qu'il a l'air d'une preuve.** Quand une règle parle
+d'une propriété (ici le caractère cumulatif), **vérifier que notre objet a bien
+cette propriété avant de le donner en exemple** — ou ne pas le donner.
+⚠️ **Et la preuve était déjà dans le dépôt** : l'en-tête de `lib/blog.ts` parle
+de l'« effet de seuil de Cyprian – Les Brosses » depuis le 07/10.
+
+**2026-11-29 — UNE PAGE DU SITE CONTREDISAIT UNE AUTRE SUR UN POINT FISCAL, ET
+PERSONNE NE L'AVAIT VU EN TRENTE RUNS.** `cout-gestion-locative` affirmait, dans
+sa toute première phrase et sans aucune condition : « Ces frais sont en partie
+déductibles de vos revenus fonciers. » **La page canonique du sujet,
+`/gestion-locative`, répond à la même question : « Non, pas automatiquement — et
+c'est l'inverse de ce qu'affirment la plupart des pages sur le sujet »**, et
+démontre qu'au micro-foncier aucune charge réelle ne se déduit. **Et
+`/faire-gerer` tranche dans le même sens.** Deux pages, deux réponses opposées.
+✅ **Corrigé** : la phrase du blog devient conditionnelle (« elle n'existe qu'au
+régime réel, et pas au micro-foncier ») et renvoie à la page canonique.
+📌 **La leçon n'est pas « relire l'introduction » : c'est que la contradiction
+n'a été trouvée QUE parce que le contrôle d'anti-cannibalisation obligeait à
+lire la page voisine.** Le même contrôle rend donc deux services, pas un.
+⚠️ **Il reste à se demander combien d'autres affirmations d'introduction, dans
+les 30 articles, contredisent la page de site qui possède le sujet. Ce n'est PAS
+ouvert comme chantier aujourd'hui, faute de méthode de détection bon marché.**
+
 ### 2026-11-27 — `git checkout <fichier>` pour défaire une insertion a effacé tout le chantier du jour, et deux insertions par programme avant lui étaient déjà tombées à côté
 
 Trois erreurs enchaînées dans la même demi-heure, toutes rattrapées avant le
@@ -25859,6 +26283,62 @@ reste du diff n'est que de l'ajout.
 ---
 
 ## Techniques apprises
+
+**2026-11-29 — `codes.droit.org` SERT AUSSI LE CODE DE LA CONSOMMATION, ET LE
+BACKLOG ATTENDAIT CETTE CONFIRMATION DEPUIS LE 23/11.** Le candidat n°8 des
+chantiers contenu demandait depuis six runs de « tester `droit.org` pour le code
+de la consommation ». **C'est fait, et ça marche du premier coup** :
+
+```bash
+curl -sL -o conso.xml "https://codes.droit.org/payloads/Code%20de%20la%20consommation.xml"
+# racine : <code nom="Code de la consommation" id="LEGITEXT000006069565" lastup="2026-11-20">
+# 3,3 Mo. Même structure que le code civil et le CCH.
+```
+
+✅ **Troisième code éprouvé** (civil le 23/11, CCH le 25/11, consommation le
+29/11). **`lastup` = 2026-11-20**, soit neuf jours : utilisable.
+✅ **Le CGI passe aussi** (`Code%20g%C3%A9n%C3%A9ral%20des%20imp%C3%B4ts.xml`,
+8,1 Mo, `lastup` 2026-11-21) — **quatrième code**.
+⚠️ **ET LE PIÈGE DU 23/11 M'A REPRIS, SOUS UNE AUTRE FORME.** La regex
+`<article num="31"...>` ne trouve **rien** : dans ce payload, `num` n'est pas le
+premier attribut de la balise (`<article id="…" cid="…" num="31" etat="VIGUEUR"
+…>`). **Il faut écrire `<article\b[^>]*\bnum="31"[^>]*>(.*?)</article>`**, avec
+le `\b` devant `num` — sans lui, `num="31"` matche aussi `num="316"`.
+📌 **Le contrôle qui prouve l'extraction : l'article 32 du CGI (micro-foncier)
+fait 3 730 caractères et se termine par la phrase sur l'option irrévocable de
+trois ans. S'il en fait 50 000, l'extraction déborde sur l'article suivant.**
+⚠️ **`legifrance.gouv.fr` reste 403 aux deux outils**, reconfirmé le 29/11 sur
+`/codes/article_lc/…` ET sur `/loda/id/…` (la page d'accueil est servie à la
+place du texte).
+
+**2026-11-29 — UN BOUT DE DROIT QUI NE SE TROUVE PAS DANS LE TEXTE QU'ON LIT :
+LA SANCTION EST SOUVENT DANS UN AUTRE LIVRE DU MÊME CODE, ET C'EST POUR ÇA QUE
+PERSONNE NE LA PUBLIE.** L'arrêté du 10 janvier 2017 impose l'affichage des
+honoraires et **ne dit pas un mot de ce qu'on risque à ne pas l'afficher**.
+La sanction est dans le code de la consommation, **deux livres plus loin** :
+l'art. **L131-5** punit « tout manquement aux dispositions de l'article L. 112-1
+[…] ainsi qu'aux dispositions des **arrêtés pris pour son application** » d'une
+amende administrative de **3 000 € / 15 000 €**. **Le chaînage ne se voit que si
+l'on cherche la sanction ailleurs que dans le texte qui pose l'obligation.**
+📌 **Recette réutilisable : pour tout arrêté cité sur le site, chercher dans son
+code de rattachement l'article qui vise « les arrêtés pris pour son
+application ». C'est un contenu que les pages concurrentes n'ont jamais.**
+⚠️ **Le maillon « cet arrêté est bien pris pour l'application de L112-1 » ne
+s'invente pas : il est attesté par l'ANIL, analyse juridique n° 2017-08, qui
+donne les visas (art. L111-1 et L112-1 du code de la consommation).** Sans cette
+attestation, la chaîne est une déduction, pas un fait.
+⚠️ **ET LE CORPUS PORTE DÉSORMAIS DEUX AMENDES « 3 000 € / 15 000 € » SUR DES
+BASES DIFFÉRENTES** : celle-ci (L131-5 code conso, affichage des prix) et celle
+de `vendre-appartement-lyon-etapes` (L126-33 II du CCH, mentions DPE de
+l'annonce). **Ne jamais les « harmoniser » : même montant, manquement différent.**
+
+**2026-11-29 — UN RÉSUMÉ DE MOTEUR QUI SIGNALE LUI-MÊME CE QU'IL N'A PAS PU
+VÉRIFIER : ON NE REPUBLIE PAS CE BOUT-LÀ.** Le résumé de la SERP du jour donne
+le numéro de ligne du formulaire 2044 sur lequel déclarer les frais de gestion
+(« ligne 221 »), **puis écrit que ce numéro n'a pas pu être vérifié dans les
+textes officiels**. ✅ **Non publié.** 📌 **Même discipline que le 28/11 sur le
+« +7 % » du home staging : quand le moteur avoue une incertitude, cet aveu fait
+partie de la donnée. Le reprendre sans l'aveu, c'est fabriquer une certitude.**
 
 ### 2026-11-28 — Compter les liens entrants ne détecte pas un îlot : c'est le degré entrant de chaque SOURCE qu'il faut regarder
 

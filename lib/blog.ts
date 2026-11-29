@@ -435,6 +435,37 @@
  * ⚠️ TITRE CHANGÉ le 25/11/2026 (« Vendre son appartement à Lyon : les 7 étapes
  * clés (2026) » → titre local). Surveiller l'effet du changement de title
  * indexé.
+ *
+ * Depuis le 29/11/2026, « cout-gestion-locative » porte la SANCTION de
+ * l'affichage des honoraires, qui n'était publiée nulle part sur le site, et a
+ * reçu la FAQPage qui lui manquait (c'était, avec
+ * « capacite-emprunt-immobilier », l'un des 2 derniers articles sans FAQ).
+ * ⚠️ Provenance : code de la consommation, art. L112-1 (obligation
+ * d'information sur les prix, modalités fixées par arrêté) et art. L131-5
+ * (amende administrative : 3 000 € personne physique / 15 000 € personne
+ * morale pour un manquement à L112-1 OU aux arrêtés pris pour son
+ * application), lus le 29/11/2026 sur le payload XML de codes.droit.org
+ * (lastup 2026-11-20) — legifrance.gouv.fr rend toujours 403 à nos deux
+ * outils. Le chaînage arrêté du 10/01/2017 → L112-1 est attesté par l'ANIL,
+ * analyse juridique n° 2017-08 (à jour au 20/03/2017), qui donne les visas de
+ * l'arrêté (art. L111-1 et L112-1 du code de la consommation).
+ * ⚠️ NE PAS CONFONDRE AVEC L'AUTRE AMENDE 3 000 € / 15 000 € DU CORPUS :
+ * celle de « vendre-appartement-lyon-etapes » est le II de l'art. L126-33 du
+ * CCH (mentions DPE de l'annonce). Même montant, base légale différente,
+ * manquement différent. Ne jamais « harmoniser » les deux passages.
+ * ⚠️ PARTAGE DES RÔLES À RESPECTER — l'article tient L'AFFICHAGE ET LA
+ * COMPARABILITÉ du barème (obligation, négociabilité, périmètre, assiette,
+ * frais fixes, sanction) et RIEN DE FISCAL : la déductibilité et l'arbitrage
+ * micro-foncier / réel appartiennent à /gestion-locative (seuil 15 000 €,
+ * abattement 30 %, tableau par tranche marginale, seuil ~86 m²) et la FAQ
+ * « déductibles des impôts ? » à /faire-gerer. C'est pourquoi la phrase
+ * d'introduction « Ces frais sont en partie déductibles de vos revenus
+ * fonciers » a été CORRIGÉE le 29/11/2026 : elle contredisait la page
+ * canonique, qui répond « non, pas automatiquement ». Ne pas la rétablir, et
+ * ne pas développer la fiscalité ici.
+ * ⚠️ La nuance TRANCHES ≠ FOURCHETTE doit rester écrite : le III de l'art. 2
+ * de l'arrêté admet des tranches de prix cumulatives ; la phrase sur les
+ * fourchettes est attribuée à l'ANIL, jamais à l'arrêté.
  */
 
 export type Block =
@@ -3298,17 +3329,24 @@ export const ARTICLES: Article[] = [
     excerpt:
       "Aucun barème national ne fixe le taux de gestion locative : il est libre. Ce qui est encadré, c'est son affichage — et depuis le 1er avril 2022 le prix affiché est un maximum, que le texte invite à négocier à la baisse. Chez Markus Immobilier : 6 % des encaissements, minimum 25 € par lot, plus 20 €/an de débours et 2,5 % de GLI en option.",
     date: "2026-02-19",
-    updated: "2026-11-13",
+    updated: "2026-11-29",
     internalHref: "/gestion-locative",
     internalLabel: "Découvrir notre gestion locative",
     blocks: [
-      { type: "p", text: "**Les honoraires de gestion locative ne sont fixés par aucun barème national : ils sont libres.** Ce que la réglementation encadre, ce n'est pas leur montant mais leur publication — tout professionnel doit afficher le prix maximum de ses prestations de gestion immobilière, toutes taxes comprises, à l'entrée de son agence, en vitrine et en ligne. Chez Markus Immobilier, la gestion courante est facturée **6 % du total des encaissements mensuels par lot** (minimum 25 €) : [notre barème de gestion locative](/honoraires) est public, ligne par ligne. Ces frais sont en partie déductibles de vos revenus fonciers." },
+      { type: "p", text: "**Les honoraires de gestion locative ne sont fixés par aucun barème national : ils sont libres.** Ce que la réglementation encadre, ce n'est pas leur montant mais leur publication — tout professionnel doit afficher le prix maximum de ses prestations de gestion immobilière, toutes taxes comprises, à l'entrée de son agence, en vitrine et en ligne. Chez Markus Immobilier, la gestion courante est facturée **6 % du total des encaissements mensuels par lot** (minimum 25 €) : [notre barème de gestion locative](/honoraires) est public, ligne par ligne. Leur déductibilité, en revanche, ne dépend pas de l'agence mais de votre régime d'imposition : elle n'existe qu'au régime réel, et pas au micro-foncier, où un abattement forfaitaire est censé tout couvrir — [l'arbitrage est chiffré ailleurs](/gestion-locative)." },
 
       { type: "h2", text: "Le taux de gestion affiché par une agence est-il négociable ?" },
       { type: "p", text: "**Oui, et c'est le texte lui-même qui le dit : le barème affiché est un maximum.** Depuis le 1er avril 2022, l'arrêté du 10 janvier 2017 n'oblige plus les professionnels de l'immobilier à afficher les prix « effectivement » pratiqués de leurs prestations, mais leurs prix « maximums » pratiqués. L'arrêté du 26 janvier 2022 a remplacé ce seul mot, et sa notice indique que le changement vise à permettre aux consommateurs qui le souhaitent de négocier à la baisse ; il corrige aussi une situation où un barème affiché pouvait être regardé comme non respecté lorsqu'il avait justement été négocié en faveur du client." },
       { type: "p", text: "Trois conséquences pratiques pour un bailleur, qui se lisent dans le même article 2. L'obligation d'affichage vise expressément la **gestion immobilière**, et pas seulement la vente et la location (I). Les prix doivent être annoncés **toutes taxes comprises** (II), ce qui interdit de comparer un taux HT à un taux TTC sans le dire. Et ils doivent être **visibles à l'entrée de l'agence, en vitrine, et accessibles en ligne** (IV) : un taux qu'il faut arracher au téléphone n'est pas un barème affiché." },
       { type: "p", text: "C'est pourquoi une réponse du type « entre 6 et 8 %, ça dépend » ne vous engage à rien et ne vous renseigne pas davantage : dans son analyse de ce texte, l'ANIL écrit que les « fourchettes » de prix ne sont pas admises. La bonne demande n'est donc pas « quel est votre taux ? » mais « envoyez-moi votre barème » — c'est un document que l'agence a déjà l'obligation d'avoir publié. Le nôtre est [en ligne, ligne par ligne](/honoraires)." },
       { type: "p", text: "Sources : arrêté du 10 janvier 2017 relatif à l'information des consommateurs par les professionnels intervenant dans une transaction immobilière, article 2, dans sa version en vigueur depuis le 1er avril 2022 ; arrêté du 26 janvier 2022 modifiant l'arrêté du 10 janvier 2017, article 1er et notice (JORF n° 0029 du 4 février 2022, texte n° 6, NOR ECOC2138946A) ; ANIL, analyse juridique n° 2017-08 « Information des candidats à la location et à l'achat : affichage des honoraires des professionnels et annonces immobilières », à jour au 20 mars 2017. Textes lus le 13 novembre 2026." },
+
+      { type: "h2", text: "Que risque une agence qui n'affiche pas son barème de gestion ?" },
+      { type: "p", text: "**Une amende administrative, plafonnée à 3 000 € lorsque le professionnel est une personne physique et à 15 000 € lorsqu'il s'agit d'une société.** La sanction ne figure pas dans l'arrêté lui-même : elle est dans le code de la consommation. Son article L131-5 punit « tout manquement aux dispositions de l'article L. 112-1 […] ainsi qu'aux dispositions des arrêtés pris pour son application », et l'arrêté du 10 janvier 2017 est précisément un arrêté pris pour l'application de cet article L112-1." },
+      { type: "p", text: "La chaîne tient en trois textes, et il vaut la peine de la connaître avant de comparer des agences. L'article **L112-1** du code de la consommation pose l'obligation d'informer le consommateur sur les prix et les conditions d'exécution des services, « selon des modalités fixées par arrêtés du ministre chargé de l'économie ». L'**arrêté du 10 janvier 2017** fixe ces modalités pour les professionnels d'une transaction immobilière, et son article 2 vise expressément la gestion immobilière. L'article **L131-5** attache l'amende au manquement à l'un comme à l'autre ; elle est prononcée par l'administration, non par un juge." },
+      { type: "p", text: "**Conséquence pratique : demander un barème de gestion n'est pas demander une faveur.** Une agence qui renvoie à un rendez-vous commercial plutôt qu'à un document déjà publié ne vous fait pas gagner du temps : elle vous prive du seul élément qui permet de la comparer à une autre avant même de la rencontrer. Ce document existe par obligation, et il doit être accessible en ligne." },
+      { type: "p", text: "**Un barème peut en revanche comporter des paliers, et un palier n'est pas une fourchette.** Le III du même article 2 admet que le professionnel affiche des tranches de prix et les éléments de leur calcul, à condition d'en indiquer clairement le caractère cumulatif. Ce que l'ANIL écarte, ce sont les fourchettes, et la différence est pratique : un palier dit quel taux s'applique à quel montant, et permet donc de calculer ce que vous paierez avant d'appeler ; une fourchette ne dit rien et ne permet rien." },
+      { type: "p", text: "Sources : code de la consommation, articles L112-1 et L131-5, dans leur version en vigueur, lus le 29 novembre 2026 sur la republication des codes de droit.org (payload XML du code de la consommation, dernière mise à jour du 20 novembre 2026) ; arrêté du 10 janvier 2017, article 2, II à IV, version en vigueur depuis le 1er avril 2022 ; ANIL, analyse juridique n° 2017-08, à jour au 20 mars 2017, qui donne la base légale de cet arrêté — les articles L111-1 et L112-1 du code de la consommation — et écarte les fourchettes de prix." },
 
       { type: "h2", text: "Que comprend exactement une gestion locative ?" },
       { type: "p", text: "**Une gestion locative couvre la recherche et la sélection du locataire, la rédaction du bail, les états des lieux, l'encaissement des loyers et l'émission des quittances, la gestion des sinistres et des impayés, et le suivi des obligations légales du bailleur.** C'est cette prestation-là que le pourcentage rémunère, et c'est précisément son périmètre qu'il faut comparer d'un barème à l'autre : deux taux identiques peuvent ne pas couvrir les mêmes actes." },
@@ -3320,6 +3358,28 @@ export const ARTICLES: Article[] = [
       { type: "p", text: "**Le taux n'est pas le bon critère : le coût d'une gestion se compare au temps et au risque qu'elle évite, pas à zéro.** Sur un appartement villeurbannais de 62 m² loué au loyer médian communal, une année de gestion déléguée coûte **672 €** quand **un seul mois de vacance locative coûte 905 €**, soit 1,3 année de gestion : l'arbitrage se joue sur la vacance et les impayés, pas sur le taux. Le calcul complet est sur [notre page gestion locative](/gestion-locative)." },
       { type: "p", text: "Cet article donne le cadre de l'affichage des honoraires et nos deux frais fixes. Si votre question est **combien ça coûte en euros sur votre bien**, le calcul complet est fait sur un appartement villeurbannais réel — 62 m² loué au loyer médian communal, coût d'une année de gestion, seuil d'application du minimum, comparaison de deux taux HT et TTC — sur [ce que coûte la gestion locative à Villeurbanne](/faire-gerer)." },
       { type: "p", text: "Deux règles de fin de bail pèsent davantage sur le rendement que le taux de gestion, et elles sont souvent découvertes trop tard : à Villeurbanne, **le préavis du locataire d'un logement vide est de un mois** et non de trois, et le **dépôt de garantie est plafonné à un mois de loyer hors charges**, avec une pénalité de 10 % du loyer par mois entamé en cas de restitution tardive. Le détail, sourcé, est sur [préavis et dépôt de garantie en zone tendue](/blog/preavis-depot-garantie-location-villeurbanne)." },
+    ],
+    faq: [
+      {
+        q: "Que risque une agence qui n'affiche pas son barème de gestion locative ?",
+        a: "Une amende administrative, plafonnée à 3 000 € pour une personne physique et à 15 000 € pour une personne morale. L'obligation d'information sur les prix vient de l'article L112-1 du code de la consommation ; l'arrêté du 10 janvier 2017 en fixe les modalités pour les professionnels de l'immobilier, gestion immobilière comprise ; et l'article L131-5 du même code sanctionne le manquement à l'un comme à l'autre. L'amende est prononcée par l'administration et non par un juge : un bailleur n'a donc pas de recours à exercer lui-même, mais il sait que le barème qu'il réclame est un document dû.",
+      },
+      {
+        q: "« Entre 6 et 8 % » est-il un barème de gestion locative ?",
+        a: "Non. Un barème indique un prix maximum par prestation ; une fourchette donnée au téléphone n'indique rien de vérifiable et ne permet aucune comparaison. L'ANIL écrit, dans son analyse juridique n° 2017-08, que les « fourchettes » de prix ne sont pas admises. À ne pas confondre avec les tranches de prix, que le III de l'article 2 de l'arrêté du 10 janvier 2017 autorise expressément : un palier dit quel taux s'applique à quel montant et a sa place dans un barème, une fourchette non.",
+      },
+      {
+        q: "Deux agences affichent 6 % : comment savoir laquelle coûtera le plus cher ?",
+        a: "En comparant trois choses avant le taux — le périmètre de la prestation, l'assiette du pourcentage, et les frais fixes. Deux taux identiques peuvent ne pas couvrir les mêmes actes (états des lieux, gestion des impayés, suivi des sinistres) ni porter sur la même base. Chez Markus Immobilier, le barème ajoute 20 € par an de frais et débours et 45 € par lot et par an si les courriers partent par voie postale : ce sont ces lignes-là, et non le pourcentage, qui séparent deux barèmes affichés au même taux.",
+      },
+      {
+        q: "Le pourcentage de gestion s'applique-t-il au loyer ou à tout ce qui est encaissé ?",
+        a: "C'est la question qui change le montant à taux égal, et elle se pose à chaque agence. Le barème de Markus Immobilier porte sur le total des encaissements mensuels par lot, avec un minimum de 25 €. Demandez donc si le pourcentage s'applique au loyer hors charges ou à l'ensemble des sommes encaissées, et faites-le écrire : deux barèmes à 6 % ne se comparent pas si l'un a une assiette plus large que l'autre.",
+      },
+      {
+        q: "Un barème envoyé par e-mail sur demande suffit-il ?",
+        a: "Non : l'envoi sur demande ne remplace pas la publication. Le IV de l'article 2 de l'arrêté du 10 janvier 2017 impose un affichage à l'entrée de l'agence et en vitrine, et un accès en ligne. Un taux qu'il faut obtenir par téléphone ou par courriel n'est donc pas un barème affiché, même s'il est exact, et l'absence de publication expose le professionnel à l'amende de l'article L131-5 du code de la consommation.",
+      },
     ],
   },
   {
