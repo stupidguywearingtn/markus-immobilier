@@ -8128,6 +8128,21 @@ Deux enseignements de SERP, utiles pour choisir les prochains chantiers :
 
 ## Chantiers faits
 
+### 2026-11-30 (2e déclenchement) — Aucun changement du client, aucun chantier : le run du jour avait déjà eu lieu (maillage vers `/agence-immobiliere-villeurbanne`, `d47fc73`)
+
+- **Déclenchement en double** : `ls-remote` = `848cadb` = `HEAD` après `checkout -B main origin/main`,
+  aucun commit tiers. Un chantier par jour → **rien publié**.
+- **Chantier du jour confirmé en production** : les 5 paragraphes ajoutés par `d47fc73` sont servis
+  (`achat-immobilier-lyon-checklist`, `estimation-en-ligne-ou-agence`, `investir-locatif-lyon`,
+  `ou-acheter-villeurbanne-quartiers`, `prix-immobilier-villeurbanne-2026`), 5/5.
+- **Étape 0** : sitemap **58 URL**, seul `lastmod` ≥ 29/11 = `/blog/cout-gestion-locative` (mon chantier du 29/11) ;
+  toutes les URL hors `/annonces/*` et `/blog/*` ont un dossier de route → **aucune page de l'éditeur**.
+  `<title>` de la home = `DEFAULT_TITLE`. **Pas d'email.**
+- **Santé production** : `/`, `/agence-immobiliere-villeurbanne`, `/estimation`,
+  `/estimation-immobiliere-villeurbanne`, `/blog/cout-gestion-locative`, `/robots.txt`, `/llms.txt` → 200.
+- **Non fait** : veille du lundi (déjà faite ce matin), archivage du journal (~32 600 lignes) — pas dans un
+  déclenchement en double ; à faire dans un run principal.
+
 ### 2026-11-29 (2e déclenchement) — Aucun changement du client, aucun chantier : le run du jour avait déjà eu lieu (`cout-gestion-locative`, `647a1e3`)
 
 - **Déclenchement en double** : `ls-remote` = `5a65429` = `HEAD` après `checkout -B main origin/main`,
