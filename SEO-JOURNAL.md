@@ -14,6 +14,197 @@
 
 *(mis à jour à chaque run, à partir de mesures réelles — pas de recopie de notes)*
 
+**Au 2026-11-30 (lundi)**
+
+- ✅ **LE RUN A EU LIEU, IMMÉDIATEMENT APRÈS CELUI DU 29/11.** Aucun manque
+  depuis le 18/11. **Deux manques en 94 jours** (05/11 et 18/11).
+- ✅ **AUCUN ÉCART DE `main`, CONTRÔLE FAIT AVANT TOUT `fetch`.** `HEAD` de
+  départ = **`43b76a2`**, `git ls-remote origin refs/heads/main` = **`43b76a2`** :
+  identiques. **Aucun commit tiers.** Recontrôlé identique avant le commit.
+- ⚠️ **Conteneur démarré sur `claude/dazzling-feynman-lpc82u`**, pas sur `main`.
+  **Vingt-neuvième constat consécutif**, nom différent chaque fois.
+- ⚠️ **`node_modules` absent au démarrage** — `npm ci` avant tout contrôle.
+  **Soixante-quatrième constat identique** (21/09 → 30/11).
+- ⚠️ **Auteur Git du conteneur = `Claude <noreply@anthropic.com>` au démarrage.**
+  Reconfiguré en `Yanis Ouammou` avant le commit. **Quarante-septième confirmation.**
+- ✅ **LE CHANTIER DU 29/11 EST CONFIRMÉ EN PRODUCTION, 3 CHAÎNES SUR 3 ET LA
+  `FAQPage` AVEC**, contrôle d'usage fait en premier comme le backlog le
+  demandait. « Que risque une agence qui n'affiche pas son barème de gestion »,
+  « Un barème peut en revanche comporter des paliers » et « ne dépend pas de
+  l'agence mais de votre régime d'imposition » sont servies sur
+  `/blog/cout-gestion-locative`, **`grep -c FAQPage` = 1** là où il rendait 0
+  avant le run, et les montants de **3 000 €** et **15 000 €** sont en ligne.
+  📌 **Le chantier du 29/11 est clos : ne pas le rouvrir.**
+
+- 🔴 **LE *CORE UPDATE* DE DÉCEMBRE TOURNE TOUJOURS — J+6.** Relevé comme les
+  cinq veilles sur la **source primaire** (historique « Ranking » du tableau de
+  bord d'état de Google Search), **dé-balisé depuis le HTML brut** :
+  « December 2026 core update », **24 Nov 2026**, colonne « Duration » =
+  **« Information »** ; « November 2026 core update », 10 Nov 2026,
+  **« 13 days, 20 hours »** (close le 24/11).
+  ⛔ **Donc rien de ce qui est mesuré aujourd'hui n'est interprétable**, et
+  ⛔ **toujours aucune prédiction de date de fin** : le seul signal reste
+  l'apparition d'une durée. **Le contrôle a coûté une ligne de `curl`.**
+
+- 🟡 **LES DEUX REQUÊTES COMMERCIALES PRINCIPALES REMESURÉES — SITE ABSENT DES
+  DEUX, COMME À CHAQUE RELEVÉ.**
+  1. **« agence immobilière Villeurbanne »** : **19 résultats, site absent.**
+     Tenue par les annuaires et les réseaux — `leboncoin` (boutique),
+     `orpi` (×2 agences + Cité Immo), `laforet` (×2), `squarehabitat`,
+     `foncia`, `fnaim` (×2), `mappy` (×2), `zimo`, `immodvisor` (×2),
+     `realadvisor`, `lesiteimmo`, `human-immobilier` (×2), `bottin`.
+     📌 **Aucune agence indépendante villeurbannaise en résultat naturel** :
+     les indépendants n'y apparaissent que via les annuaires tiers.
+  2. **« estimation immobilière Villeurbanne »** : **13 résultats, site absent.**
+     `laforet` (×2), `orpi` (×2), `capifrance` (×2), `squarehabitat` (×2),
+     `leboncoin`, `solvimo`, `efficity`, `netvendeur`, `agence.immo`.
+     📌 **Le constat du backlog tient : les chiffres publiés divergent
+     fortement** — `agence.immo` annonce **4 267 €/m²** (fourchette 3 273 à
+     5 292, 2026), `solvimo` **3 566 €/m²** (2025, bas à 2 495).
+     **Un écart de 700 €/m² entre deux pages de la même SERP.**
+  ⚠️ **Mesurées à J+6 d'un core update : relevé, pas conclu. Remesure : 14/12.**
+
+- 🔴 🆕 **CHANTIER DU JOUR — NON-CONTENU, conformément à l'alternance (28/11
+  non-contenu → 29/11 contenu → 30/11 non-contenu) : L'AUDIT DES LIENS INTERNES
+  ÉLARGI AUX PAGES HORS BLOG (candidat n°2 du backlog), ET IL A TROUVÉ LE TROU
+  LE PLUS COÛTEUX POSSIBLE.**
+- ✅ **LE RELEVÉ, FAIT PAR PROGRAMME SUR LES 18 ROUTES HORS BLOG** : nombre de
+  liens internes entrants vers chaque route, **en distinguant les liens
+  CONTEXTUELS des liens de NAVIGATION GLOBALE** (en-tête, pied de page,
+  `layout`, `sitemap`, `llms`) — un lien de pied de page n'est pas un signal de
+  maillage. **Et c'est cette distinction qui fait le résultat.**
+- 🔴 **LA DÉCOUVERTE : `/agence-immobiliere-villeurbanne` RECEVAIT 5 LIENS
+  CONTEXTUELS ET **ZÉRO** DEPUIS LE BLOG**, quand ses **trois pages soeurs de
+  quartier en recevaient 7 à 8 chacune** depuis `lib/blog.ts`.
+  📌 **C'est la page dédiée à la requête commerciale n°1 du client**, celle
+  dont l'étape 2 vient de remesurer l'absence sur 19 résultats.
+  📌 **L'omission est systématique, pas accidentelle** : les six articles qui
+  citent des pages de quartier citent **les trois quartiers et sautent la
+  commune**. **Et l'en-tête de `lib/blog.ts` énonce l'intention inverse** —
+  « Chaque article pointe (lien interne) vers une page « argent » ».
+- 🆕 ⚠️ **UNE ERREUR DE MESURE ATTRAPÉE AVANT D'ÊTRE PUBLIÉE, ET ELLE AURAIT
+  FAIT ÉCRIRE EXACTEMENT LE CONTRAIRE DE LA VÉRITÉ.** La première version du
+  script ne comptait que la forme `href="/route"`. Elle rendait **0 lien depuis
+  le blog pour TOUTES les pages argent** et donnait à croire que les 30 articles
+  ne nourrissaient aucune page de conversion. ⛔ **Faux : le blog écrit ses
+  liens en markdown `](/route)`**, et il en porte **136 vers d'autres articles,
+  11 vers `/vendre`, 11 vers `/honoraires`, 11 vers `/gestion-locative`**.
+  ✅ **Script corrigé pour compter les DEUX formes avant toute conclusion.**
+  📌 **Règle : avant de conclure à un trou de maillage, vérifier que le compteur
+  connaît la syntaxe de lien du fichier mesuré.** Ici, les deux formes coexistent
+  dans le même dépôt — JSX en `href=` dans `app/**`, markdown en `](…)` dans
+  `lib/blog.ts`.
+- ✅ **CINQ PHRASES ÉCRITES, DEPUIS LES HÔTES À PLUS FORT DEGRÉ ENTRANT, ET
+  CHACUNE PORTE UN ANGLE DISTINCT DE LA PAGE VILLE** (jamais un renvoi répété
+  cinq fois, et jamais une ancre posée sur du texte existant) :
+  1. `prix-immobilier-villeurbanne-2026` (**24 liens entrants, l'article le plus
+     cité du blog**) : « ces médianes disent à quel prix la commune se vend, pas
+     à qui confier la vente ».
+  2. `ou-acheter-villeurbanne-quartiers` (7) : inséré **juste après le
+     paragraphe qui nomme les trois pages de quartier** — ce que la page
+     communale traite et qu'elles laissent de côté.
+  3. `estimation-en-ligne-ou-agence` (6) : l'article oppose outil et agence ;
+     **la question suivante est « laquelle »**, et elle se joue sur le mode
+     d'exercice.
+  4. `investir-locatif-lyon` (5) : **les deux coûts que les pages de quartier ne
+     portent pas** — gestion locative sur la commune, barème à la revente.
+  5. `achat-immobilier-lyon-checklist` (4) : adresse, horaires, et le rôle de
+     l'agence entre l'estimation et la signature.
+- ✅ **ANTI-CANNIBALISATION VÉRIFIÉE AVANT D'ÉCRIRE — LA LEÇON DU 29/11 A SERVI
+  DÈS LE PREMIER RUN QUI SUIVAIT.** `grep` de `franchis` sur le dépôt **avant**
+  toute rédaction : la comparaison **indépendante / réseau franchisé n'existe
+  que sur cette page** (et en partie sur `/faire-gerer`), et les **trois**
+  occurrences du blog sont **sans rapport** — franchissement de la 5ᵉ année
+  (`plus-value-immobiliere-calcul`), franchise de seuil Carrez
+  (`loi-carrez-surface`), franchise de TVA (`lmnp-location-meublee`).
+  📌 **C'est donc un angle propre à la page ville, et aucun article ne le
+  portait : la phrase de renvoi est un vrai apport, pas un doublon.**
+- ✅ **LES SIX H2 DE LA PAGE CIBLE ONT ÉTÉ RELUS EN PRODUCTION AVANT RÉDACTION**,
+  pour que chaque phrase ne promette que ce que la page sert réellement
+  (honoraires de vente · prix des appartements · rôle entre estimation et
+  signature · coût de la gestion locative · indépendante contre franchisé ·
+  adresse et horaires). **Aucune promesse non tenue, aucun chiffre neuf.**
+- ✅ **AUCUN `dateModified` AVANCÉ, ET C'EST LA DÉCISION, PAS UN OUBLI** —
+  règle des 17 au 28/11 : **une phrase de renvoi ne change pas ce que la page
+  dit.** `git diff` sur `dateModified`/`datePublished` = **0 ligne**.
+  **Aucun `ld+json` modifié.**
+- ✅ **GARDE-FOUS DU 27/11 REJOUÉS** : ancre **unique dans tout le fichier**,
+  **à l'intérieur des bornes de l'article**, **jamais après `faq:`**, hôte **ne
+  liant pas déjà la cible**, et **contrôle typographique de la prose avant
+  insertion** (0 apostrophe courbe, 0 insécable, 0 double espace, 0 guillemet
+  droit). **Les cinq ancres étaient uniques du premier coup** — ratio d'accents
+  0,121 à 0,240 par mot.
+- ✅ **MESURES APRÈS** : `/agence-immobiliere-villeurbanne` passe de **5 liens
+  contextuels / 0 depuis le blog** à **10 / 5**, **au niveau de ses soeurs**
+  (14, 15, 15). **5 insertions, 0 suppression.**
+- ✅ **CONTRÔLES** : `tsc --noEmit` **0** ; `eslint lib/blog.ts` **0** ;
+  `next build` **OK** ; **5 liens sur 5 rendus en vrai `<a href="/agence-
+  immobiliere-villeurbanne">`** et non en markdown ; **0 `**`, 0 `](`,
+  0 `&apos;`, 0 `&quot;`** dans le texte visible des 5 pages ; **parité visible
+  ↔ JSON-LD `FAQPage` recontrôlée par programme : 31 questions et 31 réponses,
+  0 écart** ; **débordement horizontal de page = 0 en 390 px ET en 1440 px** sur
+  les 5 pages et sur la page cible ; `/llms.txt` **200**, sitemap **55 URL**,
+  **tous deux dérivés d'`ARTICLES` : aucune intervention** (aucune page ajoutée,
+  aucun titre changé).
+  📌 **Le défilement interne de 190 px d'`estimation-en-ligne-ou-agence` est
+  ANTÉRIEUR** (mesuré identique en production le 28/11) : les quatre autres
+  pages rendent 132 à 155 px, soit le plancher du gabarit. **Pas de régression.**
+
+- 🆕 ✅ **VEILLE DU LUNDI FAITE, ET ELLE A RAPPORTÉ UN FAIT PRIMAIRE QUI TRANCHE
+  UNE QUESTION OUVERTE DEPUIS DES SEMAINES — VOIR « Techniques apprises ».**
+  Google a ajouté **le 24 novembre 2026** deux pages neuves à sa documentation
+  Search, dont une sur les fonctionnalités génératives, et elle écrit noir sur
+  blanc qu'**aucun fichier ni balisage spécifique n'est nécessaire** pour y
+  apparaître. 📌 **C'est la confirmation en source primaire de la décision du
+  23/11 de ne plus investir une minute dans `llms.txt`.**
+  ⚠️ **Et un garde-fou : les directives `nosnippet`, `data-nosnippet`,
+  `max-snippet` et `noindex` LIMITENT l'éligibilité aux AI Overviews et à AI
+  Mode.** ✅ **Contrôle fait ce jour sur 8 pages clés en production : aucune
+  n'en porte**, et le seul `data-nosnippet` du site est celui d'`/annonces`,
+  **posé volontairement sur le bloc de biens FICTIFS** (intention écrite en
+  commentaire dans `app/annonces/page.tsx`). **Rien à corriger.**
+
+- ⚠️ 🆕 **UNE FAUSSE PISTE DU JOUR, CONSIGNÉE POUR NE PAS LA REFAIRE** : les
+  pages de quartier ont été cherchées sous `/quartiers/<nom>`, qui répond
+  **404** — et la page 404 de Next **porte `noindex`**, ce qui a fait croire une
+  minute à huit pages de quartier désindexées. ⛔ **Les URL réelles sont
+  `/agence-immobiliere-{villeurbanne,gratte-ciel,charpennes,cusset}`**, toutes
+  **200, indexables, avec `FAQPage`**, 4 602 à 5 051 mots.
+  📌 **Avant de conclure à un `noindex`, vérifier le code HTTP : un 404 sert un
+  `noindex` normal.**
+
+- 🟡 🆕 **UN OUTLIER DE CONTENU RELEVÉ, NON TRAITÉ (l'angle du jour était le
+  non-contenu) : `/estimation-immobiliere-lyon` EST LA PAGE STRATÉGIQUE LA PLUS
+  FAIBLE DU SITE.** **1 557 mots rendus contre 5 773 pour sa jumelle
+  villeurbannaise**, **0 `FAQPage`**, **4 H2**, et **2 liens contextuels
+  seulement, 0 depuis le blog**. 📌 **Porté en tête des candidats contenu.**
+
+- 🟡 🆕 **DEUX ARTICLES NE LIENT AUCUNE PAGE ARGENT**, relevé au passage :
+  `charges-copropriete` (**9 liens entrants**, aucune page argent) et
+  `capacite-emprunt-immobilier` (2). 📌 **Noté en « Chantiers en attente ».**
+  ⚠️ **Ne rien y écrire sans vérifier la pertinence réelle du renvoi** : un lien
+  posé pour combler un compteur est exactement ce que le 28/11 appelle
+  « resserrer l'îlot ».
+
+- 🔴 **L'ACCUEIL EST TOUJOURS SERVI SANS LA SECTION « QUI SOMMES-NOUS » —
+  TRENTE-DEUXIÈME JOUR.** **Non recontrôlé en ligne ce jour** (le chantier ne
+  touche pas l'accueil). **Non corrigé, et c'est volontaire** (page de Tony,
+  règle des 90 jours). ⚠️ **NON renotifié.**
+- 🔴 **INVITATION DISCORD TOUJOURS MORTE**, non recontrôlée ce jour (contrôle du
+  26/11 : `code 10006`). **Trente-huitième jour au moins.** ⚠️ **NON renotifiée**
+  (8 notifications déjà envoyées, aucune action possible de notre côté).
+- ⚠️ **LE GRAND TABLEAU « Positions mesurées » EST TOUJOURS FIGÉ AU 04/10.**
+  **Les mesures vivent dans ces blocs « État des lieux ».**
+- ⚠️ **AUCUNE NOTIFICATION ENVOYÉE CE JOUR.** La question des délais de vente
+  posée à Tony le 28/11 **reste sans réponse et N'A PAS été renotifiée** (règle
+  du journal : pas de répétition sans fait neuf). Le chantier du jour est un
+  travail interne qui n'attend rien de lui. **Toujours neuf notifications au
+  total.**
+- ⚠️ **ARCHIVAGE DU JOURNAL NON FAIT** : 32 129 lignes, ~2,21 Mo au démarrage.
+  **Toujours en attente.** 📌 **Ce run ne l'a pas lu en entier** : « État des
+  lieux », les bornes des sections, le haut de « Chantiers en attente » et le
+  haut de « Techniques apprises ».
+
 **Au 2026-11-29 (dimanche)**
 
 - ✅ **LE RUN A EU LIEU, IMMÉDIATEMENT APRÈS CELUI DU 28/11.** Aucun manque
@@ -14467,6 +14658,189 @@ local sur 2022. Contrôle de routine, pas de temps de chantier (règle du 28/09)
 Par ordre d'impact estimé. **Alterner les angles** — ne pas refaire deux jours
 de suite un chantier « contenu blog ».
 
+**Angle du dernier run : NON-CONTENU — l'audit des liens internes élargi aux
+18 routes hors blog, et le trou qu'il a trouvé sur la page de la requête n°1**
+(30/11 : `/agence-immobiliere-villeurbanne` recevait **5 liens contextuels et
+0 depuis le blog**, quand ses trois soeurs de quartier en recevaient 7 à 8 ;
+**5 phrases écrites** depuis les hôtes à 24, 7, 6, 5 et 4 liens entrants ;
+**après : 10 et 5**, au niveau des soeurs ; 5 insertions, 0 suppression, aucun
+`dateModified` avancé, aucun `ld+json` touché ; **une erreur de mesure attrapée
+avant publication** — le script ne comptait que `href=` et ignorait le markdown
+`](…)` du blog).
+
+→ 🔴 **L'ANGLE DU PROCHAIN RUN (01/12, mardi) DOIT ÊTRE DU CONTENU**
+(alternance : 28/11 non-contenu → 29/11 contenu → 30/11 **non-contenu**).
+🟢 **Veille du lundi FAITE le 30/11 — prochaine échéance : lundi 07/12.**
+
+🟡 **CONTRÔLE D'USAGE DÛ AU DÉMARRAGE DU 01/12, ET IL COÛTE UNE MINUTE** :
+vérifier que les cinq phrases du 30/11 sont servies en production.
+⚠️ **Suivre les redirections (`curl -sL`)** : le domaine sans `www` répond 308.
+**Chaînes qui n'existaient pas avant ce run**, sur trois pages au choix :
+« pas à qui confier la vente » (`/blog/prix-immobilier-villeurbanne-2026`),
+« La commune a sa propre page » (`/blog/ou-acheter-villeurbanne-quartiers`),
+« ce qui départage tient surtout au mode d'exercice »
+(`/blog/estimation-en-ligne-ou-agence`).
+📌 **Et le contrôle qui compte vraiment : `curl -sL` sur les 5 pages doit rendre
+`href="/agence-immobiliere-villeurbanne"` au moins une fois chacune** — il
+rendait **0 sur les 5** avant ce run.
+📌 **Aucun `<title>`, aucune `metaDescription`, aucun `dateModified` n'a
+changé** : ne pas les chercher différents.
+
+🔴 **À LIRE AVANT TOUTE CONCLUSION SUR UNE POSITION : LE « DECEMBER 2026 CORE
+UPDATE », DÉMARRÉ LE 24/11, TOURNAIT TOUJOURS LE 30/11 (J+6).** Relevé sur le
+tableau de bord d'état de Google Search, dé-balisé depuis le HTML brut. La mise
+à jour de novembre est close (13 j 20 h). ⛔ **Relever à l'échéance, ne pas
+conclure.** ⛔ **Ne pas prédire de date de fin** (11 j 21 h à 45 j sur les
+41 entrées du tableau) : **le seul signal est l'apparition d'une durée.**
+📌 **À recontrôler chaque jour, c'est une ligne de `curl`.**
+
+🟢 **CANDIDATS CONTENU POUR LE 01/12, par ordre d'impact :**
+  1. 🔴 🆕 **`/estimation-immobiliere-lyon` EST LA PAGE STRATÉGIQUE LA PLUS
+     FAIBLE DU SITE, ET C'EST LE FAVORI.** Mesuré le 30/11 : **1 557 mots
+     rendus contre 5 773 pour `/estimation-immobiliere-villeurbanne`**,
+     **0 `FAQPage`** (sa jumelle en a une), **4 H2**, et **2 liens contextuels,
+     0 depuis le blog**. 📌 **C'est la seule page argent sans `FAQPage`.**
+     ⚠️ **C'est une page de site en `.tsx`, pas un article** : prose en JSX,
+     recontrôler en 390 px. ⛔ **NE PAS TOUCHER À L'OUTIL D'ESTIMATION**
+     (formulaire, `lib/dvf.ts`, `lib/estimation.ts`) — seulement la page
+     éditoriale. ⚠️ **Et vérifier avant d'écrire que les chiffres lyonnais ne
+     contredisent pas ceux de la jumelle villeurbannaise** (règle des médianes
+     solidaires, en-tête de `lib/blog.ts`).
+  2. 🔴 **`mandat-simple-ou-exclusif` MÉRITE D'ÊTRE ROUVERT** : `salengro-immo.fr`
+     a occupé le créneau local (SERP du 22/11). **2 315 mots rendus** — pas un
+     article faible, un article **concurrencé**. ⚠️ **Lire la page de Salengro
+     avant d'écrire.**
+  3. 🟡 **LA MATIÈRE FISCALE LUE LE 29/11 EST EN RÉSERVE, ET ELLE APPARTIENT À
+     `/gestion-locative` OU À `/faire-gerer`**, jamais à `cout-gestion-locative`
+     (cannibalisation évitée le 29/11). Trois points sourcés et non publiés :
+     (a) le **forfait de 20 € par local** du `e` de l'art. 31 I-1° s'AJOUTE aux
+     honoraires réels et ne peut pas être dépassé (BOI-RFPI-BASE-20-10 § 240) ;
+     (b) les frais versés à un tiers pour l'**ACQUISITION ou la CESSION** du
+     bien loué **ne sont pas déductibles** des revenus fonciers (§ 70) ;
+     (c) les **honoraires de syndic** ne se déduisent pas directement mais par
+     la provision pour charges, avec régularisation l'année suivante (§ 250).
+     ⚠️ **Vérifier avant d'écrire que `/gestion-locative` ne le porte pas déjà.**
+  4. 🟡 **LA SERP « estimation immobilière Villeurbanne » DÉSIGNE TOUJOURS UN
+     CRÉNEAU, ET LE 30/11 L'A RECONFIRMÉ** : 13 résultats, site absent, et **les
+     chiffres publiés divergent de 700 €/m²** — `agence.immo` **4 267 €/m²**
+     (fourchette 3 273 à 5 292, 2026) contre `solvimo` **3 566 €/m²** (2025).
+     📌 **L'apport possible n'est pas un quatorzième prix : c'est d'expliquer
+     pourquoi ces pages ne disent pas la même chose** (année, source, périmètre,
+     typologie). ⛔ **Sans jamais toucher à l'outil d'estimation.**
+  5. 🟡 **SI `compromis-de-vente-delais` EST ROUVERT, L'APPORT EST DÉJÀ
+     IDENTIFIÉ, ET CE N'EST PAS UN CHIFFRE** : les « 30 jours / un mois
+     minimum », les « 45 à 60 jours » et les « 3 mois » lus le 26/11 **ne
+     portent pas sur le même objet**. **Écrire la distinction, pas une
+     quatrième durée.**
+  6. 🟡 **LE SUJET DU PRORATA EST MESURÉ DEUX FOIS SANS RÉPONSE LOCALE**
+     (`taxe-fonciere-vente-qui-paie`). **Remesurer le 08/12 AVANT de décider.**
+  7. 🟡 **LA FAMILLE DU MEUBLÉ EST OUVERTE, ET ELLE EST VIDE SUR LE SITE.**
+     « bail mobilité », « colocation meublée Villeurbanne », « louer à un
+     étudiant Villeurbanne ». ⚠️ **Triple contrôle du 03/11.**
+  8. 🟡 **LA FAMILLE « ZÉRO OCCURRENCE » À ROUVRIR** : `donation-partage`,
+     `SCI familiale`, `prêt à taux zéro`, `déficit foncier`, `copropriété en
+     difficulté`. ⚠️ **Triple contrôle du 03/11.**
+  9. 🟢 **LA DURÉE ET LA RÉSILIATION D'UN MANDAT DE GESTION LOCATIVE SONT À
+     ZÉRO SUR LE SITE.** `/faire-gerer` publie la durée du mandat de SYNDIC,
+     personne ne publie celle du mandat de GESTION. ⚠️ **Exige une lecture du
+     décret n° 72-678 à la source avant d'écrire.**
+ 10. ⛔ **`capacite-emprunt-immobilier` RESTE BLOQUÉ** (35 % / 25 ans non lus sur
+     un texte primaire) — **et c'est le DERNIER article sans `FAQPage`.**
+     ⚠️ **Le 35 % et les 25 ans sont des normes HCSF, pas du code de la
+     consommation : vérifier où ils vivent réellement avant de rouvrir.**
+ 11. ⛔ **NE PAS RÉÉCRIRE** : `cout-gestion-locative` (29/11) → **13/12** ·
+     `vendre-vite-lyon` (27/11) → **11/12** ·
+     `vendre-appartement-lyon-etapes` (25/11) → **09/12** ·
+     `faire-offre-achat` (23/11) → **07/12** ·
+     `achat-immobilier-lyon-checklist` (21/11) → **05/12** ·
+     `questions-a-poser-visite` (19/11) → **03/12** ·
+     `prix-immobilier-villeurbanne-2026` → **03/12** ·
+     `preavis-depot-garantie-location-villeurbanne` et
+     `rentabilite-locative-lyon` (21/11) → **05/12**.
+     📌 **Rappel : un gel interdit la RÉÉCRITURE, pas l'ajout d'une phrase de
+     renvoi** — cinq phrases ont été ajoutées le 30/11 sur des articles gelés,
+     dont `prix-immobilier-villeurbanne-2026`, sans toucher à leur contenu.
+ 12. ⛔ **NE PAS ÉCRIRE SUR LES HONORAIRES** : le contenu existe, le manque était
+     de la visibilité. **Remesurer le 05/12.**
+
+🟢 **CANDIDATS NON-CONTENU POUR LE RUN D'APRÈS (02/12), par ordre d'impact :**
+  1. 🔴 🆕 **DONNER AU BLOG UN LIEN VERS `/estimation-immobiliere-lyon` ET VERS
+     `/acheter`.** Relevé du 30/11 : **`/estimation-immobiliere-lyon` a 2 liens
+     contextuels et 0 depuis le blog**, **`/acheter` en a 5 et 0 depuis le
+     blog**. 📌 **Ce sont les deux derniers trous du même audit** — mais
+     ⚠️ **ne l'ouvrir qu'APRÈS le chantier contenu n°1** : lier une page de
+     1 557 mots sans `FAQPage` sert moins que de la renforcer d'abord.
+  2. 🟡 🆕 **DEUX ARTICLES NE LIENT AUCUNE PAGE ARGENT** :
+     `charges-copropriete` (**9 liens entrants**, le 5ᵉ article le plus cité du
+     blog, et **aucun lien sortant vers une page argent**) et
+     `capacite-emprunt-immobilier` (2). ⚠️ **Ne poser un lien que si la phrase
+     est inconditionnellement vraie et utile** : un lien posé pour combler un
+     compteur est exactement ce que le 28/11 appelle « resserrer l'îlot ».
+     📌 **Pour `charges-copropriete`, la cible naturelle est `/gestion-locative`
+     ou `/faire-gerer` (syndic), à vérifier avant d'écrire.**
+  3. 🟡 **FAIRE LIER `vendre-appartement-lyon-etapes` PAR `app/vendre/page.tsx`.**
+     **Relevé du 28/11 : la page de destination du parcours vendeur lie neuf
+     articles de blog et PAS la chronologie d'une vente.** ⚠️ **Retouche de
+     `.tsx` avec de la prose en JSX.** 📌 **Faire le n°5 dans le même passage,
+     c'est le même fichier.**
+  4. 🟡 **FAIRE LIER LE H2 DU 29/11 DEPUIS `/honoraires`.** La page lie déjà
+     `cout-gestion-locative`, mais sa FAQ « Pourquoi une agence doit-elle
+     afficher son barème ? » **ne dit pas ce que risque celle qui ne l'affiche
+     pas**, alors que la réponse est maintenant publiée à un clic.
+     ⚠️ **Écrire une phrase neuve, ne pas réancrer.**
+  5. 🟡 **ALIGNER `app/vendre/page.tsx` SUR LA FORMULATION DES 1° ET 2°.**
+     Levée d'ambiguïté, pas correction d'erreur.
+  6. 🟡 **CHERCHER D'AUTRES PAIRES DE PAGES QUI TRAITENT LE MÊME MOMENT SANS SE
+     CITER.** Recette dans « Techniques apprises » du 24/11. ⚠️ **Ne poser un
+     lien que si le relevé donne 0 occurrence croisée.**
+  7. 🟡 **TRANCHER L'HYPOTHÈSE DU 19/11 SUR `vendre-sans-agence`** (sanction
+     attachée à la remise de l'état des risques en première visite). **Une
+     lecture du V de `L125-5` alinéa par alinéa suffit.** 📌 **La voie
+     `codes.droit.org` est éprouvée quatre fois.** ⚠️ **Trois pages dépendent
+     de cette lecture.**
+  8. 🟡 **DONNER AUX FICHES D'ANNONCE UN LIEN VERS LEUR PAGE DE QUARTIER.**
+     Écarté le 22/11. 📌 **Ne l'ouvrir qu'en écrivant une phrase inconditionnelle.**
+  9. 🟢 **AUDITER LES AUTRES TEXTES PORTÉS PAR DU CODE ET RENDUS PAR UN BLOC DE
+     L'ÉDITEUR** (leçon du 11/11).
+ 10. 🟢 **RELANCER `justice.fr`** (maintenance les 31/10 et 02/11, **vingt-neuf
+     runs** sans recontrôle). **Contrôle à deux temps obligatoire.**
+ 11. 🟢 **VÉRIFIER QUE L'INSTITUTION DU DPU N'A PAS BOUGÉ DEPUIS LE 13/05/2019.**
+ 12. 🟢 **CORRIGER `lib/page-builder/definitions.tsx`** (« une vente plus
+     rapide ») — **0 occurrence en production**, donc **jour creux uniquement.**
+ 13. 🟢 **CORRIGER LES DEUX `<a>` INTERNES DE `/mentions-legales`.** **Jour creux.**
+ 14. 🟡 **ARCHIVER LE JOURNAL.** **32 129 lignes, ~2,21 Mo au démarrage du 30/11.**
+     ⚠️ **Ne jamais archiver « État des lieux » ni « Chantiers en attente ».**
+ 15. ⛔ **L'AUDIT DES LIENS ENTRANTS EST FAIT SUR LES DEUX PÉRIMÈTRES : LE BLOG
+     (28/11, 0 orphelin, 0 îlot) ET LES 18 ROUTES HORS BLOG (30/11).**
+     **NE PAS LE ROUVRIR EN ENTIER** — il ne reste que les deux cibles du n°1 et
+     les deux sources du n°2. 📌 **Et le script doit compter les DEUX syntaxes
+     de lien** (`href="/x"` en JSX, `](/x)` en markdown) : voir l'erreur de
+     mesure du 30/11.
+ 16. ⛔ **LES TABLEAUX QUI DÉFILENT À 390 px NE SONT PAS UN DÉFAUT** tant que le
+     défilement interne vaut **130-155 px** (plancher `min-w-[480px]` du
+     gabarit, reconfirmé le 30/11 sur cinq pages). **ET LE `btn-cta` DÉBORDE DE
+     38 À 42 px SUR TOUTES LES PAGES D'ARTICLE : c'est le gabarit.**
+     **Ne pas le « corriger ».**
+ 17. ⛔ **NE PLUS CHERCHER DE TROU DANS LE BALISAGE D'ÉTABLISSEMENT.** Fermée (20/11).
+ 18. ⛔ **NE PAS INVESTIR DANS `llms.txt`** — décision du 23/11, **désormais
+     confirmée en SOURCE PRIMAIRE** (Google, 24/11/2026 : « you don't need to
+     create new machine readable files, AI text files, or markup »).
+     📌 **Il dérive d'`ARTICLES` et se tient à jour seul.**
+ 19. ⛔ **NE PAS CHERCHER DE PAGE DE QUARTIER SOUS `/quartiers/<nom>`** : ça
+     répond **404**, et la 404 de Next porte un `noindex` qui fait croire à une
+     désindexation. **Les URL réelles sont `/agence-immobiliere-<nom>`.**
+
+📅 **ÉCHÉANCES DE REMESURE** — la liste complète des SERP suivies est dans les
+blocs du 28/11 et du 29/11 ; deux entrées s'ajoutent, et c'est le même jour :
+- 🆕 **« agence immobilière Villeurbanne »** (19 résultats, site absent, aucune
+  agence indépendante en résultat naturel) → **14/12**.
+- 🆕 **« estimation immobilière Villeurbanne »** (13 résultats, site absent,
+  écart de 700 €/m² entre deux résultats de la même SERP) → **14/12**.
+  📌 **Ces deux-là sont les requêtes commerciales principales : c'est la
+  métrique de progrès du chantier, pas une SERP de sujet.**
+
+---
+
 **Angle du dernier run : CONTENU — `cout-gestion-locative` prend la sanction de
 l'affichage des honoraires et reçoit sa `FAQPage`** (29/11 : 1 023 → **1 989
 mots rendus**, 4 → **5 H2** tous en questions, **`FAQPage` de 5 questions**
@@ -26306,6 +26680,88 @@ reste du diff n'est que de l'ajout.
 ---
 
 ## Techniques apprises
+
+**2026-11-30 (VEILLE DU LUNDI) — GOOGLE A PUBLIÉ LE 24/11/2026 UNE PAGE QUI
+TRANCHE, EN SOURCE PRIMAIRE, LA QUESTION DU `llms.txt` ET CELLE DES « FICHIERS
+POUR IA ». C'EST LE SEUL ACQUIS VRAIMENT NEUF DE CETTE VEILLE, ET IL VAUT PLUS
+QUE TOUT LE RESTE.**
+
+**Source primaire, lue ce jour** : `developers.google.com/search/updates`
+(journal officiel des changements de documentation) donne, à la date du
+**24 novembre 2026**, deux ajouts :
+1. **« Added documentation about generative AI controls and attribution »** —
+   deux pages neuves, l'une sur le contrôle de l'usage du contenu par l'IA
+   générative de Google, l'autre sur **l'attribution et la factualité dans les
+   fonctionnalités génératives de Search**.
+2. **« Added a ranking section to the Search Central documentation »** — trois
+   pages neuves : principes de classement, comment se tenir informé des mises à
+   jour de classement, et comment **signaler un changement de classement**.
+
+**Ce que la page d'attribution écrit, et qui est directement applicable ici**
+(`developers.google.com/search/docs/appearance/ai-features`, lue le 30/11) :
+
+- 🔴 **« you don't need to create new machine readable files, AI text files, or
+  markup to appear in these features ».** ✅ **C'est la confirmation en source
+  primaire de la décision du 23/11 : ne pas investir une minute de plus dans
+  `llms.txt`.** 📌 **Le fichier reste servi (200) parce qu'il dérive d'`ARTICLES`
+  et ne coûte rien — mais il ne faut plus jamais le traiter comme un chantier.**
+- 🔴 **L'éligibilité aux AI Overviews et à AI Mode = être indexé ET pouvoir être
+  affiché avec un extrait (« snippet »). « There are no additional technical
+  requirements ».** 📌 **Donc le levier GEO n'est pas un balisage exotique :
+  c'est l'indexation, l'extrait, et le maillage interne.** **Ce qui valide
+  l'angle du chantier du jour**, et plus généralement la série de chantiers de
+  maillage des 22, 24, 28 et 30/11.
+- 🔴 ⚠️ **`nosnippet`, `data-nosnippet`, `max-snippet` et `noindex` LIMITENT
+  cette éligibilité.** ✅ **Contrôle fait le 30/11 sur 8 pages clés en
+  production : aucune ne porte de `nosnippet` ni de `max-snippet`, aucun
+  `X-Robots-Tag`, aucun `noindex`.** Le seul `data-nosnippet` du site est celui
+  d'`/annonces`, **posé volontairement sur le bloc de biens FICTIFS** (intention
+  écrite en commentaire dans `app/annonces/page.tsx`) — **à ne pas « corriger »**,
+  mais 📌 **à garder en tête : ce bloc-là est, par construction, inéligible aux
+  fonctionnalités génératives. C'est voulu.**
+- ✅ **« make structured data match visible text »** figure dans la liste des
+  fondamentaux. 📌 **C'est exactement la règle de parité `FAQPage` que ce
+  chantier applique par programme depuis des semaines : elle est maintenant
+  adossée à une source primaire, plus seulement à la crainte d'un mismatch.**
+- 🆕 **Mécanique utile à connaître : la « query fan-out »** — AI Overviews et
+  AI Mode lancent **plusieurs recherches dérivées** de la question, et Google
+  écrit que c'est ce qui leur permet d'afficher **un ensemble de liens plus
+  large et plus divers** que le Search classique. 📌 **Conséquence pratique :
+  une page peut être citée sur une question qu'elle ne cible pas littéralement,
+  si elle répond nettement à une sous-question. C'est l'argument le plus fort
+  en faveur des H2 formulés en questions réelles** (étape 4 de la consigne).
+- 🆕 **Mesure : le trafic venu des fonctionnalités IA est compté dans le rapport
+  Performances de la Search Console, sous le type de recherche « Web »** — il
+  n'y a pas de filtre dédié. 📌 **À dire à Tony s'il demande un jour « combien
+  l'IA nous amène » : la réponse honnête est qu'on ne peut pas l'isoler.**
+- ⚠️ **Délai annoncé entre une modification et sa prise en compte : « several
+  days to several months ».** 📌 **Un argument de plus pour ne pas conclure d'un
+  run sur l'autre.**
+
+⚠️ **UNE PRÉCISION DE MÉTHODE, POUR NE PAS PERDRE DE TEMPS DEMAIN** : l'URL de
+la page de *contrôles* a été devinée
+(`/search/docs/crawling-indexing/generative-ai-controls`) et répond **404**.
+Seule la page d'attribution a été lue. **Le contrôle d'usage pour l'IA
+générative y est désigné par le nom `Google-Extended`.** 📌 **Si ce point doit
+être creusé un jour, partir de `developers.google.com/search/updates` et suivre
+le lien, ne pas deviner l'URL.**
+
+🔴 **ET LA PARTIE DÉCEVANTE DE LA VEILLE, CONSIGNÉE POUR NE PAS LA REFAIRE
+CHAQUE LUNDI : SUR « COMMENT SE FAIRE CITER PAR CHATGPT ET PERPLEXITY », LA
+LITTÉRATURE DISPONIBLE EST QUASI ENTIÈREMENT VENDEUSE D'OUTILS.** Deux
+recherches larges n'ont rendu que des études d'éditeurs de plateformes de
+« AI visibility » (babel42, omnifamous, paradigmmedia, lumengeo, onelittleweb,
+clariola, thestacc…), aux méthodes non comparables et souvent sans échantillon
+publié. ⛔ **Aucun chiffre de ces sources n'a été repris, et aucun ne doit
+l'être** : ni les « 71 % des citations de ChatGPT vont à des sites absents de la
+page 1 », ni les « 68 % des requêtes locales », ni les multiplicateurs du type
+« 2,7× plus de chances d'être cité ». **Ils ne sont pas vérifiables et le client
+a explicitement refusé les chiffres non sourcés.**
+📌 **Règle pour les veilles suivantes : ne lire que les journaux de
+documentation et les blogs officiels (Google Search Central, OpenAI,
+Perplexity). Si la veille ne rend que des blogs d'éditeurs, l'écrire et passer
+au chantier — c'est ce qui a été fait ce jour, et ça a pris dix minutes au lieu
+d'une heure.**
 
 **2026-11-29 — `codes.droit.org` SERT AUSSI LE CODE DE LA CONSOMMATION, ET LE
 BACKLOG ATTENDAIT CETTE CONFIRMATION DEPUIS LE 23/11.** Le candidat n°8 des
