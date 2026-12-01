@@ -188,6 +188,17 @@
   posée à Tony le 28/11 **reste sans réponse et N'A PAS été renotifiée** (règle
   du journal : pas de répétition sans fait neuf). Le chantier du jour est un
   travail interne qui n'attend rien de lui. **Toujours neuf notifications au total.**
+- ⚠️ **LE STOP HOOK ANNONCE 2 COMMITS NON POUSSÉS — VINGTIÈME FOIS, ET C'EST
+  TOUJOURS FAUX.** « There are 2 unpushed commit(s) on branch
+  `claude/dazzling-feynman-fjkm2s` ». Le compte (2) correspond aux deux commits
+  du run (`73da564`, `8ea01af`) — même piège de vraisemblance que les dix-neuf
+  fois précédentes. ✅ **Contrôle refait à l'identique :**
+  `ls-remote origin refs/heads/main` = **`8ea01af`** = `HEAD`,
+  `merge-base --is-ancestor HEAD FETCH_HEAD` = **OUI**, `ls-remote` de la
+  branche du conteneur = **0 ref**, arbre **propre**, `@{u}` = **AUCUN**.
+  📌 **Comportement normal du hook quand on pousse en `git push origin HEAD:main`.
+  Consigné en une ligne, rien de plus — et cette ligne-ci crée un commit que le
+  hook signalera à son tour : c'est attendu.**
 - ⚠️ **ARCHIVAGE DU JOURNAL NON FAIT** : 32 611 lignes, ~2,25 Mo au démarrage.
   **Toujours en attente.** 📌 **Ce run ne l'a pas lu en entier** : « État des
   lieux », les bornes des sections, le haut de « Chantiers en attente », le haut
