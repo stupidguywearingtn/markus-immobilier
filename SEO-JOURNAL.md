@@ -14,6 +14,186 @@
 
 *(mis à jour à chaque run, à partir de mesures réelles — pas de recopie de notes)*
 
+**Au 2026-12-01 (mardi)**
+
+- ✅ **LE RUN A EU LIEU, IMMÉDIATEMENT APRÈS CELUI DU 30/11.** Aucun manque
+  depuis le 18/11. **Deux manques en 95 jours** (05/11 et 18/11).
+- ✅ **AUCUN ÉCART DE `main`, CONTRÔLE FAIT AVANT TOUT `fetch`.** `HEAD` de
+  départ = **`f1d688b`**, `git ls-remote origin refs/heads/main` = **`f1d688b`** :
+  identiques. **Aucun commit tiers.**
+- ⚠️ **Conteneur démarré sur `claude/dazzling-feynman-fjkm2s`**, pas sur `main`.
+  **Trentième constat consécutif**, nom différent chaque fois.
+- ⚠️ **`node_modules` absent au démarrage** — `npm ci` avant tout contrôle.
+  **Soixante-cinquième constat identique** (21/09 → 01/12).
+- ⚠️ **Auteur Git du conteneur = `Claude <noreply@anthropic.com>` au démarrage.**
+  Reconfiguré en `Yanis Ouammou` avant le commit. **Quarante-huitième confirmation.**
+- ✅ **LE CHANTIER DU 30/11 EST CONFIRMÉ EN PRODUCTION, 5 LIENS SUR 5 ET LES
+  3 CHAÎNES TÉMOINS AVEC**, contrôle d'usage fait en premier comme le backlog le
+  demandait. `curl -sL` rend **exactement 1 `href="/agence-immobiliere-villeurbanne"`
+  sur chacune des 5 pages** (il rendait 0 sur les 5 avant le run), et « pas à qui
+  confier la vente », « La commune a sa propre page » et « ce qui départage tient
+  surtout au mode d'exercice » sont servies. 📌 **Le chantier du 30/11 est clos :
+  ne pas le rouvrir.**
+
+- 🔴 **LE *CORE UPDATE* DE DÉCEMBRE TOURNE TOUJOURS — J+7.** Relevé comme les six
+  veilles sur la **source primaire** (historique « Ranking » du tableau de bord
+  d'état de Google Search), **dé-balisé depuis le HTML brut** : « December 2026
+  core update », **24 Nov 2026**, colonne « Duration » = **« Information »** ;
+  « November 2026 core update », 10 Nov 2026, **« 13 days, 20 hours »**.
+  ⛔ **Donc rien de ce qui est mesuré aujourd'hui n'est interprétable**, et
+  ⛔ **toujours aucune prédiction de date de fin** : le seul signal reste
+  l'apparition d'une durée. **Le contrôle a coûté une ligne de `curl`.**
+
+- 🟡 **SERP DU JOUR, MESURÉE AVANT D'ÉCRIRE — SITE ABSENT, ET LA SERP EST TENUE
+  PAR UN SEUL RÉSEAU.** Requête « estimation immobilière Lyon agence gratuite » :
+  **20 résultats, site absent.** `laforet` **×14** (une URL par agence ET par
+  typologie : `/lyon3-partdieu/estimer/immeuble`, `/lyon-7/estimer/maison`…),
+  `orpi`, `capifrance` ×2, `laforet/outils/pre-estimer`.
+  📌 **Le constat qui compte : aucun de ces résultats ne publie un prix.** Ils
+  vendent le formulaire, pas la donnée — « une première estimation », « une
+  fourchette de prix fiable », sans un seul chiffre lyonnais.
+  📌 **C'est exactement le créneau que le chantier du jour occupe.**
+  ⚠️ **Mesurée à J+7 d'un core update : relevé, pas conclu. Remesure : 15/12.**
+  ⚠️ **Les deux requêtes commerciales principales n'ont PAS été remesurées ce
+  jour** : échéance au **14/12**, fixée le 30/11. Ne pas l'avancer.
+
+- 🟢 🔴 **CHANTIER DU JOUR — CONTENU, conformément à l'alternance (29/11 contenu
+  → 30/11 non-contenu → 01/12 contenu) : `/estimation-immobiliere-lyon`, LA PAGE
+  STRATÉGIQUE LA PLUS FAIBLE DU SITE (favori n°1 du backlog), EST RECONSTRUITE
+  AVEC UN JEU DE DONNÉES QUE PERSONNE NE PUBLIE.**
+- ✅ **LE CONTRÔLE DE REPRODUCTION A ÉTÉ JOUÉ AVANT TOUT CALCUL NEUF, ET IL A
+  SERVI** (règle du 13/10 : reproduire une statistique DÉJÀ publiée avant d'en
+  publier une neuve depuis la même source). La population du journal
+  — **Vente · exactement UNE ligne « Appartement » par `id_mutation` · surface
+  ≥ 10 m² · 800 ≤ €/m² ≤ 12 000 · médiane** — appliquée à `69266.csv` rend
+  **n = 1 876, médiane 3 566,8 €/m², surface médiane 62 m², prix médian
+  195 000 €** : **les quatre valeurs publiées, au chiffre près.**
+  📌 **Les jeux lyonnais et villeurbannais du site sont donc solidaires**, et la
+  page le dit au lecteur (c'est un argument de crédibilité, pas une note interne).
+- 🆕 ⚠️ **ET LA PREMIÈRE INTERPRÉTATION DE CETTE POPULATION ÉTAIT FAUSSE, AVEC
+  UN ÉCART DE 1 656 VENTES.** « Une seule ligne bâtie par mutation » avait été
+  lu comme « mutations dont la SEULE ligne bâtie est un appartement » : **n = 220,
+  médiane 3 831,6 €/m², surface médiane 32,5 m²** — des chiffres qui auraient
+  fait écrire que Villeurbanne se vend 3 832 €/m². La bonne lecture est
+  **« exactement une ligne du type demandé par mutation », les dépendances et
+  stationnements restant tolérés**. ✅ **Cinq variantes ont été testées et
+  comparées aux quatre valeurs publiées avant d'en retenir une.**
+  📌 **Règle : une population décrite en prose se vérifie en la rejouant sur une
+  statistique connue, jamais en la relisant.** Les deux lectures sont
+  grammaticalement défendables ; seul le chiffre tranche.
+- ✅ **L'APPORT N°1, ET C'EST UNE DONNÉE PROPRE AU CLIENT** : les **médianes par
+  ARRONDISSEMENT de Lyon**, calculées sur les **6 689 ventes d'appartements de
+  2025**. Médiane ville **4 470 €/m²**, bien médian **242 600 € pour 61 m²**.
+  De **3 707 €/m² (Lyon 5e)** à **5 473 €/m² (Lyon 6e)**, soit **48 % d'écart**.
+  T2 médian **215 520 € (48 m²)**, T3 médian **300 000 € (69 m²)**, de
+  **239 000 € (8e)** à **416 000 € (6e)**. Maison **5 278 €/m² mais sur 177
+  ventes seulement** — publié AVEC son `n` et présenté comme une indication.
+  📌 **Aucune page du site ne portait de médiane lyonnaise par arrondissement**
+  (`grep` de `6938`, `arrondissement`, `€/m²`+`lyon` fait AVANT d'écrire :
+  `lib/loyers.ts` porte des LOYERS par arrondissement, aucun prix de vente).
+- ✅ **L'APPORT N°2, ET C'EST LUI QUI EST VRAIMENT CITABLE PARCE QU'IL CONTREDIT
+  LE SENS COMMUN** : **la dispersion À L'INTÉRIEUR d'un arrondissement dépasse
+  l'écart entre les médianes des arrondissements.** La moitié centrale des ventes
+  de Lyon 5e va de **2 919 à 4 612 €/m²** — cette seule fourchette couvre presque
+  tout l'éventail lyonnais (3 707 → 5 473). Sur Lyon entier : **3 667 à
+  5 267 €/m², soit 97 600 € d'écart sur 61 m²**.
+  ✅ **Et le rapport 3e/1er quartile est publié arrondissement par
+  arrondissement** : **1,58 (5e), 1,54 (9e), 1,53 (8e)** contre **1,33 (3e),
+  1,34 (6e et 7e)**. 📌 **Lu dans les deux sens, ce qui est l'honnêteté du
+  tableau** : dans un arrondissement homogène la médiane est utile, dans un
+  arrondissement dispersé elle est trompeuse. **C'est un argument POUR la visite
+  d'un conseiller qui s'appuie sur une mesure, pas sur une promesse.**
+- ✅ **L'APPORT N°3 — LE MARCHÉ 2024 → 2025, LES DEUX ANNÉES SUR LA MÊME
+  EXTRACTION ET LA MÊME POPULATION** (pour que l'écart mesure le marché, pas un
+  changement de méthode) : médiane **4 485 → 4 470 €/m², soit − 0,3 %**, mais
+  volume **5 759 → 6 689 ventes, soit + 16 %**. 📌 **La lecture publiée : le
+  marché s'est débloqué AVANT que les prix ne remontent.** Par arrondissement :
+  **2e − 6,2 %**, 1er − 3,6 %, contre **6e + 4,6 %**, 9e + 1,7 %, 7e + 1,4 % ;
+  et les plus fortes hausses de VOLUME sont dans les arrondissements les moins
+  chers (**+ 28 % dans le 9e**, + 20 % 8e, + 18 % 7e) — « les acheteurs sont
+  revenus par le bas du marché ».
+- ✅ **L'APPORT N°4 — LA QUESTION DU BACKLOG N°4 EST TRAITÉE, TRANSPOSÉE À LYON** :
+  un H2 explique **pourquoi deux sites annoncent deux prix différents** (année ·
+  prix demandé ou prix signé · périmètre commune ou métropole · typologie
+  appartements seuls ou mélangés). 📌 **L'apport n'est pas un prix de plus,
+  c'est la grille de lecture** — exactement ce que le backlog demandait.
+- ✅ **GEO APPLIQUÉ SUR TOUTE LA PAGE** : **7 H2, tous formulés en questions
+  réellement posées à voix haute**, et **chacun ouvre par une réponse nette et
+  autonome en 2-3 phrases** avant tout développement. **`FAQPage` de 6 questions
+  créée** (la page n'en avait aucune — c'était la **seule page argent sans
+  `FAQPage`**), **`HowTo` de 3 étapes créé**, `WebPage`/`Service`/`BreadcrumbList`
+  conservés. **La population de calcul est publiée en clair sur la page**, pas
+  seulement en commentaire de code : c'est ce qui se fait citer.
+- ✅ **ANTI-CANNIBALISATION ET ANTI-DOUBLON VÉRIFIÉS AVANT D'ÉCRIRE** (leçon du
+  29/11 : le `grep` vient AVANT la recherche). **Les 289 questions `q: "…"` du
+  dépôt ont été extraites par programme et comparées aux 6 nouvelles :
+  0 collision**, et **aucune question existante du site ne publie un prix
+  lyonnais** (les 5 questions contenant « Lyon » portent sur les frais de
+  notaire, les délais de vente et l'estimation en général).
+- ✅ **`dateModified` AVANCÉ, ET C'EST JUSTIFIÉ, PAS AUTOMATIQUE** :
+  `lib/seo/lastmod.ts` passe de **`2026-09-08` à `2026-12-01`** pour cette seule
+  page — le contenu change vraiment (1 557 → 2 651 mots). **Les trois
+  consommateurs suivent la même ligne** : « Dernière mise à jour : 1 décembre
+  2026 » visible, `dateModified` du JSON-LD, et `lastmod` du sitemap, vérifiés
+  identiques en rendu. **Aucune autre date du fichier touchée.**
+- ✅ **`llms.txt` MIS À JOUR, ET C'EST LA SEULE EXCEPTION ASSUMÉE À LA DÉCISION
+  DU 23/11** : la ligne de la page disait « estimation gratuite d'un bien à Lyon,
+  basée sur les ventes réelles » — **une ligne vraie mais vide**, pour une page
+  qui porte désormais 15 chiffres. Elle est remplacée par un paragraphe dense
+  comme ceux de `/vendre` et `/acheter`. 📌 **Ce n'est pas un investissement
+  dans `llms.txt` comme levier** (décision du 23/11 inchangée) : **c'est la mise
+  en cohérence d'une description avec un contenu qu'on vient de changer**, ce que
+  l'étape 4 de la consigne demande explicitement. **Les 54 autres lignes du
+  fichier n'ont pas été touchées.**
+- ✅ **MESURES APRÈS** : `/estimation-immobiliere-lyon` passe de **1 557 à
+  2 651 mots rendus** (× 1,70), de **4 à 7 H2 de section**, de **0 à 1 `FAQPage`**
+  (6 questions), de **0 à 1 `HowTo`** (3 étapes), et de **3 à 5 blocs
+  `ld+json`**. 📌 **Elle n'est plus l'outlier du site** : sa jumelle
+  villeurbannaise rend 5 773 mots, mais celle-ci porte deux tableaux de données
+  que la jumelle n'a pas.
+- ✅ **CONTRÔLES** : `tsc --noEmit` **0** ; `eslint` sur les 3 fichiers **0** ;
+  `next build` **OK** ; **parité visible ↔ JSON-LD `FAQPage` vérifiée par
+  programme sur les 6 questions ET les 6 réponses : 0 écart** ; **0 `**`,
+  0 `](`, 0 `&apos;`, 0 `&quot;`, 0 `undefined`, 0 `NaN`** dans le texte visible ;
+  **typographie 0 apostrophe courbe, 0 insécable, 0 guillemet droit** (le fichier
+  jumeau n'en porte aucun non plus — contrôlé en codepoints avant d'écrire) ;
+  **débordement horizontal de page = 0 en 390 px ET en 1440 px** ;
+  `/llms.txt` **200**, sitemap **55 URL** (inchangé), `/`,
+  `/estimation-immobiliere-villeurbanne` et la page cible **200**.
+- ⚠️ **UN DÉFILEMENT INTERNE DE 188 px SUR LE PREMIER TABLEAU À 390 px, ET C'EST
+  ASSUMÉ, PAS UNE RÉGRESSION.** Le plancher documenté du gabarit est de
+  130-155 px pour un tableau à **4 colonnes** (`min-w-[480px]`) ; celui-ci en a
+  **5** (arrondissement · ventes · médiane · T2 · T3), le second en a 4 et rend
+  **132 px**, pile dans le plancher. **Le débordement de PAGE reste 0** : le
+  tableau défile dans son propre cadre, ce que le composant est fait pour faire.
+  📌 **Ne pas « corriger » en retirant la colonne `n` : publier l'effectif est
+  ce qui rend la médiane vérifiable.**
+- 🆕 ⚠️ **DEUX PIÈGES DE MESURE ATTRAPÉS CE JOUR, TOUS DEUX HORS CODE — VOIR
+  « Techniques apprises ».** (1) `next build` a échoué **deux fois** sur des
+  erreurs de police Google Fonts alors que le tabla était propre, et a réussi
+  après `rm -rf .next` : **cache Turbopack empoisonné par un échec réseau
+  transitoire**, et la corrélation apparente avec mon changement était fausse.
+  (2) Un `next start` laissé tourné servait **l'ancien `llms.txt`** après le
+  rebuild, ce qui a fait croire une minute que l'édition n'avait pas pris.
+- 🔴 **L'ACCUEIL EST TOUJOURS SERVI SANS LA SECTION « QUI SOMMES-NOUS » —
+  TRENTE-TROISIÈME JOUR.** **Non recontrôlé en ligne ce jour** (le chantier ne
+  touche pas l'accueil). **Non corrigé, et c'est volontaire** (page de Tony,
+  règle des 90 jours). ⚠️ **NON renotifié.**
+- 🔴 **INVITATION DISCORD TOUJOURS MORTE**, non recontrôlée ce jour (contrôle du
+  26/11 : `code 10006`). **Trente-neuvième jour au moins.** ⚠️ **NON renotifiée**
+  (8 notifications déjà envoyées, aucune action possible de notre côté).
+- ⚠️ **LE GRAND TABLEAU « Positions mesurées » EST TOUJOURS FIGÉ AU 04/10.**
+  **Les mesures vivent dans ces blocs « État des lieux ».**
+- ⚠️ **AUCUNE NOTIFICATION ENVOYÉE CE JOUR.** La question des délais de vente
+  posée à Tony le 28/11 **reste sans réponse et N'A PAS été renotifiée** (règle
+  du journal : pas de répétition sans fait neuf). Le chantier du jour est un
+  travail interne qui n'attend rien de lui. **Toujours neuf notifications au total.**
+- ⚠️ **ARCHIVAGE DU JOURNAL NON FAIT** : 32 611 lignes, ~2,25 Mo au démarrage.
+  **Toujours en attente.** 📌 **Ce run ne l'a pas lu en entier** : « État des
+  lieux », les bornes des sections, le haut de « Chantiers en attente », le haut
+  de « Techniques apprises » et le passage du 10/11 sur la population DVF
+  (retrouvé par `grep`, et c'est lui qui a rendu le chantier possible).
+
 **Au 2026-11-30 (lundi)**
 
 - ✅ **LE RUN A EU LIEU, IMMÉDIATEMENT APRÈS CELUI DU 29/11.** Aucun manque
@@ -8128,6 +8308,38 @@ Deux enseignements de SERP, utiles pour choisir les prochains chantiers :
 
 ## Chantiers faits
 
+### 2026-12-01 — `/estimation-immobiliere-lyon` : la page la plus faible du site reçoit les médianes par arrondissement que personne ne publie
+
+- **Chantier CONTENU** (alternance : 29/11 contenu → 30/11 non-contenu → **01/12 contenu**),
+  favori n°1 du backlog depuis le 30/11.
+- **Avant** : 1 557 mots rendus, **0 `FAQPage`** (seule page argent sans FAQ), 4 H2,
+  3 blocs `ld+json`, `dateModified` au 2026-09-08. **Après** : **2 651 mots**, **7 H2
+  en questions**, **`FAQPage` de 6 questions**, **`HowTo` de 3 étapes**, 5 blocs `ld+json`.
+- **Contrôle de reproduction joué AVANT tout calcul neuf** (règle du 13/10) : la population
+  du journal appliquée à `69266.csv` rend **n = 1 876 / 3 566,8 €/m² / 62 m² / 195 000 €**,
+  soit les quatre valeurs publiées **au chiffre près**. 5 variantes testées, 1 retenue.
+- **Données neuves publiées** (DVF 2025, extraction du 01/12, 6 689 ventes d'appartements) :
+  médiane Lyon **4 470 €/m²** ; par arrondissement **3 707 € (5e) → 5 473 € (6e)**, 48 % d'écart ;
+  T2 médian **215 520 €**, T3 médian **300 000 €**, T3 de **239 000 € (8e)** à **416 000 € (6e)** ;
+  maison **5 278 €/m² sur 177 ventes** (publié avec son `n`) ; **dispersion interquartile par
+  arrondissement** (rapport 1,58 dans le 5e → 1,33 dans le 3e) ; **2024 → 2025 : médiane − 0,3 %,
+  volume + 16 %**.
+- **L'apport analytique, et c'est lui qui est citable** : la dispersion **À L'INTÉRIEUR** d'un
+  arrondissement dépasse l'écart entre les médianes des arrondissements (la moitié centrale du
+  5e, 2 919 → 4 612 €/m², couvre presque tout l'éventail lyonnais).
+- **SERP mesurée avant d'écrire** : « estimation immobilière Lyon agence gratuite », 20 résultats,
+  site absent, `laforet` ×14 — **et aucun résultat ne publie un prix**.
+- **Anti-doublon** : 289 questions `q: "…"` du dépôt extraites par programme, **0 collision** avec
+  les 6 nouvelles ; aucune question existante ne publiait de prix lyonnais.
+- **Aussi touché** : `lib/seo/lastmod.ts` (2026-09-08 → 2026-12-01, cette seule page) et
+  `app/llms.txt/route.ts` (la ligne de la page, vide de chiffres, remplacée par un paragraphe dense).
+- **Contrôles** : `tsc` 0, `eslint` 0, `next build` OK, parité visible ↔ `FAQPage` 6/6 questions et
+  6/6 réponses, 0 défaut de rendu, débordement de page 0 en 390 px et 1440 px, sitemap 55 URL.
+- **Non fait, et pourquoi** : le **rendement par arrondissement** (loyers de `lib/loyers.ts` datés
+  « 2023/2024 indicatif » — croiser un prix 2025 avec un loyer 2023 produirait un faux) ; les **liens
+  entrants du blog vers cette page** (c'est le chantier NON-CONTENU de demain, et sa condition
+  bloquante est désormais levée) ; l'**archivage du journal**.
+
 ### 2026-11-30 (2e déclenchement) — Aucun changement du client, aucun chantier : le run du jour avait déjà eu lieu (maillage vers `/agence-immobiliere-villeurbanne`, `d47fc73`)
 
 - **Déclenchement en double** : `ls-remote` = `848cadb` = `HEAD` après `checkout -B main origin/main`,
@@ -14683,6 +14895,192 @@ local sur 2022. Contrôle de routine, pas de temps de chantier (règle du 28/09)
 
 Par ordre d'impact estimé. **Alterner les angles** — ne pas refaire deux jours
 de suite un chantier « contenu blog ».
+
+**Angle du dernier run : CONTENU — `/estimation-immobiliere-lyon` reconstruite
+sur un calcul DVF propre par arrondissement** (01/12 : 1 557 → **2 651 mots
+rendus**, 4 → **7 H2** tous en questions, **`FAQPage` de 6 questions** et
+**`HowTo` de 3 étapes** créés ; deux tableaux de données neufs — médianes et
+T2/T3 par arrondissement sur **6 689 ventes 2025**, et dispersion interquartile
+par arrondissement ; l'apport vraiment citable est que **la dispersion INTERNE à
+un arrondissement dépasse l'écart entre les médianes des arrondissements** ;
+`llms.txt` remis en cohérence sur cette seule ligne ; `dateModified` avancé au
+01/12, à juste titre).
+
+→ 🔴 **L'ANGLE DU PROCHAIN RUN (02/12, mercredi) DOIT ÊTRE DU NON-CONTENU**
+(alternance : 29/11 contenu → 30/11 non-contenu → **01/12 contenu**).
+🟢 **Veille du lundi faite le 30/11 — prochaine échéance : lundi 07/12.**
+
+🟡 **CONTRÔLE D'USAGE DÛ AU DÉMARRAGE DU 02/12, ET IL COÛTE UNE MINUTE** :
+vérifier que la page du 01/12 est servie en production.
+⚠️ **Suivre les redirections (`curl -sL`)** : le domaine sans `www` répond 308.
+**Chaînes qui n'existaient pas avant ce run**, sur `/estimation-immobiliere-lyon` :
+« l'écart de prix À L'INTÉRIEUR d'un arrondissement lyonnais »,
+« Les acheteurs sont revenus par le bas du marché » et
+« elle redonne les 3 567 €/m² publiés sur notre page ».
+📌 **Et les contrôles qui comptent : `grep -c FAQPage` ≥ 1** (il rendait **0**
+avant ce run), **`grep -c '"@type":"HowTo"'` ≥ 1** (0 avant), et
+**« Dernière mise à jour : 1 décembre 2026 »** visible.
+📌 **Le `<title>` n'a PAS changé** ; la `metaDescription`, elle, **a changé**
+(elle porte désormais « médiane 4 470 €/m² sur 6 689 ventes 2025 »).
+
+🔴 **À LIRE AVANT TOUTE CONCLUSION SUR UNE POSITION : LE « DECEMBER 2026 CORE
+UPDATE », DÉMARRÉ LE 24/11, TOURNAIT TOUJOURS LE 01/12 (J+7).** Relevé sur le
+tableau de bord d'état de Google Search, dé-balisé depuis le HTML brut.
+⛔ **Relever à l'échéance, ne pas conclure.** ⛔ **Ne pas prédire de date de fin**
+(11 j 21 h à 45 j sur les 41 entrées du tableau) : **le seul signal est
+l'apparition d'une durée.** 📌 **À recontrôler chaque jour, une ligne de `curl`.**
+
+🟢 **CANDIDATS NON-CONTENU POUR LE 02/12, par ordre d'impact :**
+  1. 🔴 **DONNER AU BLOG UN LIEN VERS `/estimation-immobiliere-lyon` ET VERS
+     `/acheter`** — **et la condition posée le 30/11 est maintenant LEVÉE.**
+     Le relevé du 30/11 donnait **2 liens contextuels et 0 depuis le blog** pour
+     la page Lyon, **5 et 0** pour `/acheter`, et disait « ne l'ouvrir
+     qu'APRÈS le chantier contenu n°1 : lier une page de 1 557 mots sans
+     `FAQPage` sert moins que de la renforcer d'abord ». ✅ **C'est fait le
+     01/12 : la page porte 2 651 mots, une `FAQPage` et deux tableaux de
+     données.** 📌 **Les hôtes naturels existent et sont identifiés** : les
+     articles lyonnais `investir-locatif-lyon`, `vendre-appartement-lyon-etapes`,
+     `achat-immobilier-lyon-checklist`, `frais-de-notaire-lyon-2026`,
+     `vendre-vite-lyon`, `rentabilite-locative-lyon` — et l'angle de renvoi est
+     désormais **évident et non redondant** : aucun d'eux ne porte de médiane
+     lyonnaise par arrondissement. ⚠️ **Garde-fous du 27/11 à rejouer**
+     (ancre unique dans tout le fichier, dans les bornes de l'article, jamais
+     après `faq:`, hôte ne liant pas déjà la cible, contrôle typographique) et
+     ⚠️ **le script doit compter les DEUX syntaxes** (`href="/x"` en JSX,
+     `](/x)` en markdown) — erreur de mesure du 30/11.
+  2. 🟡 **DEUX ARTICLES NE LIENT AUCUNE PAGE ARGENT** : `charges-copropriete`
+     (**9 liens entrants**, 5ᵉ article le plus cité, **aucun lien sortant vers
+     une page argent**) et `capacite-emprunt-immobilier` (2). ⚠️ **Ne poser un
+     lien que si la phrase est inconditionnellement vraie et utile.**
+     📌 **Cible naturelle de `charges-copropriete` : `/gestion-locative` ou
+     `/faire-gerer` (syndic), à vérifier avant d'écrire.**
+  3. 🟡 **FAIRE LIER `vendre-appartement-lyon-etapes` PAR `app/vendre/page.tsx`.**
+     Relevé du 28/11 : la page de destination du parcours vendeur lie neuf
+     articles et PAS la chronologie d'une vente. ⚠️ **Prose en JSX.**
+     📌 **Faire le n°5 dans le même passage, c'est le même fichier.**
+  4. 🟡 **FAIRE LIER LE H2 DU 29/11 DEPUIS `/honoraires`.** La page lie déjà
+     `cout-gestion-locative`, mais sa FAQ « Pourquoi une agence doit-elle
+     afficher son barème ? » **ne dit pas ce que risque celle qui ne l'affiche
+     pas**. ⚠️ **Écrire une phrase neuve, ne pas réancrer.**
+  5. 🟡 **ALIGNER `app/vendre/page.tsx` SUR LA FORMULATION DES 1° ET 2°.**
+     Levée d'ambiguïté, pas correction d'erreur.
+  6. 🟡 **CHERCHER D'AUTRES PAIRES DE PAGES QUI TRAITENT LE MÊME MOMENT SANS SE
+     CITER.** Recette dans « Techniques apprises » du 24/11. ⚠️ **Ne poser un
+     lien que si le relevé donne 0 occurrence croisée.**
+  7. 🟡 **TRANCHER L'HYPOTHÈSE DU 19/11 SUR `vendre-sans-agence`** (sanction
+     attachée à la remise de l'état des risques en première visite). **Une
+     lecture du V de `L125-5` alinéa par alinéa suffit.** 📌 **La voie
+     `codes.droit.org` est éprouvée quatre fois.** ⚠️ **Trois pages en dépendent.**
+  8. 🟡 **DONNER AUX FICHES D'ANNONCE UN LIEN VERS LEUR PAGE DE QUARTIER.**
+     Écarté le 22/11. 📌 **Ne l'ouvrir qu'en écrivant une phrase inconditionnelle.**
+  9. 🟢 **AUDITER LES AUTRES TEXTES PORTÉS PAR DU CODE ET RENDUS PAR UN BLOC DE
+     L'ÉDITEUR** (leçon du 11/11).
+ 10. 🟢 **RELANCER `justice.fr`** (maintenance les 31/10 et 02/11, **trente runs**
+     sans recontrôle). **Contrôle à deux temps obligatoire.**
+ 11. 🟢 **VÉRIFIER QUE L'INSTITUTION DU DPU N'A PAS BOUGÉ DEPUIS LE 13/05/2019.**
+ 12. 🟢 **CORRIGER `lib/page-builder/definitions.tsx`** (« une vente plus
+     rapide ») — **0 occurrence en production**, donc **jour creux uniquement.**
+ 13. 🟢 **CORRIGER LES DEUX `<a>` INTERNES DE `/mentions-legales`.** **Jour creux.**
+ 14. 🟡 **ARCHIVER LE JOURNAL.** **32 611 lignes, ~2,25 Mo au démarrage du 01/12.**
+     ⚠️ **Ne jamais archiver « État des lieux » ni « Chantiers en attente ».**
+
+🟢 **CANDIDATS CONTENU POUR LE RUN D'APRÈS (03/12), par ordre d'impact :**
+  1. 🔴 🆕 **LE RENDEMENT LOCATIF PAR ARRONDISSEMENT DE LYON EST À PORTÉE, ET
+     C'EST LE PROLONGEMENT NATUREL DU CHANTIER DU 01/12** : le site porte
+     désormais les **prix de vente par arrondissement** (calcul du 01/12) et
+     `lib/loyers.ts` porte les **loyers médians par arrondissement** (17,4 €/m²
+     Lyon 1er … 14,0 €/m² Lyon 9e). Le croisement donnerait le **rendement brut
+     par arrondissement**, ce qu'aucun résultat de la SERP du jour ne publie.
+     ⛔ **MAIS C'EST BLOQUÉ PAR UNE VÉRIFICATION, ET ELLE EST OBLIGATOIRE** :
+     l'en-tête de `lib/loyers.ts` écrit « jeu 2023/2024 » et « valeurs médianes
+     **indicatives** », alors que `rentabilite-locative-lyon` publie un loyer
+     villeurbannais de **14,60 €/m²** présenté comme la médiane de la carte des
+     loyers — **et `loyers.ts` donne 14,6 pour Villeurbanne**, donc les deux
+     concordent, mais **le millésime réel du jeu n'est pas établi**.
+     ⚠️ **Croiser un prix 2025 avec un loyer 2023 produirait un rendement faux
+     et non sourçable.** 📌 **Vérifier d'abord le millésime à la source
+     (carte des loyers, data.gouv.fr) ; si c'est bien 2023/2024, soit ne pas
+     publier, soit publier en datant explicitement les DEUX jambes du calcul.**
+  2. 🔴 **`mandat-simple-ou-exclusif` MÉRITE D'ÊTRE ROUVERT** : `salengro-immo.fr`
+     a occupé le créneau local (SERP du 22/11). **2 315 mots rendus** — pas un
+     article faible, un article **concurrencé**. ⚠️ **Lire la page de Salengro
+     avant d'écrire.**
+  3. 🟡 **LA MATIÈRE FISCALE LUE LE 29/11 EST EN RÉSERVE, ET ELLE APPARTIENT À
+     `/gestion-locative` OU À `/faire-gerer`**, jamais à `cout-gestion-locative`
+     (cannibalisation évitée le 29/11). Trois points sourcés et non publiés :
+     (a) le **forfait de 20 € par local** du `e` de l'art. 31 I-1° s'AJOUTE aux
+     honoraires réels et ne peut pas être dépassé (BOI-RFPI-BASE-20-10 § 240) ;
+     (b) les frais versés à un tiers pour l'**ACQUISITION ou la CESSION** du
+     bien loué **ne sont pas déductibles** des revenus fonciers (§ 70) ;
+     (c) les **honoraires de syndic** ne se déduisent pas directement mais par
+     la provision pour charges, avec régularisation l'année suivante (§ 250).
+     ⚠️ **Vérifier avant d'écrire que `/gestion-locative` ne le porte pas déjà.**
+  4. ✅ **LA QUESTION « POURQUOI LES PRIX PUBLIÉS DIVERGENT » EST TRAITÉE pour
+     Lyon (H2 du 01/12). Elle reste OUVERTE pour Villeurbanne**, où l'écart
+     mesuré le 30/11 était de **700 €/m²** entre deux résultats de la même SERP
+     (`agence.immo` 4 267 €/m² contre `solvimo` 3 566 €/m²).
+     📌 **Le H2 lyonnais donne le gabarit : année · prix demandé ou signé ·
+     périmètre · typologie.** ⚠️ **Ne pas le recopier : la page villeurbannaise
+     doit nommer les sources réellement vues dans SA SERP.**
+  5. 🟡 **SI `compromis-de-vente-delais` EST ROUVERT, L'APPORT EST DÉJÀ
+     IDENTIFIÉ, ET CE N'EST PAS UN CHIFFRE** : les « 30 jours / un mois
+     minimum », les « 45 à 60 jours » et les « 3 mois » lus le 26/11 **ne
+     portent pas sur le même objet**. **Écrire la distinction, pas une
+     quatrième durée.**
+  6. 🟡 **LE SUJET DU PRORATA EST MESURÉ DEUX FOIS SANS RÉPONSE LOCALE**
+     (`taxe-fonciere-vente-qui-paie`). **Remesurer le 08/12 AVANT de décider.**
+  7. 🟡 **LA FAMILLE DU MEUBLÉ EST OUVERTE, ET ELLE EST VIDE SUR LE SITE.**
+     « bail mobilité », « colocation meublée Villeurbanne », « louer à un
+     étudiant Villeurbanne ». ⚠️ **Triple contrôle du 03/11.**
+  8. 🟡 **LA FAMILLE « ZÉRO OCCURRENCE » À ROUVRIR** : `donation-partage`,
+     `SCI familiale`, `prêt à taux zéro`, `déficit foncier`, `copropriété en
+     difficulté`. ⚠️ **Triple contrôle du 03/11.**
+  9. 🟢 **LA DURÉE ET LA RÉSILIATION D'UN MANDAT DE GESTION LOCATIVE SONT À
+     ZÉRO SUR LE SITE.** `/faire-gerer` publie la durée du mandat de SYNDIC,
+     personne ne publie celle du mandat de GESTION. ⚠️ **Exige une lecture du
+     décret n° 72-678 à la source avant d'écrire.**
+ 10. ⛔ **`capacite-emprunt-immobilier` RESTE BLOQUÉ** (35 % / 25 ans non lus sur
+     un texte primaire) — **et c'est désormais LE SEUL contenu du site sans
+     `FAQPage`**, la page Lyon ayant reçu la sienne le 01/12.
+     ⚠️ **Le 35 % et les 25 ans sont des normes HCSF, pas du code de la
+     consommation : vérifier où ils vivent réellement avant de rouvrir.**
+ 11. ⛔ **NE PAS RÉÉCRIRE** : `/estimation-immobiliere-lyon` (01/12) → **15/12** ·
+     `cout-gestion-locative` (29/11) → **13/12** ·
+     `vendre-vite-lyon` (27/11) → **11/12** ·
+     `vendre-appartement-lyon-etapes` (25/11) → **09/12** ·
+     `faire-offre-achat` (23/11) → **07/12** ·
+     `achat-immobilier-lyon-checklist` (21/11) → **05/12** ·
+     `questions-a-poser-visite` (19/11) → **03/12** ·
+     `prix-immobilier-villeurbanne-2026` → **03/12** ·
+     `preavis-depot-garantie-location-villeurbanne` et
+     `rentabilite-locative-lyon` (21/11) → **05/12**.
+     📌 **Rappel : un gel interdit la RÉÉCRITURE, pas l'ajout d'une phrase de
+     renvoi** — cinq phrases ont été ajoutées le 30/11 sur des articles gelés.
+     📌 **Le gel de la page Lyon n'interdit donc PAS le candidat non-contenu
+     n°1 de demain**, qui ajoute des liens ENTRANTS depuis le blog.
+ 12. ⛔ **NE PAS ÉCRIRE SUR LES HONORAIRES** : le contenu existe, le manque était
+     de la visibilité. **Remesurer le 05/12.**
+ 13. ⛔ **`/estimation-immobiliere-LYON` N'EST PLUS L'OUTLIER DU SITE** : le
+     relevé du 30/11 (1 557 mots, 0 `FAQPage`, 4 H2) est **PÉRIMÉ**. Ne pas le
+     rouvrir sur la foi de ce relevé.
+ 14. ⛔ **SI LES CHIFFRES LYONNAIS SONT UN JOUR REPUBLIÉS, TOUT RECALCULER.**
+     `latest` est un millésime **rafraîchi** : la DGFiP corrige après
+     publication, et le `n` de Villeurbanne a déjà fait 1 875 → 1 876 → 1 869
+     → **1 876 (mesuré le 01/12)** au fil des extractions, la médiane publiée
+     (3 567 €/m²) ne bougeant pas. ⛔ **Jamais patcher un chiffre isolé.**
+     📌 **La population exacte est écrite en commentaire d'en-tête de
+     `app/estimation-immobiliere-lyon/page.tsx` et publiée sur la page.**
+
+📅 **ÉCHÉANCES DE REMESURE** — la liste complète des SERP suivies est dans les
+blocs du 28/11 et du 29/11 ; une entrée s'ajoute :
+- 🆕 **« estimation immobilière Lyon agence gratuite »** (20 résultats, site
+  absent, `laforet` ×14, **et aucun résultat ne publie un prix**) → **15/12**.
+- **« agence immobilière Villeurbanne »** et **« estimation immobilière
+  Villeurbanne »** → **14/12**, échéance fixée le 30/11, **ne pas l'avancer**.
+  📌 **Ces deux-là sont les requêtes commerciales principales : c'est la
+  métrique de progrès du chantier, pas une SERP de sujet.**
+
+---
 
 **Angle du dernier run : NON-CONTENU — l'audit des liens internes élargi aux
 18 routes hors blog, et le trou qu'il a trouvé sur la page de la requête n°1**
@@ -26706,6 +27104,95 @@ reste du diff n'est que de l'ajout.
 ---
 
 ## Techniques apprises
+
+**2026-12-01 — UNE POPULATION STATISTIQUE DÉCRITE EN PROSE A DEUX LECTURES
+GRAMMATICALEMENT VALIDES, ET ELLES DIFFÈRENT DE 1 656 VENTES. SEUL LE REJEU
+D'UNE STATISTIQUE CONNUE TRANCHE.**
+
+**Le fait.** Le journal décrit depuis des semaines la population DVF du site
+comme « Vente · **une seule ligne bâtie par mutation** · Appartement ·
+surface ≥ 10 m² · 800 ≤ €/m² ≤ 12 000 », et `lib/blog.ts` l'écrit au lecteur
+dans les mêmes termes. Appliquée à `69266.csv` (Villeurbanne 2025), cette phrase
+rend **deux résultats totalement différents selon la lecture** :
+
+| Lecture | n | Médiane €/m² | Surface médiane | Prix médian |
+|---|---|---|---|---|
+| « la SEULE ligne bâtie de la mutation est un appartement » | **220** | 3 831,6 | 32,5 m² | 121 220 € |
+| « **exactement une** ligne `Appartement` par mutation » (dépendances et stationnements tolérés) | **1 876** | **3 566,8** | **62 m²** | **195 000 €** |
+
+**Ce qui tranche, et rien d'autre.** Les quatre valeurs de la seconde ligne sont
+**exactement** celles publiées sur `/estimation-immobiliere-villeurbanne` et
+dans `/blog/prix-immobilier-villeurbanne-2026`. La première lecture est donc
+fausse — mais **elle n'est pas absurde à la lecture**, et c'est tout le danger :
+elle aurait fait publier « Villeurbanne se vend 3 832 €/m² », à 265 €/m² du
+chiffre du site, avec une surface médiane de 32 m² qui aurait dû alerter mais
+qui ne saute pas aux yeux dans un tableau.
+
+**Trois autres variantes ont été testées au passage**, et aucune ne reproduit les
+valeurs publiées : dédoublonnage par `id_mutation` en gardant la première ligne
+appartement (**n = 1 920, médiane 3 584,9**), agrégation des surfaces par
+mutation (**n = 1 914, médiane 3 551,7**), toutes les lignes appartement sans
+dédoublonnage (**n = 2 092, médiane 3 546,5**). 📌 **Les cinq variantes tiennent
+dans un écart de 285 €/m², soit 8 %** : l'erreur de méthode ne produit pas un
+chiffre visiblement faux, elle produit un chiffre **plausible**. C'est le même
+piège de vraisemblance que le stop hook et que le compteur de liens du 30/11.
+
+🔴 **LA RÈGLE, ET ELLE GÉNÉRALISE CELLE DU 13/10.** Le 13/10 imposait de
+« reproduire d'abord une statistique DÉJÀ publiée depuis la même extraction »
+avant d'en publier une neuve. **Ce run montre pourquoi ce contrôle n'est pas
+une formalité : il ne valide pas la SOURCE, il valide la LECTURE qu'on fait de
+sa description.** Une population décrite en prose ne se vérifie pas en la
+relisant — elle se vérifie en la rejouant sur un chiffre connu. ⚠️ **Et tant
+que le rejeu ne tombe pas au chiffre près, c'est la lecture qui est fausse, pas
+la source.**
+
+📌 **La formulation du dépôt est à préciser le jour où on y touche** (pas
+aujourd'hui, règle du « ne corrige rien qui fonctionne ») : « une seule ligne
+bâtie par mutation » devrait se lire « exactement une ligne du type demandé par
+mutation ». **Les chiffres publiés sont justes ; c'est leur description qui est
+ambiguë.**
+
+---
+
+**2026-12-01 — DEUX PIÈGES D'OUTILLAGE QUI IMITENT PARFAITEMENT UNE RÉGRESSION
+DE CODE. LES DEUX ONT FAIT PERDRE DU TEMPS CE JOUR, ET LES DEUX SE DÉTECTENT EN
+UNE COMMANDE.**
+
+**1. Un cache Turbopack empoisonné par un échec réseau transitoire fait échouer
+`next build` sur un code parfaitement sain — et la corrélation avec le
+changement en cours est trompeuse.** Séquence réellement observée :
+
+| # | Arbre | `.next` | Résultat |
+|---|---|---|---|
+| 1 | avec mon changement | chaud | **ÉCHEC**, 20 erreurs `NextFontGoogleFontFileReplacer` |
+| 2 | `git stash` (arbre propre) | chaud | **OK** |
+| 3 | mon changement re-appliqué | chaud | **ÉCHEC**, 40 erreurs identiques |
+| 4 | mon changement | **`rm -rf .next`** | **OK** |
+
+⚠️ **Les runs 1→3 construisaient une corrélation nette et fausse** : « ça casse
+avec mon changement, ça passe sans ». Or le message d'erreur ne parlait que de
+`next/font/google` et de `montserrat_*.module.css`, **soit un sujet qui n'a
+aucun rapport avec une page éditée**. 📌 **Le signal à lire était là, pas dans
+la corrélation** : une erreur dont le sujet n'a rien à voir avec le fichier
+touché est une erreur d'environnement. ✅ **Diagnostic confirmé à côté** :
+`fonts.googleapis.com` répond **200** mais `fonts.gstatic.com` répond **404**
+à travers le proxy — la police est résolue mais ses fichiers ne se téléchargent
+pas toujours, et l'échec est **mis en cache** par Turbopack.
+📌 **Réflexe : avant de conclure qu'un changement casse le build, refaire le
+build sur un `.next` vide. C'est une commande.**
+
+**2. Un `next start` laissé tourné sert l'ANCIEN build après un rebuild, et fait
+croire qu'une édition n'a pas pris.** Le `llms.txt` enrichi ce jour était bien
+sur le disque (`grep` = 1 occurrence) mais `curl` servait encore la ligne
+d'avant. **Cause** : un serveur de la vague précédente tenait toujours le
+port 3000, et `pkill -f "next start"` ne l'atteint pas — le processus réel
+s'appelle **`next-server`**. ✅ **La commande qui marche** :
+`pkill -9 -f "next-server"`, puis attendre le `✓ Ready` avant de mesurer.
+📌 **Règle : un contrôle en local se fait sur un serveur qu'on vient de
+démarrer soi-même, et dont on a vu la ligne de démarrage.** Sinon on mesure le
+build d'avant — et, comme au n°1, on l'attribue à son code.
+
+---
 
 **2026-11-30 (VEILLE DU LUNDI) — GOOGLE A PUBLIÉ LE 24/11/2026 UNE PAGE QUI
 TRANCHE, EN SOURCE PRIMAIRE, LA QUESTION DU `llms.txt` ET CELLE DES « FICHIERS
