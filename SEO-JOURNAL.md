@@ -8351,6 +8351,18 @@ Deux enseignements de SERP, utiles pour choisir les prochains chantiers :
   entrants du blog vers cette page** (c'est le chantier NON-CONTENU de demain, et sa condition
   bloquante est désormais levée) ; l'**archivage du journal**.
 
+### 2026-12-01 (2e déclenchement, 06h42 UTC) — Aucun changement du client, aucun chantier : le run du jour avait déjà eu lieu (`/estimation-immobiliere-lyon`, `73da564`)
+
+- **Déclenchement en double** : `ls-remote` = `fcec7f4` = `HEAD`, aucun commit tiers. Un chantier par jour → **rien publié**.
+- **Chantier du jour confirmé en production** : `/estimation-immobiliere-lyon` sert les médianes « par arrondissement »,
+  le total « 6 689 » ventes et une `FAQPage` ; `lastmod` du sitemap = 2026-12-01.
+- **Étape 0** : sitemap **58 URL**, seul `lastmod` ≥ 30/11 = `/estimation-immobiliere-lyon` (mon chantier du jour) ;
+  toutes les URL hors `/annonces/*` et `/blog/*` ont un dossier de route → **aucune page de l'éditeur**.
+  `<title>` de la home = `DEFAULT_TITLE`. **Pas d'email.**
+- **Santé production** : `/`, `/agence-immobiliere-villeurbanne`, `/estimation`, `/estimation-immobiliere-villeurbanne`,
+  `/estimation-immobiliere-lyon`, `/robots.txt`, `/llms.txt` → 200.
+- **Non fait** : archivage du journal (~33 100 lignes) — pas dans un déclenchement en double ; à faire dans un run principal.
+
 ### 2026-11-30 (2e déclenchement) — Aucun changement du client, aucun chantier : le run du jour avait déjà eu lieu (maillage vers `/agence-immobiliere-villeurbanne`, `d47fc73`)
 
 - **Déclenchement en double** : `ls-remote` = `848cadb` = `HEAD` après `checkout -B main origin/main`,
