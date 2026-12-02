@@ -8550,6 +8550,18 @@ Deux enseignements de SERP, utiles pour choisir les prochains chantiers :
   `/llms.txt` 200, non touché.
 
 
+### 2026-12-02 (2e déclenchement) — Aucun changement du client, aucun chantier : le run du jour avait déjà eu lieu (maillage blog → `/estimation-immobiliere-lyon`, `15bad4a`)
+
+- **Déclenchement en double** : après `checkout -B main origin/main`, `HEAD` = `324430e`, aucun commit tiers. Un chantier par jour → **rien publié**.
+- **Chantier du jour confirmé en production** (contrôle prévu pour le 03/12, fait d'avance) : sur les 4 articles hôtes,
+  `grep -o 'href="/estimation-immobiliere-lyon"'` rend **2/2/2/2** (1 avant le run). ✅ Le 03/12 n'a plus à le refaire.
+- **Étape 0** : sitemap **58 URL**, seul `lastmod` ≥ 01/12 = `/estimation-immobiliere-lyon` (mon chantier du 01/12) ;
+  toutes les URL hors `/annonces/*` et `/blog/*` ont un dossier `app/` → **aucune page de l'éditeur**.
+  `<title>` de la home = `DEFAULT_TITLE`. **Pas d'email.**
+- **Santé production** : `/`, `/agence-immobiliere-villeurbanne`, `/estimation`, `/estimation-immobiliere-villeurbanne`,
+  `/estimation-immobiliere-lyon`, `/robots.txt`, `/llms.txt` → 200.
+- **Non fait** : archivage du journal (~33 600 lignes) — pas dans un déclenchement en double ; à faire dans un run principal.
+
 ### 2026-12-01 — `/estimation-immobiliere-lyon` : la page la plus faible du site reçoit les médianes par arrondissement que personne ne publie
 
 - **Chantier CONTENU** (alternance : 29/11 contenu → 30/11 non-contenu → **01/12 contenu**),
