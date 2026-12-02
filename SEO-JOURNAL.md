@@ -14,6 +14,186 @@
 
 *(mis à jour à chaque run, à partir de mesures réelles — pas de recopie de notes)*
 
+**Au 2026-12-02 (mercredi)**
+
+- ✅ **LE RUN A EU LIEU, IMMÉDIATEMENT APRÈS CELUI DU 01/12.** Aucun manque
+  depuis le 18/11. **Deux manques en 96 jours** (05/11 et 18/11).
+- ✅ **AUCUN ÉCART DE `main`, CONTRÔLE FAIT AVANT TOUT `fetch`.** `HEAD` de
+  départ = **`faa580a`**, `git ls-remote origin refs/heads/main` = **`faa580a`** :
+  identiques. **Aucun commit tiers.**
+- ⚠️ **Conteneur démarré sur `claude/dazzling-feynman-jzspfw`**, pas sur `main`.
+  **Trente-et-unième constat consécutif**, nom différent chaque fois.
+- ⚠️ **`node_modules` absent au démarrage** — `npm ci` avant tout contrôle.
+  **Soixante-sixième constat identique** (21/09 → 02/12).
+- ⚠️ **Auteur Git du conteneur = `Claude <noreply@anthropic.com>` au démarrage.**
+  Reconfiguré en `Yanis Ouammou` avant le commit. **Quarante-neuvième confirmation.**
+- ✅ **LE CHANTIER DU 01/12 EST CONFIRMÉ EN PRODUCTION**, contrôle d'usage fait
+  en premier comme le backlog le demandait. Les **3 chaînes témoins sur 3** sont
+  servies sur `/estimation-immobiliere-lyon` (« l'écart de prix À L'INTÉRIEUR
+  d'un arrondissement lyonnais », « Les acheteurs sont revenus par le bas du
+  marché », « elle redonne les 3 567 €/m² publiés sur notre page »),
+  **`grep -c FAQPage` = 1** (0 avant le run), **`HowTo` = 1** (0 avant),
+  **12 blocs `ld+json`**, page **200**, 138 486 octets.
+  📌 **Le chantier du 01/12 est clos : ne pas le rouvrir.**
+- 🆕 ⚠️ **ET LE QUATRIÈME CONTRÔLE DU BACKLOG A RENDU UN FAUX NÉGATIF, À CAUSE
+  DE LA MÉTHODE DE MESURE, PAS DU SITE.** Le backlog demandait la chaîne
+  « Dernière mise à jour : 1 décembre 2026 » visible : `grep -c -F` rend **0**.
+  ⛔ **La date est pourtant bien servie** — le HTML porte
+  `<time dateTime="2026-12-01">1 décembre 2026</time>` et le `dateModified` du
+  JSON-LD vaut `2026-12-01`. **Le libellé et la date sont séparés par une
+  balise**, donc la chaîne littérale n'existe nulle part d'un seul tenant.
+  📌 **Règle, voir « Techniques apprises » : une vérification de chaîne visible
+  ne doit jamais traverser une balise.** Contrôler le libellé et la valeur
+  séparément, ou dé-baliser avant de chercher.
+
+- 🔴 **LE *CORE UPDATE* DE DÉCEMBRE TOURNE TOUJOURS — J+8.** Relevé comme les
+  sept veilles sur la **source primaire** (historique « Ranking » du tableau de
+  bord d'état de Google Search), **dé-balisé depuis le HTML brut** :
+  « December 2026 core update », **24 Nov 2026**, colonne « Duration » =
+  **« Information »** ; « November 2026 core update », 10 Nov 2026,
+  **« 13 days, 20 hours »**.
+  ⛔ **Donc rien de ce qui est mesuré aujourd'hui n'est interprétable**, et
+  ⛔ **toujours aucune prédiction de date de fin** : le seul signal reste
+  l'apparition d'une durée. **Le contrôle a coûté une ligne de `curl`.**
+
+- 🟡 **SERP DU JOUR — « appartement à vendre Villeurbanne agence », ÉCHÉANCE DU
+  01/12 QUI N'AVAIT PAS ÉTÉ TENUE HIER, DONC RELEVÉE AUJOURD'HUI : 20 RÉSULTATS,
+  SITE ABSENT.** Requête témoin de `/annonces` et du bloc « Biens similaires ».
+  📌 **Le constat qui compte : deux hôtes tiennent 14 des 20 résultats, avec des
+  pages quasi dupliquées.** `guy-hoquet.com` place **8 résultats** et ce sont
+  tous des **versions imprimables** (`/biens/print/1799130`,
+  `/biens/print/1848285`…, dont certaines servies deux fois, sur le domaine
+  racine ET sur `villeurbanne-zola.`) ; `lesiteimmo.com` place **6 fiches**.
+  Le reste : `laforet` ×2, `orpi` ×2, `foncia` ×1.
+  📌 **Aucune de ces URL n'est une page éditoriale** : la SERP est entièrement
+  transactionnelle, fiche par fiche. **C'est une SERP qu'un site vitrine sans
+  stock réel ne peut pas disputer**, et c'est à verser au dossier de la question
+  ouverte sur `/annonces` (biens fictifs, `data-nosnippet` posé volontairement).
+  ⚠️ **Mesurée à J+8 d'un core update : relevé, pas conclu. Remesure : 16/12.**
+  ⚠️ **Les deux requêtes commerciales principales n'ont PAS été remesurées ce
+  jour** : échéance au **14/12**, fixée le 30/11. Ne pas l'avancer.
+
+- 🔴 **CHANTIER DU JOUR — NON-CONTENU, conformément à l'alternance (30/11
+  non-contenu → 01/12 contenu → 02/12 non-contenu) : LE BLOG REÇOIT ENFIN
+  QUATRE LIENS CONTEXTUELS VERS `/estimation-immobiliere-lyon`, LA SEULE PAGE
+  ARGENT DU SITE À UN VRAI ZÉRO.**
+- 🆕 🔴 **MAIS LA MOITIÉ DU CHANTIER PRÉVU A ÉTÉ ABANDONNÉE, PARCE QUE LA MESURE
+  A CONTREDIT LE BACKLOG — ET C'EST LA MÊME FAMILLE D'ERREUR QUE LE 30/11, AVEC
+  UNE TROISIÈME SYNTAXE.** Le candidat n°1 demandait de lier le blog à
+  `/estimation-immobiliere-lyon` **et à `/acheter`**, sur la foi d'un relevé
+  donnant « 5 liens contextuels et 0 depuis le blog » pour `/acheter`.
+  ⛔ **Faux pour `/acheter` : il est la page CTA désignée de 8 articles**, via le
+  champ **`internalHref: "/acheter"`** de `lib/blog.ts`, que le gabarit
+  `app/blog/[slug]/page.tsx:219` rend en `<Button href={a.internalHref}>`.
+  ✅ **Vérifié en production avant de renoncer** : `/blog/frais-de-notaire-lyon-2026`
+  sert bien `href="/acheter"` (bouton « Être accompagné pour mon achat »).
+  📌 **Le compteur du 30/11 connaissait `href="/x"` et `](/x)` ; il ne
+  connaissait pas `internalHref: "/x"`.** 📌 **`/acheter` est donc retiré du
+  chantier : il n'a aucun trou.** Voir « Techniques apprises ».
+- ✅ **LE TABLEAU CORRIGÉ DES LIENS BLOG → PAGES ARGENT, LES TROIS SYNTAXES
+  COMPTÉES** : `/vendre` **23** (11 markdown + 12 `internalHref`), `/estimation`
+  **15** (9 + 6), `/gestion-locative` **15** (11 + 4), `/honoraires` **11**,
+  `/estimation-immobiliere-villeurbanne` **9**,
+  `/acheter` **8** (0 + 8), `/agence-immobiliere-villeurbanne` **5**,
+  et **`/estimation-immobiliere-lyon` = 0**.
+  📌 **Elle est la seule page argent à zéro**, toutes les autres reçoivent de
+  5 à 23 liens. **La chaîne `estimation-immobiliere-lyon` n'apparaissait pas une
+  seule fois dans `lib/blog.ts`.**
+- 🔴 **ET L'ASYMÉTRIE EST CE QUI REND LE TROU ÉVIDENT : le blog cite la jumelle
+  VILLEURBANNAISE 9 fois et la LYONNAISE 0 fois, alors que 7 de ses 30 articles
+  portent « lyon » dans leur slug.**
+- ✅ **LA DÉCOUVERTE QUI A DÉTERMINÉ L'ANGLE DES QUATRE PHRASES, ET ELLE EST
+  CONTRE-INTUITIVE : CES ARTICLES « LYON » TRAITENT EN RÉALITÉ VILLEURBANNE.**
+  `frais-de-notaire-lyon-2026` dérive ses montants du prix médian villeurbannais
+  (195 000 €) et du taux voté par la Métropole ; `achat-immobilier-lyon-checklist`
+  traite le DPU villeurbannais ; `vendre-appartement-lyon-etapes` écrit que « la
+  commune n'a pas un prix mais sept » (les 7 quartiers de Villeurbanne) ;
+  `investir-locatif-lyon` mesure l'écart affiché/signé **à Villeurbanne**.
+  📌 **Le renvoi vers la page lyonnaise est donc un vrai complément et non un
+  doublon** : il répond à la question qu'aucun des quatre ne traite — « et si
+  mon bien est à Lyon intra-muros ? ». **C'est ce qui rend les quatre phrases
+  inconditionnellement vraies**, condition posée par le backlog.
+- ✅ **QUATRE PHRASES, CHOISIES PAR DEGRÉ ENTRANT, ET CHACUNE PORTE UNE FACETTE
+  DISTINCTE DE LA PAGE CIBLE** (jamais le même renvoi quatre fois) :
+  1. `frais-de-notaire-lyon-2026` (**7 liens entrants, l'article lyonnais le plus
+     cité**) → **la base de calcul des frais** : médiane lyonnaise **4 470 €/m²**
+     en 2025, de **3 707 €/m² (5e)** à **5 473 €/m² (6e)**.
+  2. `investir-locatif-lyon` (5) → **la dispersion intra-arrondissement**, dans
+     le prolongement exact de son paragraphe sur le quartile supérieur : dans
+     Lyon 5e la moitié centrale va de **2 919 à 4 612 €/m²**.
+  3. `achat-immobilier-lyon-checklist` (4) → **le budget par typologie** :
+     T2 médian **215 520 €**, T3 médian **300 000 €**, de **239 000 € (8e)** à
+     **416 000 € (6e)**.
+  4. `vendre-appartement-lyon-etapes` (3) → **le mouvement de 2025** :
+     **4 485 → 4 470 €/m² (− 0,3 %)** pendant que le volume gagnait **16 %**.
+- ✅ **LES NEUF CHIFFRES CITÉS ONT ÉTÉ VÉRIFIÉS SERVIS SUR LA PAGE CIBLE AVANT
+  D'ÊTRE ÉCRITS**, par comptage d'occurrences sur le HTML dé-balisé de
+  production, et les deux formulations clés (le mouvement 2024→2025, les T2/T3)
+  ont été relues dans leur phrase complète. **Aucun chiffre neuf, aucun calcul
+  refait** : les quatre phrases ne font que citer ce que la page publie déjà.
+- ✅ **GARDE-FOUS DU 27/11 REJOUÉS, ET LES QUATRE ANCRES ÉTAIENT UNIQUES DU
+  PREMIER COUP** : ancre **unique dans tout le fichier** (0 occurrence avant
+  insertion pour chacune des 4), **à l'intérieur des bornes de l'article**
+  (vérifié par programme), **jamais après `faq:`** (vérifié par programme),
+  **hôte ne liant pas déjà la cible** (0 pour les 4), et **contrôle
+  typographique** : 0 apostrophe courbe, 0 insécable, 0 fine insécable,
+  0 double espace. 📌 **Convention du fichier confirmée en codepoints avant
+  d'écrire** : apostrophe droite, espace normale, guillemets « » en prose.
+- 🆕 ⚠️ **UN RISQUE DE RENDU ÉVITÉ, ET IL VENAIT DU PREMIER POINT D'INSERTION
+  ENVISAGÉ.** Dans `vendre-appartement-lyon-etapes`, le bloc le plus pertinent
+  par le sens (« Fixer un prix de départ sur les ventes signées ») est une entrée
+  d'une liste **`items:`**, c'est-à-dire des étapes qui alimentent du JSON-LD.
+  ⛔ **Un lien markdown y aurait pu fuir en `](/…)` dans les données
+  structurées.** ✅ **Le patron éprouvé du 30/11 a été repris à la place** : un
+  bloc **`{ type: "p", text: … }` autonome** inséré après le paragraphe
+  pertinent. 📌 **Règle : ne pas écrire de lien markdown dans un `items:` sans
+  avoir vérifié ce que le consommateur JSON-LD en fait.**
+- ✅ **AUCUN `dateModified` AVANCÉ, ET C'EST UNE DÉCISION ASSUMÉE, PAS UN OUBLI**
+  — précédent du 30/11 : une phrase de renvoi ne change pas ce que la page dit.
+  `git diff` sur `dateModified`/`datePublished`/`lastmod` = **0 ligne**, aucun
+  `ld+json` modifié. ⚠️ **Nuance honnête, portée en « Hypothèses à vérifier » :
+  ces quatre paragraphes portent des CHIFFRES neufs pour l'article hôte, ce qui
+  est plus substantiel que les cinq phrases du 30/11.** La cohérence avec la
+  règle existante a été préférée à une exception ponctuelle, et à une fraîcheur
+  revendiquée sur quatre articles dont le fond ne bouge pas.
+- ✅ **MESURES APRÈS** : `/estimation-immobiliere-lyon` passe de **0 à 4 liens
+  depuis le blog** et de **2 à 6 liens contextuels**. **4 insertions,
+  0 suppression, un seul fichier touché.** 📌 **Elle reste sous sa jumelle
+  villeurbannaise (9)** : c'est volontaire, le but était de sortir du zéro.
+- ✅ **CONTRÔLES** : `tsc --noEmit` **0** ; `eslint lib/blog.ts` **0** ;
+  `next build` **OK** (`.next` supprimé d'abord — **leçon du 01/12 appliquée**) ;
+  **4 liens sur 4 rendus en vrai `<a href="/estimation-immobiliere-lyon">`** et
+  non en markdown ; **0 `](`, 0 `**`, 0 `&apos;`** dans le texte visible des
+  4 pages ; **parité visible ↔ JSON-LD `FAQPage` recontrôlée par programme :
+  31 questions et 31 réponses, 0 écart — chiffre identique au 30/11, donc aucune
+  régression** ; **débordement horizontal de page = 0 en 390 px ET en 1440 px**
+  sur les 4 pages ; sitemap **55 URL** (inchangé), `/llms.txt` **200**,
+  **69 lignes, non touché** (aucune page ajoutée, aucun titre changé).
+- 🆕 ✅ **UNE OCCURRENCE EN APPARENCE DOUBLÉE A ÉTÉ IDENTIFIÉE AVANT D'ÊTRE PRISE
+  POUR UN BUG** : chaque page rend **2** `href="/estimation-immobiliere-lyon"`.
+  **La seconde est le lien « Estimation à Lyon » du PIED DE PAGE global**, servi
+  sur tout le site. **Le lien contextuel est donc bien à 1 par page.**
+  📌 **La page cible était déjà liée depuis la navigation globale** — ce qui ne
+  valait pas signal de maillage, et c'est exactement pourquoi le relevé du 30/11
+  distinguait contextuel et navigation.
+- 🔴 **L'ACCUEIL EST TOUJOURS SERVI SANS LA SECTION « QUI SOMMES-NOUS » —
+  TRENTE-QUATRIÈME JOUR.** **Non recontrôlé en ligne ce jour** (le chantier ne
+  touche pas l'accueil). **Non corrigé, et c'est volontaire** (page de Tony,
+  règle des 90 jours). ⚠️ **NON renotifié.**
+- 🔴 **INVITATION DISCORD TOUJOURS MORTE**, non recontrôlée ce jour (contrôle du
+  26/11 : `code 10006`). **Quarantième jour au moins.** ⚠️ **NON renotifiée**
+  (8 notifications déjà envoyées, aucune action possible de notre côté).
+- ⚠️ **LE GRAND TABLEAU « Positions mesurées » EST TOUJOURS FIGÉ AU 04/10.**
+  **Les mesures vivent dans ces blocs « État des lieux ».**
+- ⚠️ **AUCUNE NOTIFICATION ENVOYÉE CE JOUR.** La question des délais de vente
+  posée à Tony le 28/11 **reste sans réponse et N'A PAS été renotifiée** (règle
+  du journal : pas de répétition sans fait neuf). Le chantier du jour est un
+  travail interne qui n'attend rien de lui. **Toujours neuf notifications au total.**
+- ⚠️ **ARCHIVAGE DU JOURNAL NON FAIT** : 33 121 lignes au démarrage.
+  **Toujours en attente.** 📌 **Ce run ne l'a pas lu en entier** : « État des
+  lieux », les bornes des sections, le haut de « Chantiers en attente », le haut
+  de « Techniques apprises », et les échéances de remesure retrouvées par `grep`.
+
 **Au 2026-12-01 (mardi)**
 
 - ✅ **LE RUN A EU LIEU, IMMÉDIATEMENT APRÈS CELUI DU 30/11.** Aucun manque
@@ -8319,6 +8499,45 @@ Deux enseignements de SERP, utiles pour choisir les prochains chantiers :
 
 ## Chantiers faits
 
+### 2026-12-02 — le blog sort `/estimation-immobiliere-lyon` du zéro, et la moitié du chantier prévu est abandonnée faute de trou réel
+
+- **Chantier NON-CONTENU** (alternance : 30/11 non-contenu → 01/12 contenu →
+  **02/12 non-contenu**), candidat n°1 du backlog, dont la condition d'ouverture
+  (« renforcer la page avant de la lier ») avait été levée par le run du 01/12.
+- **Relevé refait avec LES TROIS SYNTAXES** (`](/x)` markdown, `href="/x"` JSX et
+  **`internalHref: "/x"`**, rendu en `<Button href>` par
+  `app/blog/[slug]/page.tsx:219`) : `/vendre` **23**, `/estimation` **15**,
+  `/gestion-locative` **15**, `/honoraires` **11**,
+  `/estimation-immobiliere-villeurbanne` **9**, `/acheter` **8**,
+  `/agence-immobiliere-villeurbanne` **5**, **`/estimation-immobiliere-lyon` 0**.
+- ⛔ **`/acheter` RETIRÉ DU CHANTIER** : le backlog le croyait à 0 depuis le blog,
+  il est la **page CTA désignée de 8 articles sur 30**. Vérifié servi en
+  production avant de renoncer. **Aucune phrase n'y a été écrite.**
+- **Angle des quatre phrases, et il vient d'une découverte** : les articles
+  « lyon » du blog traitent en réalité **Villeurbanne** (données commune 69266).
+  Le renvoi répond donc à une question qu'aucun d'eux ne traite — « et si mon
+  bien est à Lyon intra-muros ? » — ce qui rend chaque phrase
+  inconditionnellement vraie et non redondante.
+- **Quatre hôtes, choisis par degré entrant, une facette chacun** :
+  `frais-de-notaire-lyon-2026` (7) → la base de calcul des frais ;
+  `investir-locatif-lyon` (5) → la dispersion intra-arrondissement ;
+  `achat-immobilier-lyon-checklist` (4) → le budget par typologie ;
+  `vendre-appartement-lyon-etapes` (3) → le mouvement de 2025.
+- **Les neuf chiffres cités ont été vérifiés servis sur la page cible avant
+  rédaction.** Aucun chiffre neuf, aucun calcul refait.
+- **Risque de rendu évité** : le bloc le plus pertinent par le sens était une
+  entrée de liste `items:` alimentant du JSON-LD — un lien markdown y aurait pu
+  fuir en `](/…)`. Patron du 30/11 repris : bloc `{ type: "p" }` autonome.
+- **Après** : **0 → 4 liens depuis le blog**, **2 → 6 liens contextuels**.
+  4 insertions, 0 suppression, un seul fichier touché, aucun `dateModified`
+  avancé, aucun `ld+json` modifié.
+- **Contrôles** : `tsc` 0 · `eslint` 0 · `next build` OK (cache `.next` purgé) ·
+  4/4 liens rendus en vrai `<a>` · 0 `](`, 0 `**`, 0 `&apos;` visible ·
+  parité `FAQPage` **31 questions / 31 réponses, 0 écart** (identique au 30/11) ·
+  débordement de page **0** en 390 px et 1440 px · sitemap **55 URL** ·
+  `/llms.txt` 200, non touché.
+
+
 ### 2026-12-01 — `/estimation-immobiliere-lyon` : la page la plus faible du site reçoit les médianes par arrondissement que personne ne publie
 
 - **Chantier CONTENU** (alternance : 29/11 contenu → 30/11 non-contenu → **01/12 contenu**),
@@ -14918,6 +15137,187 @@ local sur 2022. Contrôle de routine, pas de temps de chantier (règle du 28/09)
 
 Par ordre d'impact estimé. **Alterner les angles** — ne pas refaire deux jours
 de suite un chantier « contenu blog ».
+
+**Angle du dernier run : NON-CONTENU — `/estimation-immobiliere-lyon`, seule
+page argent du site à zéro lien depuis le blog, en reçoit quatre** (02/12 :
+relevé des liens blog → pages argent refait avec **les TROIS syntaxes**, qui a
+montré que `/vendre` en recevait 23, `/estimation` 15, `/acheter` **8** et la
+page lyonnaise **0** ; **la moitié du chantier prévu a été abandonnée** parce
+que `/acheter` n'avait aucun trou — son lien passe par `internalHref`, invisible
+pour le compteur du 30/11 ; 4 phrases écrites depuis les hôtes à 7, 5, 4 et
+3 liens entrants, chacune sur une facette distincte ; après : **0 → 4 liens
+blog, 2 → 6 contextuels** ; 4 insertions, 0 suppression, aucun `dateModified`
+avancé, aucun `ld+json` touché).
+
+→ 🔴 **L'ANGLE DU PROCHAIN RUN (03/12, jeudi) DOIT ÊTRE DU CONTENU**
+(alternance : 30/11 non-contenu → 01/12 contenu → **02/12 non-contenu**).
+🟢 **Veille du lundi faite le 30/11 — prochaine échéance : lundi 07/12.**
+
+🟡 **CONTRÔLE D'USAGE DÛ AU DÉMARRAGE DU 03/12, ET IL COÛTE UNE MINUTE** :
+vérifier que les 4 liens du 02/12 sont servis en production.
+⚠️ **Suivre les redirections (`curl -sL`)** : le domaine sans `www` répond 308.
+📌 **Le contrôle qui compte, et il est simple** : sur chacune des 4 pages
+`/blog/frais-de-notaire-lyon-2026`, `/blog/investir-locatif-lyon`,
+`/blog/achat-immobilier-lyon-checklist` et `/blog/vendre-appartement-lyon-etapes`,
+**`grep -c 'href="/estimation-immobiliere-lyon"'` doit rendre 2** (il rendait
+**1** avant ce run). 📌 **Le 2 est normal et ne signale pas un doublon** : la
+seconde occurrence est le lien « Estimation à Lyon » du **pied de page global**,
+servi sur tout le site. **Le lien contextuel ajouté est le premier des deux**,
+celui qui porte une classe `underline decoration-sauge`.
+📌 **Chaînes témoins de prose continue, une par page** (⚠️ **aucune ne contient
+de valeur formatée — leçon du jour sur `grep` et les balises**) :
+« Ces montants partent tous de prix villeurbannais »,
+« Le même raisonnement appliqué à Lyon donne un résultat contre-intuitif »,
+« Ce cadrage est villeurbannais » et
+« Un vendeur lyonnais se pose la même question à l'échelle des arrondissements ».
+📌 **Aucun `dateModified` ne doit avoir bougé**, aucun `title`, aucune
+`metaDescription`, et le sitemap doit rendre **55 URL**.
+
+🔴 **À LIRE AVANT TOUTE CONCLUSION SUR UNE POSITION : LE « DECEMBER 2026 CORE
+UPDATE », DÉMARRÉ LE 24/11, TOURNAIT TOUJOURS LE 02/12 (J+8).** Relevé sur le
+tableau de bord d'état de Google Search, dé-balisé depuis le HTML brut
+(« Duration » = « Information »).
+⛔ **Relever à l'échéance, ne pas conclure.** ⛔ **Ne pas prédire de date de fin**
+(11 j 21 h à 45 j sur les entrées du tableau) : **le seul signal est
+l'apparition d'une durée.** 📌 **À recontrôler chaque jour, une ligne de `curl`.**
+
+🟢 **CANDIDATS CONTENU POUR LE 03/12, par ordre d'impact :**
+  1. 🔴 **LE RENDEMENT LOCATIF PAR ARRONDISSEMENT DE LYON — prolongement naturel
+     du 01/12, ET LE MAILLAGE DU 02/12 VIENT DE LUI PRÉPARER LE TERRAIN** (les
+     4 articles lyonnais pointent désormais vers la page de prix lyonnaise).
+     Le site porte les **prix de vente par arrondissement** et `lib/loyers.ts`
+     les **loyers médians par arrondissement** (17,4 €/m² Lyon 1er … 14,0 €/m²
+     Lyon 9e). Le croisement donnerait le **rendement brut par arrondissement**,
+     que personne ne publie dans la SERP mesurée le 01/12.
+     ⛔ **TOUJOURS BLOQUÉ PAR UNE VÉRIFICATION OBLIGATOIRE, NON FAITE À CE JOUR** :
+     l'en-tête de `lib/loyers.ts` écrit « jeu 2023/2024 » et « valeurs médianes
+     **indicatives** ». ⚠️ **Croiser un prix 2025 avec un loyer 2023 produirait
+     un rendement faux et non sourçable.** 📌 **Vérifier d'abord le millésime à
+     la source (carte des loyers, data.gouv.fr) ; si c'est bien 2023/2024, soit
+     ne pas publier, soit publier en datant explicitement les DEUX jambes.**
+  2. 🔴 **`mandat-simple-ou-exclusif` MÉRITE D'ÊTRE ROUVERT** : `salengro-immo.fr`
+     a occupé le créneau local (SERP du 22/11). **2 315 mots rendus** — pas un
+     article faible, un article **concurrencé**. ⚠️ **Lire la page de Salengro
+     avant d'écrire.**
+  3. 🟡 **LA QUESTION « POURQUOI LES PRIX PUBLIÉS DIVERGENT » RESTE OUVERTE POUR
+     VILLEURBANNE** (traitée pour Lyon le 01/12), où l'écart mesuré le 30/11
+     était de **700 €/m²** entre deux résultats de la même SERP (`agence.immo`
+     4 267 €/m² contre `solvimo` 3 566 €/m²). 📌 **Le H2 lyonnais donne le
+     gabarit : année · prix demandé ou signé · périmètre · typologie.**
+     ⚠️ **Ne pas le recopier : nommer les sources réellement vues dans SA SERP.**
+     📌 **Et `investir-locatif-lyon` traite déjà l'écart affiché/signé à
+     Villeurbanne : vérifier la cannibalisation AVANT d'écrire.**
+  4. 🟡 **LA MATIÈRE FISCALE LUE LE 29/11 EST EN RÉSERVE, ET ELLE APPARTIENT À
+     `/gestion-locative` OU À `/faire-gerer`**, jamais à `cout-gestion-locative`.
+     Trois points sourcés et non publiés : (a) le **forfait de 20 € par local**
+     du `e` de l'art. 31 I-1° s'AJOUTE aux honoraires réels et ne peut pas être
+     dépassé (BOI-RFPI-BASE-20-10 § 240) ; (b) les frais versés à un tiers pour
+     l'**ACQUISITION ou la CESSION** du bien loué **ne sont pas déductibles**
+     des revenus fonciers (§ 70) ; (c) les **honoraires de syndic** ne se
+     déduisent pas directement mais par la provision pour charges, avec
+     régularisation l'année suivante (§ 250).
+     ⚠️ **Vérifier avant d'écrire que `/gestion-locative` ne le porte pas déjà.**
+  5. 🟡 **SI `compromis-de-vente-delais` EST ROUVERT, L'APPORT EST DÉJÀ
+     IDENTIFIÉ, ET CE N'EST PAS UN CHIFFRE** : les « 30 jours / un mois
+     minimum », les « 45 à 60 jours » et les « 3 mois » lus le 26/11 **ne
+     portent pas sur le même objet**. **Écrire la distinction, pas une
+     quatrième durée.**
+  6. 🟡 **LE SUJET DU PRORATA EST MESURÉ DEUX FOIS SANS RÉPONSE LOCALE**
+     (`taxe-fonciere-vente-qui-paie`). **Remesurer le 08/12 AVANT de décider.**
+  7. 🟡 **LA FAMILLE DU MEUBLÉ EST OUVERTE, ET ELLE EST VIDE SUR LE SITE.**
+     « bail mobilité », « colocation meublée Villeurbanne », « louer à un
+     étudiant Villeurbanne ». ⚠️ **Triple contrôle du 03/11.**
+  8. 🟡 **LA FAMILLE « ZÉRO OCCURRENCE » À ROUVRIR** : `donation-partage`,
+     `SCI familiale`, `prêt à taux zéro`, `déficit foncier`, `copropriété en
+     difficulté`. ⚠️ **Triple contrôle du 03/11.**
+  9. 🟢 **LA DURÉE ET LA RÉSILIATION D'UN MANDAT DE GESTION LOCATIVE SONT À
+     ZÉRO SUR LE SITE.** `/faire-gerer` publie la durée du mandat de SYNDIC,
+     personne ne publie celle du mandat de GESTION. ⚠️ **Exige une lecture du
+     décret n° 72-678 à la source avant d'écrire.**
+ 10. ⛔ **`capacite-emprunt-immobilier` RESTE BLOQUÉ** (35 % / 25 ans non lus sur
+     un texte primaire) — **et c'est LE SEUL contenu du site sans `FAQPage`**.
+     ⚠️ **Le 35 % et les 25 ans sont des normes HCSF, pas du code de la
+     consommation : vérifier où ils vivent réellement avant de rouvrir.**
+ 11. ⛔ **NE PAS RÉÉCRIRE** : `/estimation-immobiliere-lyon` (01/12) → **15/12** ·
+     `cout-gestion-locative` (29/11) → **13/12** ·
+     `vendre-vite-lyon` (27/11) → **11/12** ·
+     `vendre-appartement-lyon-etapes` (25/11) → **09/12** ·
+     `faire-offre-achat` (23/11) → **07/12** ·
+     `achat-immobilier-lyon-checklist` (21/11) → **05/12** ·
+     `questions-a-poser-visite` (19/11) → **03/12** ·
+     `prix-immobilier-villeurbanne-2026` → **03/12** ·
+     `preavis-depot-garantie-location-villeurbanne` et
+     `rentabilite-locative-lyon` (21/11) → **05/12**.
+     📌 **Rappel : un gel interdit la RÉÉCRITURE, pas l'ajout d'une phrase de
+     renvoi** — quatre paragraphes ont été ajoutés le 02/12 sur des articles
+     gelés (`vendre-appartement-lyon-etapes` et `achat-immobilier-lyon-checklist`
+     en font partie), comme cinq l'avaient été le 30/11.
+ 12. ⛔ **NE PAS ÉCRIRE SUR LES HONORAIRES** : le contenu existe, le manque était
+     de la visibilité. **Remesurer le 05/12.**
+ 13. ⛔ **SI LES CHIFFRES LYONNAIS SONT UN JOUR REPUBLIÉS, TOUT RECALCULER** —
+     et désormais **les quatre phrases du blog du 02/12 citent ces chiffres**
+     (4 470, 3 707, 5 473, 2 919, 4 612, 215 520, 300 000, 239 000, 416 000,
+     4 485, − 0,3 %, + 16 %). ⛔ **Elles font donc partie du lot à mettre à jour
+     ensemble**, au même titre que les trois articles solidaires des médianes
+     villeurbannaises. 📌 **`grep -n 'estimation-immobiliere-lyon' lib/blog.ts`
+     les retrouve en une ligne.** ⛔ **Jamais patcher un chiffre isolé.**
+
+🟢 **CANDIDATS NON-CONTENU POUR LE RUN D'APRÈS (04/12), par ordre d'impact :**
+  1. 🟡 **DEUX ARTICLES NE LIENT AUCUNE PAGE ARGENT EN CONTEXTE** :
+     `charges-copropriete` (**9 liens entrants**, 5ᵉ article le plus cité) et
+     `capacite-emprunt-immobilier` (2). ⚠️ **À RE-RELEVER AVEC LES TROIS
+     SYNTAXES AVANT D'AGIR** : le relevé du 30/11 qui fonde cette ligne ignorait
+     `internalHref`, et **les deux articles en portent un** (`/acheter` pour les
+     deux). 📌 **Le trou est donc peut-être inexistant, comme pour `/acheter`.**
+     ⚠️ **Ne poser un lien que si la phrase est inconditionnellement vraie.**
+  2. 🟡 **FAIRE LIER `vendre-appartement-lyon-etapes` PAR `app/vendre/page.tsx`.**
+     Relevé du 28/11 : la page de destination du parcours vendeur lie neuf
+     articles et PAS la chronologie d'une vente. ⚠️ **Prose en JSX.**
+     📌 **Faire le n°4 dans le même passage, c'est le même fichier.**
+  3. 🟡 **FAIRE LIER LE H2 DU 29/11 DEPUIS `/honoraires`.** La page lie déjà
+     `cout-gestion-locative`, mais sa FAQ « Pourquoi une agence doit-elle
+     afficher son barème ? » **ne dit pas ce que risque celle qui ne l'affiche
+     pas**. ⚠️ **Écrire une phrase neuve, ne pas réancrer.**
+  4. 🟡 **ALIGNER `app/vendre/page.tsx` SUR LA FORMULATION DES 1° ET 2°.**
+     Levée d'ambiguïté, pas correction d'erreur.
+  5. 🟡 **CHERCHER D'AUTRES PAIRES DE PAGES QUI TRAITENT LE MÊME MOMENT SANS SE
+     CITER.** Recette dans « Techniques apprises » du 24/11. ⚠️ **Ne poser un
+     lien que si le relevé donne 0 occurrence croisée.**
+  6. 🟡 **TRANCHER L'HYPOTHÈSE DU 19/11 SUR `vendre-sans-agence`** (sanction
+     attachée à la remise de l'état des risques en première visite). **Une
+     lecture du V de `L125-5` alinéa par alinéa suffit.** 📌 **La voie
+     `codes.droit.org` est éprouvée quatre fois.** ⚠️ **Trois pages en dépendent.**
+  7. 🟡 **DONNER AUX FICHES D'ANNONCE UN LIEN VERS LEUR PAGE DE QUARTIER.**
+     Écarté le 22/11. 📌 **Ne l'ouvrir qu'en écrivant une phrase inconditionnelle.**
+  8. 🟡 🆕 **TRANCHER L'HYPOTHÈSE DU JOUR SUR `dateModified`** (frontière entre
+     « ajout d'un renvoi » et « modification du contenu »). **Jour creux.**
+     ⛔ **Ne pas repasser sur les 4 articles du 02/12 pour rattraper la date.**
+  9. 🟢 **AUDITER LES AUTRES TEXTES PORTÉS PAR DU CODE ET RENDUS PAR UN BLOC DE
+     L'ÉDITEUR** (leçon du 11/11).
+ 10. 🟢 **RELANCER `justice.fr`** (maintenance les 31/10 et 02/11, **trente-deux
+     runs** sans recontrôle). **Contrôle à deux temps obligatoire.**
+ 11. 🟢 **VÉRIFIER QUE L'INSTITUTION DU DPU N'A PAS BOUGÉ DEPUIS LE 13/05/2019.**
+ 12. 🟢 **CORRIGER `lib/page-builder/definitions.tsx`** (« une vente plus
+     rapide ») — **0 occurrence en production**, donc **jour creux uniquement.**
+ 13. 🟢 **CORRIGER LES DEUX `<a>` INTERNES DE `/mentions-legales`.** **Jour creux.**
+ 14. 🟡 **ARCHIVER LE JOURNAL.** **33 121 lignes au démarrage du 02/12.**
+     ⚠️ **Ne jamais archiver « État des lieux » ni « Chantiers en attente ».**
+
+📅 **ÉCHÉANCES DE REMESURE** — la liste complète des SERP suivies est dans les
+blocs du 28/11 et du 29/11 ; une entrée s'ajoute, une se décale :
+- 🆕 **« appartement à vendre Villeurbanne agence »** (relevée le 02/12 avec un
+  jour de retard : 20 résultats, site absent, **`guy-hoquet` ×8 en pages
+  imprimables et `lesiteimmo` ×6, soit 14/20 pour deux hôtes**) → **16/12**.
+  📌 **SERP 100 % transactionnelle, fiche par fiche : à verser au dossier
+  `/annonces`, pas à traiter comme une SERP éditoriale.**
+- **« estimation immobilière Lyon agence gratuite »** (20 résultats, site
+  absent, `laforet` ×14, **aucun résultat ne publie un prix**) → **15/12**.
+- **« agence immobilière Villeurbanne »** et **« estimation immobilière
+  Villeurbanne »** → **14/12**, échéance fixée le 30/11, **ne pas l'avancer**.
+  📌 **Ces deux-là sont les requêtes commerciales principales : c'est la
+  métrique de progrès du chantier, pas une SERP de sujet.**
+
+---
 
 **Angle du dernier run : CONTENU — `/estimation-immobiliere-lyon` reconstruite
 sur un calcul DVF propre par arrondissement** (01/12 : 1 557 → **2 651 mots
@@ -21995,6 +22395,26 @@ fonctionne ».
 
 ## Hypothèses à vérifier
 
+**2026-12-02 — LA RÈGLE « UNE PHRASE DE RENVOI N'AVANCE PAS `dateModified` »
+MÉRITE D'ÊTRE PRÉCISÉE, PARCE QUE LES PHRASES DU JOUR PORTENT DES CHIFFRES.**
+La règle, posée du 17 au 28/11 et appliquée le 30/11, dit qu'un lien ajouté ne
+change pas ce que la page dit. **Elle a été suivie aujourd'hui** (0 `dateModified`
+avancé sur les 4 articles hôtes), **mais le cas n'est pas tout à fait le même** :
+les cinq phrases du 30/11 étaient de la prose sans chiffre, alors que les quatre
+paragraphes du 02/12 apportent à leur article hôte **neuf valeurs qu'il ne
+portait pas** (4 470, 3 707 et 5 473 €/m², 2 919 et 4 612 €/m², 215 520,
+300 000, 239 000 et 416 000 €). Un lecteur de `frais-de-notaire-lyon-2026`
+y trouve une information neuve, pas seulement une porte de sortie.
+⚠️ **Ce qui reste à trancher, et pas à l'instinct : où passe la frontière entre
+« ajout d'un renvoi » et « modification du contenu ».** 📌 **Proposition à
+valider un jour creux** : avancer `dateModified` dès que le paragraphe ajouté
+porte une donnée chiffrée, le laisser tel quel quand il ne porte qu'un renvoi.
+⛔ **Ne pas repasser sur les 4 articles du 02/12 pour « rattraper » la date** :
+une date rétroactive serait moins défendable que la cohérence actuelle, et le
+`dateModified` n'est pas un levier assez fort pour justifier un second passage.
+
+---
+
 **2026-11-28 — DEUX ARTICLES PORTENT LE MÊME PARAGRAPHE SUR L'ABSENCE DE DÉLAI
 DE VENTE PUBLIABLE, À QUELQUES MOTS PRÈS.** Découvert parce que le garde-fou
 d'insertion a refusé une ancre trouvée deux fois :
@@ -27127,6 +27547,68 @@ reste du diff n'est que de l'ajout.
 ---
 
 ## Techniques apprises
+
+**2026-12-02 — UN COMPTEUR DE LIENS INTERNES DOIT CONNAÎTRE TROIS SYNTAXES,
+PAS DEUX : LE LIEN PEUT N'EXISTER QUE DANS LE GABARIT, PAS DANS LA DONNÉE.**
+
+**Le fait.** Le 30/11 a appris qu'un compteur de liens devait connaître les deux
+syntaxes du dépôt — `href="/x"` en JSX et `](/x)` en markdown. **Ce n'était pas
+suffisant.** Chaque article de `lib/blog.ts` porte un champ
+**`internalHref: "/acheter"`**, une valeur nue qui ne ressemble à aucun lien, et
+c'est le gabarit `app/blog/[slug]/page.tsx:219` qui en fait un lien :
+`<Button href={a.internalHref} variant="cta">`.
+
+| Route | `](/x)` | `href="/x"` | `internalHref` | Vrai total |
+|---|---|---|---|---|
+| `/vendre` | 11 | 0 | 12 | **23** |
+| `/estimation` | 9 | 0 | 6 | **15** |
+| `/acheter` | 0 | 0 | **8** | **8** |
+| `/estimation-immobiliere-lyon` | 0 | 0 | 0 | **0** |
+
+**Ce que l'erreur aurait coûté.** Le backlog, bâti sur un compteur à deux
+syntaxes, concluait que `/acheter` recevait **0 lien du blog** et demandait d'y
+écrire des phrases de renvoi. **`/acheter` est en réalité la page CTA désignée
+de 8 articles sur 30.** Les phrases auraient ajouté un second lien là où un
+bouton existait déjà, pour combler un compteur — exactement ce que le 28/11
+appelle « resserrer l'îlot ».
+
+🔴 **LA RÈGLE, ET ELLE GÉNÉRALISE CELLE DU 30/11.** Le 30/11 disait : vérifier
+que le compteur connaît la syntaxe de lien du fichier mesuré. **La bonne
+formulation est plus large : énumérer comment le GABARIT transforme la donnée en
+liens, pas seulement comment le fichier de données écrit ses liens.** Un lien
+peut n'exister nulle part sous forme de lien dans la source. ✅ **La vérification
+coûte un `grep` du nom de champ sur `app/`, `components/` et `lib/`** (ici : un
+seul consommateur), **puis un `curl` de la page en production** pour voir le
+`href` réellement servi. Les deux ont été faits avant de renoncer à la moitié du
+chantier.
+
+---
+
+**2026-12-02 — UNE VÉRIFICATION DE CHAÎNE VISIBLE NE DOIT JAMAIS TRAVERSER UNE
+BALISE : `grep -F` REND 0 SUR UN CONTENU PARFAITEMENT SERVI.**
+
+**Le fait.** Le backlog demandait de vérifier en production la chaîne
+« Dernière mise à jour : 1 décembre 2026 ». `grep -c -F` rend **0**, ce qui
+ressemble trait pour trait à une édition qui n'aurait pas pris — le même piège
+de vraisemblance que le stop hook. **La date est servie**, sous la forme :
+
+```html
+Dernière mise à jour : <time dateTime="2026-12-01">1 décembre 2026</time>
+```
+
+Le libellé et la valeur sont séparés par une balise ouvrante : **la chaîne
+littérale n'existe nulle part d'un seul tenant dans le HTML.** `grep '1 décembre
+2026'` seul rend bien 1, et le `dateModified` du JSON-LD vaut `2026-12-01`.
+
+🔴 **LA RÈGLE.** Une chaîne témoin ne doit porter que sur du texte qu'une seule
+balise contient. **Dès qu'elle enjambe une valeur formatée — une date, un prix,
+un compteur, tout ce qu'un composant enveloppe —, la découper en deux contrôles
+ou dé-baliser le HTML avant de chercher.** 📌 **Et le corollaire pour la
+rédaction des contrôles du lendemain : ne consigner comme chaîne témoin qu'un
+fragment de prose continue**, jamais une phrase qui contient une valeur
+dynamique.
+
+---
 
 **2026-12-01 — UNE POPULATION STATISTIQUE DÉCRITE EN PROSE A DEUX LECTURES
 GRAMMATICALEMENT VALIDES, ET ELLES DIFFÈRENT DE 1 656 VENTES. SEUL LE REJEU
