@@ -185,6 +185,18 @@
   modification — donc la correction demande un arbitrage du client, pas une
   décision de run. La question des délais de vente posée le 28/11 **reste sans
   réponse et N'A PAS été renotifiée** (règle : pas de répétition sans fait neuf).
+- ⚠️ **LE STOP HOOK ANNONCE 1 COMMIT NON POUSSÉ — VINGT-DEUXIÈME FOIS, ET C'EST
+  TOUJOURS FAUX.** « There are 1 unpushed commit(s) on branch
+  `claude/dazzling-feynman-17a9l3` ». Le compte (1) correspond au commit unique
+  du run (`6c29e4b`) — même piège de vraisemblance que les vingt-et-une fois
+  précédentes. ✅ **Contrôle refait à l'identique :**
+  `ls-remote origin refs/heads/main` = **`6c29e4b`** = `HEAD` = `FETCH_HEAD`,
+  `merge-base --is-ancestor HEAD FETCH_HEAD` = **OUI**, `ls-remote` de la
+  branche du conteneur = **0 ref**, arbre **propre**, `@{u}` = **AUCUN**.
+  📌 **Comportement normal du hook quand on pousse en `git push origin HEAD:main`**
+  (il compte contre l'upstream inexistant de la branche locale).
+  📌 **Et cette ligne-ci crée un commit que le hook signalera à son tour :
+  c'est attendu, et on s'arrête là.**
 - ⚠️ **ARCHIVAGE DU JOURNAL NON FAIT** : 33 627 lignes au démarrage.
   **Toujours en attente.** 📌 **Ce run ne l'a pas lu en entier** : « État des
   lieux », les bornes des sections, le haut de « Chantiers en attente » et le
