@@ -8699,6 +8699,15 @@ Deux enseignements de SERP, utiles pour choisir les prochains chantiers :
 
 ## Chantiers faits
 
+### 2026-12-03 (2e déclenchement, 06h42 UTC) — Aucun changement du client, aucun chantier : le run du jour avait déjà eu lieu (documentation du loyer de référence, `6c29e4b`)
+
+- **Déclenchement en double** : après `checkout -B main origin/main`, `HEAD` = `f9b9136`, aucun commit tiers. Un chantier par jour → **rien publié**.
+- **Étape 0** : sitemap **58 URL**, aucun `lastmod` ≥ 02/12 ; toutes les URL hors `/annonces/*` et `/blog/*` ont un dossier `app/` → **aucune page de l'éditeur**.
+  `<title>` de la home = `DEFAULT_TITLE`. **Pas d'email.**
+- **Santé production** : `/`, `/agence-immobiliere-villeurbanne`, `/estimation`, `/estimation-immobiliere-villeurbanne`,
+  `/estimation-immobiliere-lyon`, `/robots.txt`, `/llms.txt`, `/sitemap.xml` → 200 ; pas de `meta robots` noindex sur la home.
+- **Non fait** : archivage du journal (~34 000 lignes) — pas dans un déclenchement en double ; à faire dans un run principal.
+
 ### 2026-12-02 — le blog sort `/estimation-immobiliere-lyon` du zéro, et la moitié du chantier prévu est abandonnée faute de trou réel
 
 - **Chantier NON-CONTENU** (alternance : 30/11 non-contenu → 01/12 contenu →
