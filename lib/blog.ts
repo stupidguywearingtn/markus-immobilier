@@ -64,7 +64,12 @@
  *
  * Depuis le 23/09/2026, « rentabilite-locative-lyon » publie un RENDEMENT BRUT
  * par quartier : il divise le loyer annuel tiré de `LOYER_MEDIAN_HC`
- * (14,6 €/m² HC, carte des loyers data.gouv.fr) par ces mêmes médianes DVF,
+ * (14,6 €/m², carte des loyers data.gouv.fr — ⚠️ ce loyer est CHARGES
+ * COMPRISES et n'est pas une médiane, contrairement à ce que le site écrit :
+ * contrôle à la source primaire du 2026-12-03, détail dans SEO-JOURNAL.md et
+ * au-dessus de `LOYER_MEDIAN_HC` dans lib/quartiers.ts ; les rendements
+ * publiés sont donc SURESTIMÉS et restent à recalculer en un seul chantier)
+ * par ces mêmes médianes DVF,
  * plus les médianes par typologie (T1 4 000 €/m², T4 3 211 €/m²) et la
  * médiane 2022 (3 981 €/m²). Il suit donc le même sort que les articles
  * ci-dessus si les médianes bougent. ⚠️ Le loyer appliqué est COMMUNAL, faute

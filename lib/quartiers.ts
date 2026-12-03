@@ -110,7 +110,47 @@ export const QUARTIERS: Record<string, QuartierPrix> = {
   },
 };
 
-/** Loyer médian communal hors charges (€/m²). Pas de donnée par quartier. */
+/**
+ * Loyer de référence communal appliqué à Villeurbanne (€/m²/mois).
+ * Pas de donnée par quartier : il n'existe pas de loyer de référence public
+ * à la maille du quartier, et chaque page qui s'en sert doit l'écrire.
+ *
+ * ⚠️ LE NOM DE CETTE CONSTANTE ET LE LIBELLÉ PUBLIÉ « hors charges » SONT
+ * INEXACTS — vérifié à la source primaire le 2026-12-03, et volontairement
+ * NON corrigé à cette date (voir SEO-JOURNAL.md, entrée du 2026-12-03).
+ * Trois écarts distincts, tous sourcés :
+ *
+ * 1. CHARGES. La « carte des loyers » publie des loyers CHARGES COMPRISES,
+ *    jamais hors charges. FAQ officielle du millésime 2023, mot pour mot :
+ *    « Les loyers sont exprimés charges comprises et concernent uniquement
+ *    les locations non meublées. » La note méthodologique 2025 en donne la
+ *    raison : l'historique transmis par leboncoin ne permet pas de séparer
+ *    le loyer des provisions pour charges. C'est donc STRUCTUREL, et vrai
+ *    pour tous les millésimes — pas un changement de méthode récent.
+ *    → Un rendement brut calculé sur ce loyer est SURESTIMÉ.
+ * 2. CE N'EST PAS UNE MÉDIANE. Même FAQ : « Il ne s'agit donc pas de loyers
+ *    "médians" ou "moyens". » Ce sont des prédictions économétriques pour un
+ *    « bien type » mis en location au 3e trimestre du millésime.
+ * 3. LA VALEUR 14,6 NE CORRESPOND À AUCUN MILLÉSIME. Indicateur
+ *    « appartement » de Villeurbanne (INSEE 69266), relevé le 2026-12-03 via
+ *    l'API tabulaire de data.gouv.fr : 14,19 (2022) · 14,54 (2023) ·
+ *    15,23 (2024) · 15,63 (2025). Ni les typologies 2023 (16,81 en T1-T2,
+ *    13,38 en T3 et plus). Le plus proche est 14,54, qui s'arrondit à 14,5.
+ *
+ * ⚠️ ET LA CORRECTION N'EST PAS UNE SUBSTITUTION : aucun jeu public ne donne
+ * le loyer HORS charges à la maille communale. Passer en base « charges
+ * comprises » est donc un choix de rédaction (dire CC et le dire partout),
+ * pas un simple remplacement de chiffre.
+ *
+ * ⛔ NE PAS PATCHER CETTE VALEUR SEULE. Elle est rendue, avec le libellé
+ * « hors charges », par /gestion-locative, /faire-gerer et
+ * /agence-immobiliere-charpennes, et elle porte les 905 €/mois, les seuils de
+ * surface et les rendements bruts par quartier de ces pages ; `lib/blog.ts`
+ * en dérive en outre les rendements de « rentabilite-locative-lyon » et des
+ * montants en euros dans quatre autres articles. Un changement de valeur ou
+ * de base doit être mené comme un chantier unique qui RECALCULE tous les
+ * montants dérivés, jamais comme une retouche isolée.
+ */
 export const LOYER_MEDIAN_HC = 14.6;
 
 /* ------------------------------------------------------------------ */

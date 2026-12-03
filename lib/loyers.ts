@@ -1,9 +1,27 @@
 /**
  * Loyers de référence — Lyon Métropole.
- * Source : « Carte des loyers » data.gouv.fr (jeu 2023/2024), valeurs médianes
- * indicatives en €/m² hors charges. À reprendre depuis le CSV officiel pour
- * couvrir toute la France ; pour l'instant on couvre la métropole de Lyon
- * (≈ 60 communes voisines) — fallback générique pour le reste.
+ * Source : « Carte des loyers » data.gouv.fr, valeurs indicatives en €/m².
+ * À reprendre depuis le CSV officiel pour couvrir toute la France ; pour
+ * l'instant on couvre la métropole de Lyon (≈ 60 communes voisines)
+ * — fallback générique pour le reste.
+ *
+ * ⚠️ DEUX MENTIONS DE CET EN-TÊTE ÉTAIENT FAUSSES et ont été retirées le
+ * 2026-12-03 (contrôle à la source primaire ; voir SEO-JOURNAL.md) :
+ *   • « hors charges » — la carte des loyers publie des loyers CHARGES
+ *     COMPRISES, et c'est structurel : la note méthodologique 2025 explique
+ *     que l'historique leboncoin ne permet pas de séparer le loyer des
+ *     provisions pour charges. Vrai pour tous les millésimes.
+ *   • « valeurs médianes » — la FAQ officielle dit l'inverse : « Il ne
+ *     s'agit donc pas de loyers "médians" ou "moyens". » Ce sont des
+ *     prédictions économétriques pour un « bien type ».
+ * Le millésime annoncé (« 2023/2024 ») n'a pas pu être confirmé non plus :
+ * pour Villeurbanne, l'indicateur « appartement » vaut 14,19 (2022),
+ * 14,54 (2023), 15,23 (2024) et 15,63 (2025), alors que ce fichier porte 14,6.
+ *
+ * ⛔ LES VALEURS N'ONT PAS ÉTÉ TOUCHÉES, ET NE DOIVENT PAS L'ÊTRE ICI :
+ * `getRentBenchmark` alimente l'outil d'estimation (`lib/estimation.ts`), que
+ * la consigne client interdit de modifier. Toute reprise du jeu de loyers est
+ * un chantier à part, à valider avec le client.
  */
 
 export type LoyerCommune = {

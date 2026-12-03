@@ -14,6 +14,182 @@
 
 *(mis à jour à chaque run, à partir de mesures réelles — pas de recopie de notes)*
 
+**Au 2026-12-03 (jeudi)**
+
+- ✅ **LE RUN A EU LIEU.** Aucun manque depuis le 18/11. **Deux manques en
+  97 jours** (05/11 et 18/11).
+- ✅ **AUCUN ÉCART DE `main`, CONTRÔLE FAIT AVANT TOUT `fetch`.** `HEAD` de
+  départ = **`5161172`**, `git ls-remote origin refs/heads/main` = **`5161172`** :
+  identiques. **Aucun commit tiers.**
+- ⚠️ **Conteneur démarré sur `claude/dazzling-feynman-17a9l3`**, pas sur `main`.
+  **Trente-deuxième constat consécutif**, nom différent chaque fois.
+- ⚠️ **`node_modules` absent au démarrage** — `npm ci` avant tout contrôle.
+  **Soixante-septième constat identique** (21/09 → 03/12).
+- ⚠️ **Auteur Git du conteneur = `Claude <noreply@anthropic.com>` au démarrage.**
+  Reconfiguré en `Yanis Ouammou` avant le commit. **Cinquantième confirmation.**
+- ✅ **LE CHANTIER DU 02/12 EST CONFIRMÉ EN PRODUCTION, 4 LIENS SUR 4 ET LES
+  4 CHAÎNES TÉMOINS AVEC**, contrôle d'usage fait en premier comme le backlog le
+  demandait. `curl -sL` rend **exactement 2 `href="/estimation-immobiliere-lyon"`
+  sur chacune des 4 pages** (contextuel + pied de page global, le 2 attendu), et
+  « Ces montants partent tous de prix villeurbannais », « Le même raisonnement
+  appliqué à Lyon donne un résultat contre-intuitif », « Ce cadrage est
+  villeurbannais » et « Un vendeur lyonnais se pose la même question à
+  l'échelle des arrondissements » sont servies. Pages **200**.
+  📌 **Le chantier du 02/12 est clos : ne pas le rouvrir.**
+
+- 🔴 **LE *CORE UPDATE* DE DÉCEMBRE TOURNE TOUJOURS — J+9.** Relevé comme les
+  huit veilles sur la **source primaire** (historique « Ranking » du tableau de
+  bord d'état de Google Search), **dé-balisé depuis le HTML brut** :
+  « December 2026 core update », **24 Nov 2026**, colonne « Duration » =
+  **« Information »** ; « November 2026 core update », 10 Nov 2026,
+  **« 13 days, 20 hours »**.
+  ⛔ **Donc rien de ce qui est mesuré aujourd'hui n'est interprétable**, et
+  ⛔ **toujours aucune prédiction de date de fin** : le seul signal reste
+  l'apparition d'une durée. **Le contrôle a coûté une ligne de `curl`.**
+
+- 🟡 **DEUX SERP MESURÉES AVANT D'AGIR, SITE ABSENT DES DEUX.**
+  (1) **« rendement locatif Lyon par arrondissement 2025 »** : site absent, et
+  **le créneau n'est PAS vide** — `pondelo.fr` publie déjà exactement le
+  croisement prévu par le candidat n°1 (rendement brut par arrondissement adossé
+  à la carte des loyers 2025 : **3,8 % de médiane ville, de 3,3 % dans le 6e à
+  4,4 % dans le 9e**), **et il écrit correctement « charges comprises »**.
+  Autres hôtes : `immoneos`, `lesiteimmo`, `investissement-locatif.com`,
+  `cashflowpositif`, `ateosconseil`, `travauxassistance`.
+  📌 **Le candidat n°1 perd donc son argument de rareté**, et doit être
+  rejoué sur ce qui reste nôtre : **prix SIGNÉS (DVF) avec le `n` publié**, là
+  où les concurrents partent de prix d'annonce.
+  (2) **« prix m2 Villeurbanne »** : site absent. **9 résultats, 6 valeurs
+  différentes pour la même commune** : `pap` 3 641 €/m² (1er nov. 2026),
+  `paruvendu` 3 632, `meilleursbiens` 3 879 (médiane 2021-2026), `safti` 3 837
+  (août 2026), `immosudest` 3 589, `lokt` **3 567 €/m² en citant DVF 2025**.
+  📌 **`lokt.fr` publie donc notre propre médiane au chiffre près** (3 566,8
+  arrondi) : notre avantage sur cette requête n'est plus le chiffre, c'est la
+  décomposition par quartier et la dispersion.
+  ⚠️ **Mesurées à J+9 d'un core update : relevé, pas conclu. Remesure : 17/12.**
+  ⚠️ **Les deux requêtes commerciales principales n'ont PAS été remesurées ce
+  jour** : échéance au **14/12**, fixée le 30/11. Ne pas l'avancer.
+
+- 🔴 **CHANTIER DU JOUR — LE CHANTIER PRÉVU A ÉTÉ ABANDONNÉ EN COURS DE
+  VÉRIFICATION, PARCE QUE LA VÉRIFICATION A TROUVÉ BIEN PIRE QUE CE QU'ELLE
+  CHERCHAIT : LE LOYER QUI PORTE TOUS LES RENDEMENTS DU SITE EST MAL LIBELLÉ,
+  ET SA VALEUR NE CORRESPOND À AUCUN MILLÉSIME DE SA SOURCE.**
+  Le candidat contenu n°1 (rendement par arrondissement de Lyon) était bloqué
+  par une vérification obligatoire : le millésime de `lib/loyers.ts`.
+  **Cette vérification a été faite à la source primaire, et elle a débordé.**
+- ✅ **LE BLOCAGE LUI-MÊME EST LEVÉ, ET DANS LE BON SENS : UN MILLÉSIME 2025
+  EXISTE.** « Carte des loyers » — indicateurs de loyers d'annonce par commune
+  **en 2025**, ministère de la Transition écologique, **mise à jour du
+  11/12/2025**, annonces leboncoin + Groupe SeLoger jusqu'au **30/09/2025**.
+  📌 **Les deux jambes d'un rendement peuvent donc être 2025** (prix DVF 2025
+  déjà publiés, loyers 2025), ce que le backlog demandait comme condition.
+- 🆕 🔴 **MAIS TROIS ÉCARTS SOURCÉS ONT ÉTÉ TROUVÉS SUR LE LOYER PUBLIÉ PAR LE
+  SITE, ET ILS NE SONT PAS COSMÉTIQUES :**
+  1. **CHARGES. La carte des loyers publie des loyers CHARGES COMPRISES, pas
+     hors charges.** FAQ officielle du millésime 2023 — celui que le fichier
+     revendique — mot pour mot : « **Les loyers sont exprimés charges comprises**
+     et concernent uniquement les locations non meublées. » Description du jeu
+     2024 : « calculés charges comprises ». Note méthodologique 2025 : la
+     séparation est **impossible**, « l'échantillon ne permet pas de distinguer
+     le loyer et les provisions pour charges locatives » (l'historique
+     leboncoin ne la transmet pas). ✅ **C'est donc STRUCTUREL et vrai pour tous
+     les millésimes — pas un changement de méthode récent qu'on aurait raté.**
+     → **Un rendement brut calculé là-dessus est SURESTIMÉ**, et les 905 €/mois
+     « hors charges » sont en réalité un montant charges comprises.
+  2. **CE N'EST PAS UNE MÉDIANE.** Même FAQ : « **Il ne s'agit donc pas de
+     loyers "médians" ou "moyens".** » Ce sont des **prédictions
+     économétriques** pour un « bien type » mis en location au 3e trimestre du
+     millésime. Le site écrit partout « loyer médian communal » et
+     « médiane communale de la carte des loyers ».
+  3. **LA VALEUR 14,6 NE CORRESPOND À AUCUN MILLÉSIME.** Indicateur
+     « appartement » de Villeurbanne (INSEE **69266**), relevé ce jour :
+     **14,19 (2022) · 14,54 (2023) · 15,23 (2024) · 15,63 (2025)**.
+     Ni les typologies 2023 (**16,81** en T1-T2, **13,38** en T3 et plus).
+     📌 **Le plus proche est 14,54, qui s'arrondit à 14,5, pas à 14,6.**
+- ✅ **LES VALEURS 2025 DÉJÀ RELEVÉES, POUR LE CHANTIER QUI VIENDRA** (toutes
+  `TYPPRED = "commune"`, donc estimées sur la commune et non sur la maille, avec
+  des effectifs élevés) : **Villeurbanne 15,63** (37 416 obs., R² 0,837) ·
+  **Lyon 1er 17,06** (7 396) · **2e 17,61** (15 165) · **3e 16,40** (30 256) ·
+  **4e 16,88** (6 322) · **5e 15,78** (11 490) · **6e 17,66** (16 953) ·
+  **7e 16,31** (25 499) · **8e 15,97** (19 936) · **9e 16,02** (11 590).
+  ⚠️ **Tous charges comprises.** ⚠️ **Et la note 2025 interdit explicitement
+  de les comparer à un millésime antérieur** : « La carte des loyers ne permet
+  donc pas de mesurer des évolutions de loyer au cours du temps » (maillage
+  communal changé, distinction meublé/non meublé absente des premières cartes,
+  biens types différents). ⛔ **Donc jamais de « + X % de loyer depuis 2023 ».**
+- 🔴 **LA SURFACE TOUCHÉE A ÉTÉ MESURÉE PAR `grep`, PAS ESTIMÉE, ET C'EST CE
+  QUI A DÉCIDÉ DE NE RIEN CORRIGER AUJOURD'HUI.** `LOYER_MEDIAN_HC = 14.6`
+  (`lib/quartiers.ts:114`) est rendu par **trois pages de service** —
+  **/gestion-locative** (« hors charges » × 4 dans le texte visible),
+  **/faire-gerer** (× 12) et **/agence-immobiliere-charpennes** (× 12) — où il
+  porte les **905 €/mois**, des **seuils de surface** et des **rendements bruts
+  par quartier** ; `lib/blog.ts` en dérive en plus les rendements de
+  **`rentabilite-locative-lyon`** (4,47 %–6,40 %, commune 4,91 %) et des
+  montants dans **quatre autres articles** (1 810 €, ~5 400 €, 10 860 €,
+  7 602 €, 5 430 €, 477 m²). Et `lib/loyers.ts` alimente
+  **`getRentBenchmark` → `lib/estimation.ts`**, c'est-à-dire **l'outil
+  d'estimation que la consigne client interdit de toucher**.
+- ⛔ **DEUX DES PASSAGES CENTRAUX SONT EN OUTRE GELÉS** jusqu'au **05/12**
+  (`rentabilite-locative-lyon`, qui porte les rendements et la note de méthode,
+  et `preavis-depot-garantie-location-villeurbanne`, qui porte les 905 €).
+  📌 **Corriger la moitié des passages laisserait le site incohérent avec
+  lui-même, ce qui est pire que l'état actuel** : une page dirait « charges
+  comprises » et la page voisine « hors charges » pour le même 14,6.
+- ✅ **CE QUI A DONC ÉTÉ FAIT AUJOURD'HUI, ET RIEN DE PLUS : LA VÉRITÉ VÉRIFIÉE
+  EST ÉCRITE LÀ OÙ LE CODE VIT, SANS TOUCHER UN SEUL CARACTÈRE DE RENDU.**
+  Trois en-têtes de documentation : au-dessus de `LOYER_MEDIAN_HC`
+  (`lib/quartiers.ts`), l'en-tête de `lib/loyers.ts` (dont les deux mentions
+  fausses « hors charges » et « valeurs médianes » sont retirées) et
+  l'en-tête de `lib/blog.ts`. **Chacun porte les citations exactes, les quatre
+  valeurs par millésime, la liste des consommateurs et l'interdiction de
+  patcher la valeur seule.**
+  📌 **Le but est explicite : qu'aucun run suivant ne reconstruise du contenu
+  sur ce libellé sans l'avoir lu.**
+- ✅ **ET LA CORRECTION N'EST PAS UNE SUBSTITUTION, CE QUI EST ÉCRIT DANS LA
+  NOTE** : **aucun jeu public ne donne le loyer HORS charges à la maille
+  communale.** Passer en base « charges comprises » est donc un **choix de
+  rédaction** (le dire, et le dire partout), pas un remplacement de chiffre —
+  et il **baisse** les rendements publiés, là où passer au millésime 2025
+  (15,63) les **monte**. ⛔ **Les deux mouvements ne se compensent pas « à peu
+  près » : il faut recalculer, pas arbitrer de tête.**
+- ✅ **CONTRÔLES** : `tsc --noEmit` **0** ; `eslint` sur les 3 fichiers **0** ;
+  **diff vérifié à 100 % en commentaires par programme** (aucune ligne ajoutée
+  hors `*`, `/**`, `//`, `*/`) ; **`LOYER_MEDIAN_HC` toujours à `14.6`**, aucune
+  valeur de `lib/loyers.ts` touchée ; `next build` **OK** ; et **les trois pages
+  de service rendues en local rendent exactement les mêmes chiffres qu'avant**
+  (/gestion-locative `14,6` × 2 et `905` × 6, /faire-gerer × 6 et × 8,
+  /agence-immobiliere-charpennes `14,6` × 6), les trois en **200**.
+- 🆕 ⚠️ **UN FAUX POSITIF DE BUILD A ÉTÉ TRANCHÉ PAR UNE EXPÉRIENCE DE
+  CONTRÔLE, PAS PAR UNE HYPOTHÈSE.** Le premier `next build` a échoué sur
+  **20 erreurs Google Fonts** (« Can't resolve
+  `@vercel/turbopack-next/internal/font/google/font` ») alors que `.next` avait
+  déjà été supprimé — donc le remède du 01/12 ne suffisait pas à l'expliquer.
+  ✅ **Protocole suivi** : `git stash` → build sur `HEAD` propre = **OK** →
+  `git stash pop` → **re-build avec le changement = OK**. `fonts.gstatic.com` et
+  `fonts.googleapis.com` répondent **200**.
+  📌 **C'était donc bien transitoire, mais le savoir a demandé DEUX builds
+  encadrant un `stash`** : un build vert sur `HEAD` propre ne suffit pas à
+  innocenter un changement, il faut rejouer le build AVEC le changement.
+- 🔴 **L'ACCUEIL EST TOUJOURS SERVI SANS LA SECTION « QUI SOMMES-NOUS » —
+  TRENTE-CINQUIÈME JOUR.** **Non recontrôlé en ligne ce jour** (le chantier ne
+  touche pas l'accueil). **Non corrigé, et c'est volontaire** (page de Tony,
+  règle des 90 jours). ⚠️ **NON renotifié.**
+- 🔴 **INVITATION DISCORD TOUJOURS MORTE**, non recontrôlée ce jour (contrôle du
+  26/11 : `code 10006`). **Quarante-et-unième jour au moins.** ⚠️ **NON
+  renotifiée** (8 notifications déjà envoyées, aucune action possible de notre
+  côté).
+- ⚠️ **LE GRAND TABLEAU « Positions mesurées » EST TOUJOURS FIGÉ AU 04/10.**
+  **Les mesures vivent dans ces blocs « État des lieux ».**
+- 🆕 ✅ **UNE NOTIFICATION ENVOYÉE CE JOUR — LA DIXIÈME, ET LA PREMIÈRE DEPUIS
+  LE 28/11.** Motif : le loyer mal libellé touche des chiffres **publiés** et
+  l'un des consommateurs est l'**outil d'estimation**, interdit à la
+  modification — donc la correction demande un arbitrage du client, pas une
+  décision de run. La question des délais de vente posée le 28/11 **reste sans
+  réponse et N'A PAS été renotifiée** (règle : pas de répétition sans fait neuf).
+- ⚠️ **ARCHIVAGE DU JOURNAL NON FAIT** : 33 627 lignes au démarrage.
+  **Toujours en attente.** 📌 **Ce run ne l'a pas lu en entier** : « État des
+  lieux », les bornes des sections, le haut de « Chantiers en attente » et le
+  haut de « Techniques apprises ».
+
 **Au 2026-12-02 (mercredi)**
 
 - ✅ **LE RUN A EU LIEU, IMMÉDIATEMENT APRÈS CELUI DU 01/12.** Aucun manque
@@ -15162,6 +15338,177 @@ local sur 2022. Contrôle de routine, pas de temps de chantier (règle du 28/09)
 Par ordre d'impact estimé. **Alterner les angles** — ne pas refaire deux jours
 de suite un chantier « contenu blog ».
 
+**Angle du dernier run : CONTENU ABANDONNÉ EN COURS DE VÉRIFICATION — le loyer
+qui porte tous les rendements du site est mal libellé** (03/12 : le candidat
+contenu n°1 exigeait de vérifier le millésime de `lib/loyers.ts` ; la
+vérification à la source primaire a trouvé **(1)** qu'un millésime **2025**
+existe, ce qui lève le blocage, **(2)** que la carte des loyers est
+**charges comprises** et **n'est pas une médiane**, les deux contrairement à ce
+que le site écrit, et **(3)** que la valeur **14,6** ne correspond à aucun
+millésime (14,19 / 14,54 / 15,23 / 15,63) ; **aucun contenu touché**, seules
+trois notes de documentation écrites, diff 100 % commentaires ; **notification
+envoyée au client** parce qu'un des consommateurs est l'outil d'estimation).
+
+→ 🔴 **L'ANGLE DU PROCHAIN RUN (04/12, vendredi) DOIT ÊTRE DU NON-CONTENU**
+(alternance : 01/12 contenu → 02/12 non-contenu → **03/12 contenu, même
+abandonné — le temps du run y est passé**).
+🟢 **Veille du lundi faite le 30/11 — prochaine échéance : lundi 07/12.**
+
+🟡 **CONTRÔLE D'USAGE DÛ AU DÉMARRAGE DU 04/12, ET IL EST INHABITUEL : IL N'Y A
+RIEN À CONTRÔLER EN LIGNE.** Le run du 03/12 n'a modifié **aucun rendu** — le
+diff est entièrement en commentaires. 📌 **Le contrôle est donc local, et il
+suffit** : `grep -c "LOYER_MEDIAN_HC = 14.6" lib/quartiers.ts` doit rendre
+**1** (valeur **inchangée**, c'est volontaire), et
+`grep -c "charges comprises" lib/quartiers.ts lib/loyers.ts lib/blog.ts` doit
+rendre **au moins 1 par fichier**. ⛔ **Ne pas « finir » la correction sans
+avoir lu le point ci-dessous.**
+
+🔴🔴 **LE CHANTIER N°1 DU SITE EST DÉSORMAIS CELUI-CI, ET IL ATTEND DEUX CHOSES
+QUI NE DÉPENDENT PAS DE MOI — NE PAS LE LANCER À MOITIÉ :**
+**remettre le loyer de référence au carré sur tout le site.**
+  • **Ce qui est établi et sourcé** (détail complet dans « État des lieux » du
+    03/12 et au-dessus de `LOYER_MEDIAN_HC` dans `lib/quartiers.ts`) : la carte
+    des loyers est **charges comprises** (structurel — leboncoin ne transmet
+    pas la séparation), **ce n'est pas une médiane** mais une prédiction
+    économétrique pour un « bien type », et **14,6 ne correspond à aucun
+    millésime** (14,19 · 14,54 · 15,23 · 15,63 pour 2022 · 2023 · 2024 · 2025).
+  • **Surface réelle, mesurée par `grep`** : **/gestion-locative**,
+    **/faire-gerer**, **/agence-immobiliere-charpennes** (rendus),
+    **`rentabilite-locative-lyon`** (rendements 4,47–6,40 % + note de méthode),
+    **`preavis-depot-garantie-location-villeurbanne`** (905 €, 1 810 €),
+    **`ou-acheter-villeurbanne-quartiers`**, **`lmnp-location-meublee`**
+    (10 860 €, 7 602 €, 5 430 €, 477 m²) et un article sur le congé (~5 400 €).
+  • ⛔ **BLOQUANT 1 — L'OUTIL D'ESTIMATION.** `lib/loyers.ts` alimente
+    `getRentBenchmark` → `lib/estimation.ts`, **interdit par la consigne
+    client**. Toucher la valeur changerait l'estimation servie aux visiteurs.
+    📌 **Donc : arbitrage client requis** (notification envoyée le 03/12).
+  • ⛔ **BLOQUANT 2 — IL N'EXISTE PAS DE LOYER HORS CHARGES À LA MAILLE
+    COMMUNALE.** La correction n'est donc **pas** une substitution de chiffre :
+    c'est le choix d'assumer la base « charges comprises » et de l'écrire
+    partout. ⚠️ **Et les deux mouvements vont en sens inverse** : dire CC
+    **baisse** les rendements, passer au 2025 (15,63) les **monte**.
+    ⛔ **Recalculer, jamais arbitrer de tête, jamais patcher un chiffre isolé.**
+  • 📌 **Quand ce sera fait, le faire EN UN SEUL chantier**, après le
+    **05/12** (fin des gels sur les deux articles centraux), et **recalculer**
+    tous les montants dérivés au lieu de les retoucher.
+
+🔴 **À LIRE AVANT TOUTE CONCLUSION SUR UNE POSITION : LE « DECEMBER 2026 CORE
+UPDATE », DÉMARRÉ LE 24/11, TOURNAIT TOUJOURS LE 03/12 (J+9).** Relevé sur le
+tableau de bord d'état de Google Search, dé-balisé depuis le HTML brut
+(« Duration » = « Information »).
+⛔ **Relever à l'échéance, ne pas conclure.** ⛔ **Ne pas prédire de date de fin**
+(11 j 21 h à 45 j sur les entrées du tableau) : **le seul signal est
+l'apparition d'une durée.** 📌 **À recontrôler chaque jour, une ligne de `curl`.**
+
+🟢 **CANDIDATS NON-CONTENU POUR LE 04/12, par ordre d'impact :**
+  1. 🟡 **DEUX ARTICLES NE LIENT AUCUNE PAGE ARGENT EN CONTEXTE** :
+     `charges-copropriete` (**9 liens entrants**, 5ᵉ article le plus cité) et
+     `capacite-emprunt-immobilier` (2). ⚠️ **À RE-RELEVER AVEC LES TROIS
+     SYNTAXES AVANT D'AGIR** (`href="/x"`, `](/x)`, `internalHref: "/x"`) : le
+     relevé du 30/11 ignorait `internalHref` et **les deux articles en portent
+     un** (`/acheter`). 📌 **Le trou est donc peut-être inexistant**, comme pour
+     `/acheter` le 02/12. ⚠️ **Ne poser un lien que si la phrase est
+     inconditionnellement vraie.**
+  2. 🟡 **FAIRE LIER `vendre-appartement-lyon-etapes` PAR `app/vendre/page.tsx`.**
+     Relevé du 28/11 : la page de destination du parcours vendeur lie neuf
+     articles et PAS la chronologie d'une vente. ⚠️ **Prose en JSX.**
+     📌 **Faire le n°4 dans le même passage, c'est le même fichier.**
+  3. 🟡 **FAIRE LIER LE H2 DU 29/11 DEPUIS `/honoraires`.** ⚠️ **Écrire une
+     phrase neuve, ne pas réancrer.**
+  4. 🟡 **ALIGNER `app/vendre/page.tsx` SUR LA FORMULATION DES 1° ET 2°.**
+  5. 🟡 **CHERCHER D'AUTRES PAIRES DE PAGES QUI TRAITENT LE MÊME MOMENT SANS SE
+     CITER.** Recette dans « Techniques apprises » du 24/11.
+  6. 🟡 **TRANCHER L'HYPOTHÈSE DU 19/11 SUR `vendre-sans-agence`.**
+     📌 **La voie `codes.droit.org` est éprouvée quatre fois.**
+  7. 🟡 **DONNER AUX FICHES D'ANNONCE UN LIEN VERS LEUR PAGE DE QUARTIER.**
+  8. 🟢 **AUDITER LES AUTRES TEXTES PORTÉS PAR DU CODE** (leçon du 11/11).
+  9. 🟢 **RELANCER `justice.fr`** (**trente-trois runs** sans recontrôle).
+ 10. 🟢 **CORRIGER `lib/page-builder/definitions.tsx`** — **jour creux.**
+ 11. 🟢 **CORRIGER LES DEUX `<a>` INTERNES DE `/mentions-legales`.** **Jour creux.**
+ 12. 🟡 **ARCHIVER LE JOURNAL.** **33 627 lignes au démarrage du 03/12.**
+     ⚠️ **Ne jamais archiver « État des lieux » ni « Chantiers en attente ».**
+
+🟢 **CANDIDATS CONTENU POUR LE RUN D'APRÈS (05/12), par ordre d'impact :**
+  1. 🔴 **LE RENDEMENT PAR ARRONDISSEMENT DE LYON RESTE LE N°1 CONTENU, MAIS SON
+     ARGUMENT A CHANGÉ — ET IL NE PEUT PAS ÊTRE ÉCRIT AVANT LE CHANTIER DU
+     LOYER.** ⚠️ **Le créneau n'est pas vide** : `pondelo.fr` publie déjà le
+     rendement brut par arrondissement sur la carte des loyers 2025 (3,8 %
+     médiane, 3,3 % dans le 6e → 4,4 % dans le 9e) **en libellant correctement
+     « charges comprises »**. 📌 **Ce qui resterait nôtre : le prix SIGNÉ (DVF)
+     avec le `n` publié par arrondissement**, et la dispersion interquartile
+     déjà en ligne. ✅ **Les 10 loyers 2025 sont déjà relevés** (voir « État des
+     lieux » du 03/12). ⛔ **Mais publier un rendement lyonnais correctement
+     libellé CC à côté des rendements villeurbannais encore libellés HC serait
+     incohérent : le chantier du loyer passe d'abord.**
+  2. 🔴 **`mandat-simple-ou-exclusif` MÉRITE D'ÊTRE ROUVERT** : `salengro-immo.fr`
+     a occupé le créneau local (SERP du 22/11). **2 315 mots rendus** — pas un
+     article faible, un article **concurrencé**. ⚠️ **Lire la page de Salengro
+     avant d'écrire.**
+  3. ⛔ **LA QUESTION « POURQUOI LES PRIX PUBLIÉS DIVERGENT » EST CLOSE POUR
+     VILLEURBANNE — LE SITE LA TRAITE DÉJÀ, ET BIEN.** Vérifié le 03/12 :
+     `investir-locatif-lyon` porte le H2 « Pourquoi la même page peut-elle
+     afficher deux prix différents pour Villeurbanne ? », qui oppose cpim.fr
+     (4 380 €/m² non sourcé) à l'encadré DVF de la même page (3 548 €/m²),
+     écarte explicitement l'explication moyenne/médiane via trackstone.fr
+     (3 520 €/m²) et conclut sur prix **demandé** contre prix **signé**, avec un
+     tableau par quartier (16,1 % → 45,3 %). 📌 **Même issue que `/acheter` le
+     02/12 : le candidat tombe par la mesure du site, pas de la SERP.**
+     📌 **Reste vrai quand même** : sur « prix m2 Villeurbanne » (mesurée le
+     03/12) le site est **absent** et `lokt.fr` publie **notre propre médiane
+     3 567 €/m² en citant DVF 2025**. → **C'est un problème de visibilité, pas
+     de contenu manquant.**
+  4. 🟡 **LA MATIÈRE FISCALE LUE LE 29/11 EST EN RÉSERVE** (forfait de 20 € par
+     local, frais d'acquisition/cession non déductibles, honoraires de syndic
+     via la provision) — **appartient à `/gestion-locative` ou `/faire-gerer`**.
+     ⚠️ **Vérifier avant d'écrire que `/gestion-locative` ne le porte pas déjà.**
+  5. 🟡 **SI `compromis-de-vente-delais` EST ROUVERT** : écrire **la distinction**
+     entre les « 30 jours », « 45 à 60 jours » et « 3 mois », pas une
+     quatrième durée.
+  6. 🟡 **LE SUJET DU PRORATA** (`taxe-fonciere-vente-qui-paie`) — **remesurer
+     le 08/12 AVANT de décider.**
+  7. 🟡 **LA FAMILLE DU MEUBLÉ EST OUVERTE ET VIDE SUR LE SITE.** ⚠️ **Triple
+     contrôle du 03/11.**
+  8. 🟡 **LA FAMILLE « ZÉRO OCCURRENCE » À ROUVRIR** : `donation-partage`,
+     `SCI familiale`, `prêt à taux zéro`, `déficit foncier`, `copropriété en
+     difficulté`. ⚠️ **Triple contrôle du 03/11.**
+  9. 🟢 **LA DURÉE ET LA RÉSILIATION D'UN MANDAT DE GESTION SONT À ZÉRO.**
+     ⚠️ **Exige une lecture du décret n° 72-678 à la source.**
+ 10. ⛔ **`capacite-emprunt-immobilier` RESTE BLOQUÉ** (35 % / 25 ans non lus sur
+     un texte primaire) — **et c'est LE SEUL contenu du site sans `FAQPage`.**
+ 11. ⛔ **NE PAS RÉÉCRIRE** : `/estimation-immobiliere-lyon` (01/12) → **15/12** ·
+     `cout-gestion-locative` (29/11) → **13/12** ·
+     `vendre-vite-lyon` (27/11) → **11/12** ·
+     `vendre-appartement-lyon-etapes` (25/11) → **09/12** ·
+     `faire-offre-achat` (23/11) → **07/12** ·
+     `achat-immobilier-lyon-checklist` (21/11) → **05/12** ·
+     `rentabilite-locative-lyon` (21/11) → **05/12** ·
+     `preavis-depot-garantie-location-villeurbanne` (21/11) → **05/12**.
+     📌 **Gels échus le 03/12** (donc réouvrables) : `questions-a-poser-visite`
+     et `prix-immobilier-villeurbanne-2026`.
+     📌 **Rappel : un gel interdit la RÉÉCRITURE, pas l'ajout d'une phrase de
+     renvoi.**
+ 12. ⛔ **NE PAS ÉCRIRE SUR LES HONORAIRES** : le contenu existe, le manque était
+     de la visibilité. **Remesurer le 05/12.**
+ 13. ⛔ **SI LES CHIFFRES LYONNAIS SONT UN JOUR REPUBLIÉS, TOUT RECALCULER** —
+     les quatre phrases du blog du 02/12 citent ces chiffres (4 470, 3 707,
+     5 473, 2 919, 4 612, 215 520, 300 000, 239 000, 416 000, 4 485, − 0,3 %,
+     + 16 %). 📌 **`grep -n 'estimation-immobiliere-lyon' lib/blog.ts` les
+     retrouve en une ligne.** ⛔ **Jamais patcher un chiffre isolé.**
+
+📅 **ÉCHÉANCES DE REMESURE** — deux entrées s'ajoutent :
+- 🆕 **« rendement locatif Lyon par arrondissement 2025 »** (site absent,
+  `pondelo` occupe le créneau avec la même source) → **17/12**.
+- 🆕 **« prix m2 Villeurbanne »** (site absent, 6 valeurs pour une commune,
+  `lokt` publie notre médiane) → **17/12**.
+- **« appartement à vendre Villeurbanne agence »** → **16/12**.
+- **« estimation immobilière Lyon agence gratuite »** → **15/12**.
+- **« agence immobilière Villeurbanne »** et **« estimation immobilière
+  Villeurbanne »** → **14/12**, échéance fixée le 30/11, **ne pas l'avancer**.
+  📌 **Ces deux-là sont les requêtes commerciales principales : c'est la
+  métrique de progrès du chantier, pas une SERP de sujet.**
+
+---
+
 **Angle du dernier run : NON-CONTENU — `/estimation-immobiliere-lyon`, seule
 page argent du site à zéro lien depuis le blog, en reçoit quatre** (02/12 :
 relevé des liens blog → pages argent refait avec **les TROIS syntaxes**, qui a
@@ -24390,6 +24737,56 @@ apparaissent recrawlées — ce qui, là encore, **demanderait Search Console**.
 
 ## Erreurs commises et corrigées
 
+**2026-12-03 — LE SITE ATTRIBUE DEPUIS DES MOIS DEUX PROPRIÉTÉS QU'ELLE N'A PAS
+À SA SOURCE DE LOYERS, ET LA VALEUR PUBLIÉE NE CORRESPOND À AUCUN MILLÉSIME.
+ERREUR CONSTATÉE ET DOCUMENTÉE, VOLONTAIREMENT NON CORRIGÉE CE JOUR.**
+
+**Le fait.** Le site écrit partout « loyer médian communal de 14,6 €/m² **hors
+charges**, carte des loyers data.gouv.fr ». Les trois affirmations de cette
+phrase sont fausses, et la source primaire les contredit mot pour mot :
+- **« hors charges »** → FAQ officielle du millésime 2023 : « Les loyers sont
+  exprimés **charges comprises** et concernent uniquement les locations non
+  meublées. » Jeu 2024 : « calculés charges comprises ». Note méthodologique
+  2025 : « l'échantillon ne permet pas de distinguer le loyer et les provisions
+  pour charges locatives » — l'historique leboncoin ne transmet pas la
+  séparation. **C'est structurel : vrai pour TOUS les millésimes.**
+- **« médian »** → même FAQ : « **Il ne s'agit donc pas de loyers "médians" ou
+  "moyens".** » Ce sont des prédictions économétriques pour un « bien type ».
+- **« 14,6 »** → indicateur « appartement » de Villeurbanne (69266) :
+  **14,19 (2022) · 14,54 (2023) · 15,23 (2024) · 15,63 (2025)**, et
+  16,81 / 13,38 pour les typologies 2023. **Aucun ne fait 14,6** ; le plus
+  proche s'arrondit à **14,5**.
+
+**La conséquence, qui n'est pas cosmétique.** Un rendement brut calculé sur un
+loyer charges comprises est **surestimé**. Les rendements publiés
+(**4,47 % → 6,40 %** par quartier, **4,91 %** sur la commune) et les montants
+dérivés (**905 €/mois**, 1 810 €, ~5 400 €, 10 860 €, 7 602 €, 5 430 €,
+477 m²) héritent tous du défaut.
+
+**Pourquoi je n'ai RIEN corrigé, et pourquoi c'est la bonne décision.** Trois
+raisons mesurées, pas supposées :
+1. **La surface est large** (`grep`) : trois pages de service rendues
+   (/gestion-locative, /faire-gerer, /agence-immobiliere-charpennes) et cinq
+   articles. **Corriger la moitié rendrait le site incohérent avec lui-même**
+   — « charges comprises » sur une page, « hors charges » sur la voisine, pour
+   le même 14,6. **Pire que l'état actuel.**
+2. **Deux des passages centraux étaient gelés** jusqu'au 05/12.
+3. **Un consommateur est interdit** : `lib/loyers.ts` → `getRentBenchmark` →
+   `lib/estimation.ts`, l'outil d'estimation que le client interdit de toucher.
+   **La correction demande donc son arbitrage** — notification envoyée.
+
+**Et la correction n'est pas une substitution.** Aucun jeu public ne donne le
+loyer **hors charges** à la maille communale. Assumer la base CC est un choix
+de rédaction, qui **baisse** les rendements, tandis que passer au millésime 2025
+(15,63) les **monte**. ⛔ **Les deux ne se compensent pas « à peu près » : il
+faut recalculer.**
+
+**La leçon, et elle est générale.** Le chiffre était sourcé — une vraie source
+publique, nommée — et c'est précisément ce qui l'a protégé de tout contrôle
+pendant des mois. 📌 **Citer une source ne dit rien de ce qu'elle mesure.
+Un libellé (« hors charges », « médian », un millésime) est une affirmation
+à vérifier ligne à ligne dans la doc du jeu, au même titre que la valeur.**
+
 **2026-11-29 — J'AI LU LE BOFiP ET LE CGI PENDANT UNE HEURE POUR UN ANGLE QUE LE
 SITE PUBLIAIT DÉJÀ, PARCE QUE J'AI FAIT LE CONTRÔLE D'ANTI-CANNIBALISATION
 APRÈS LA RECHERCHE AU LIEU DE LE FAIRE AVANT.** Le backlog désignait « donner
@@ -27571,6 +27968,50 @@ reste du diff n'est que de l'ajout.
 ---
 
 ## Techniques apprises
+
+**2026-12-03 — POUR LIRE UNE SEULE LIGNE D'UN GROS CSV DE data.gouv.fr QUAND LE
+TÉLÉCHARGEMENT ÉCHOUE : L'API TABULAIRE. ET POUR DATER UN CHIFFRE : LA DOC DU
+JEU, PAS LA VALEUR.**
+
+**Le besoin.** Vérifier le millésime d'un loyer communal supposait de lire une
+ligne (Villeurbanne, 69266) dans un CSV de **4,6 Mo** / **34 900 communes** —
+et `curl` sur `www.data.gouv.fr` comme sur `static.data.gouv.fr` a échoué
+systématiquement (`ws_closed_mid_exchange`, tunnel coupé, **pas** un 403).
+
+**La recette, qui rend un objet JSON d'une ligne :**
+```
+https://tabular-api.data.gouv.fr/api/resources/<resource_id>/data/?<COLONNE>__exact=<valeur>
+```
+- Le `<resource_id>` s'obtient sur `https://www.data.gouv.fr/api/1/datasets/<slug-ou-id>/`
+  (champ `id` de chaque ressource).
+- Les filtres `__exact` et `__contains` se combinent :
+  `?DEP__exact=69&LIBGEO__contains=Lyon&page_size=50` a rendu **les 9
+  arrondissements en un seul appel**.
+- ✅ **Contrôle croisé qui a servi** : la valeur de Lyon 1er obtenue par
+  `INSEE_C__exact=69381` est identique au chiffre de l'appel groupé, au
+  quatorzième chiffre. **Deux chemins, un résultat : la mesure tient.**
+- 📌 **Colonnes de la carte des loyers** : `loypredm2` (l'indicateur),
+  `lwr.IPm2` / `upr.IPm2` (intervalle de prédiction), **`TYPPRED`** et
+  **`nbobs_com`**, qui sont les deux garde-fous à lire : `TYPPRED = "maille"`
+  signifie que la commune n'a **aucune** observation propre et hérite de sa
+  maille, et la doc demande de se méfier sous **30 observations** ou
+  **R² < 0,5**. Les 10 communes relevées sont toutes en `"commune"`.
+
+**La seconde leçon, qui vaut plus que la première.** Le millésime ne se déduit
+pas de la valeur : il se lit dans la **doc du jeu** (FAQ, note méthodologique,
+description). C'est là, et nulle part dans les données, qu'on apprend que les
+loyers sont **charges comprises**, que ce **ne sont pas des médianes**, et que
+⛔ **« La carte des loyers ne permet donc pas de mesurer des évolutions de loyer
+au cours du temps »** (maillage changé, distinction meublé/non meublé absente
+des premières cartes, biens types différents).
+📌 **Donc : jamais de « + X % de loyer depuis 2023 » sur cette source**, même
+en ayant les deux chiffres sous les yeux — l'écart 14,54 → 15,63 est
+**ininterprétable**, et c'est le producteur qui le dit.
+
+**Et un rappel de protocole, payé d'un build.** Un `next build` rouge sur des
+erreurs Google Fonts ne s'innocente pas avec un build vert sur `HEAD` propre :
+il faut **`git stash` → build → `stash pop` → RE-build avec le changement**.
+C'est la seule séquence qui distingue « transitoire » de « causé par moi ».
 
 **2026-12-02 — UN COMPTEUR DE LIENS INTERNES DOIT CONNAÎTRE TROIS SYNTAXES,
 PAS DEUX : LE LIEN PEUT N'EXISTER QUE DANS LE GABARIT, PAS DANS LA DONNÉE.**
