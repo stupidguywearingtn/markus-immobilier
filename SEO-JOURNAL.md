@@ -187,6 +187,18 @@
   le chantier est fait et poussé, aucun fait neuf n'exige d'arbitrage, et la
   question du loyer (03/12) comme celle des délais de vente (28/11) restent
   posées **sans être renotifiées**.
+- ⚠️ **LE STOP HOOK ANNONCE 2 COMMITS NON POUSSÉS — VINGT-TROISIÈME FOIS, ET
+  C'EST TOUJOURS FAUX.** « There are 2 unpushed commit(s) on branch
+  `claude/dazzling-feynman-ggp3r8` ». Le compte (2) correspond aux deux commits
+  du run (`b5c8300` et `41a3459`) — même piège de vraisemblance que les
+  vingt-deux fois précédentes. ✅ **Contrôle refait à l'identique :**
+  `ls-remote origin refs/heads/main` = **`41a3459`** = `HEAD` = `FETCH_HEAD`,
+  `merge-base --is-ancestor HEAD FETCH_HEAD` = **OUI**, `ls-remote` de la
+  branche du conteneur = **0 ref**, arbre **propre**, `@{u}` = **AUCUN**.
+  📌 **Comportement normal du hook quand on pousse en `git push origin HEAD:main`**
+  (il compte contre l'upstream inexistant de la branche locale).
+  📌 **Et cette ligne-ci crée un commit que le hook signalera à son tour :
+  c'est attendu, et on s'arrête là.**
 - ⚠️ **ARCHIVAGE DU JOURNAL NON FAIT** : 34 089 lignes au démarrage.
   **Toujours en attente.** 📌 **Ce run ne l'a pas lu en entier** : « État des
   lieux », les bornes des sections et le haut de « Chantiers en attente ».
