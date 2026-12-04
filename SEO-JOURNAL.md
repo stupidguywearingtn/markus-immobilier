@@ -14,6 +14,183 @@
 
 *(mis à jour à chaque run, à partir de mesures réelles — pas de recopie de notes)*
 
+**Au 2026-12-04 (vendredi)**
+
+- ✅ **LE RUN A EU LIEU.** Aucun manque depuis le 18/11. **Deux manques en
+  98 jours** (05/11 et 18/11).
+- ✅ **AUCUN ÉCART DE `main`, CONTRÔLE FAIT AVANT TOUT `fetch`.** `HEAD` de
+  départ = **`2fbc746`**, `git ls-remote origin refs/heads/main` = **`2fbc746`** :
+  identiques. **Aucun commit tiers.**
+- ⚠️ **Conteneur démarré sur `claude/dazzling-feynman-ggp3r8`**, pas sur `main`.
+  **Trente-troisième constat consécutif**, nom différent chaque fois.
+- ⚠️ **`node_modules` absent au démarrage** — `npm ci` avant tout contrôle.
+  **Soixante-huitième constat identique** (21/09 → 04/12).
+- ⚠️ **Auteur Git du conteneur = `Claude <noreply@anthropic.com>` au démarrage.**
+  Reconfiguré en `Yanis Ouammou` avant le commit. **Cinquante-et-unième confirmation.**
+
+- ✅ **LE CONTRÔLE D'USAGE DU 03/12 EST FAIT, ET IL A RENDU UN FAUX NÉGATIF —
+  LA MÊME FAMILLE QUE LE 02/12, AVEC UNE CAUSE DIFFÉRENTE.** Le backlog
+  demandait `grep -c "charges comprises"` ≥ 1 sur `lib/quartiers.ts`,
+  `lib/loyers.ts` et `lib/blog.ts` : il rend **1 · 0 · 0**.
+  ⛔ **Les trois notes du 03/12 sont pourtant bien là.** Dans `lib/loyers.ts` le
+  texte dit « loyers CHARGES / COMPRISES » **coupé par un retour à la ligne de
+  commentaire** (` * `), et dans `lib/blog.ts` « ce loyer est CHARGES /
+  COMPRISES » de même. 📌 **Règle à ajouter à celle du 02/12 : une vérification
+  de chaîne ne doit traverser ni une balise NI un retour à la ligne.** Contrôle
+  refait et concluant : `grep -c -i charges` rend **2 · 123 · 7**, et les
+  en-têtes ont été relus. ✅ **`LOYER_MEDIAN_HC` toujours à `14.6`**, inchangé
+  comme prévu.
+- 🔴 **LE CHANTIER N°1 DU SITE (loyer de référence mal libellé) RESTE EN
+  ATTENTE D'ARBITRAGE CLIENT** — notification envoyée le 03/12, **sans réponse,
+  et NON renotifiée** (règle : pas de répétition sans fait neuf). 📌 **Les gels
+  de `rentabilite-locative-lyon` et `preavis-depot-garantie-location-villeurbanne`
+  échoient demain 05/12** : le chantier devient techniquement faisable, mais
+  **le bloquant « outil d'estimation » demeure**.
+
+- 🔴 **LE *CORE UPDATE* DE DÉCEMBRE TOURNE TOUJOURS — J+10.** Relevé comme les
+  neuf veilles sur la **source primaire** (historique « Ranking » du tableau de
+  bord d'état de Google Search), **dé-balisé depuis le HTML brut** :
+  « December 2026 core update », **24 Nov 2026**, colonne « Duration » =
+  **« Information »** ; « November 2026 core update », 10 Nov 2026,
+  **« 13 days, 20 hours »**.
+  ⛔ **Donc rien de ce qui est mesuré aujourd'hui n'est interprétable**, et
+  ⛔ **toujours aucune prédiction de date de fin** : le seul signal reste
+  l'apparition d'une durée. **Le contrôle a coûté une ligne de `curl`.**
+
+- 🟡 **SERP DU JOUR — `vendre appartement Villeurbanne`, REQUÊTE COMMERCIALE DU
+  CLIENT EN RETARD DE REMESURE DEPUIS LE 21/11 : 13 RÉSULTATS, SITE ABSENT —
+  6ᵉ RELEVÉ** (13, 20, 27/10, 10/11, 14/11, 04/12). **Aucune échéance n'était
+  due aujourd'hui** ; celle-ci était échue de 13 jours, c'est pourquoi elle a
+  été prise.
+  📌 **Le constat qui compte : la SERP est redevenue purement transactionnelle,
+  et elle l'est plus franchement encore qu'au 14/11 — zéro page éditoriale sur
+  13.** `pap` ×2, `laforet`, `orpi`, `lesiteimmo` ×2, `guy-hoquet` ×2,
+  `paruvendu`, `capifrance` ×2, `immo.trovit` ×2.
+  🆕 **Deux faits neufs.** (1) **`capifrance.fr` et `immo.trovit.fr` entrent**,
+  `etreproprio`, `seloger`, `leboncoin` et `decultieux-immobilier` sortent.
+  (2) **Le même bien, imprimé, occupe deux places** : `/biens/print/1799130`
+  est servi à la fois sur `villeurbanne-zola.guy-hoquet.com` et sur
+  `www.guy-hoquet.com`. 📌 **C'est exactement le motif relevé le 02/12 sur
+  « appartement à vendre Villeurbanne agence »** (8 résultats Guy Hoquet, tous
+  des versions imprimables, certaines en double) : **le même numéro de bien
+  revient, donc ce n'est pas un hasard de relevé mais la structure du site
+  concurrent.**
+  📌 **Conclusion déjà écrite le 14/11 et confirmée : l'ouverture de cette SERP
+  à l'éditorial, vue quatre fois jusqu'au 10/11, ne se reproduit pas.** Un site
+  vitrine sans stock réel n'a rien à y disputer. **À verser au dossier de la
+  question ouverte sur `/annonces`** (biens fictifs, `data-nosnippet` posé
+  volontairement).
+  ⚠️ **Mesurée à J+10 d'un core update : relevé, pas conclu. Remesure : 18/12.**
+  ⚠️ **Les deux requêtes commerciales principales n'ont PAS été remesurées ce
+  jour** : échéance au **14/12**, fixée le 30/11. Ne pas l'avancer.
+
+- 🔴 **CHANTIER DU JOUR — NON-CONTENU, conformément à l'alternance : `/faire-gerer`
+  EST LA PAGE ARGENT LA PLUS PAUVRE DU SITE, ET PERSONNE NE L'AVAIT MESURÉ.**
+- ✅ **LE RELEVÉ A ÉTÉ REFAIT SUR LES 21 ROUTES RÉELLES DU SITE (`ls app`), PAS
+  SUR UNE LISTE DE PAGES ARGENT ÉCRITE À LA MAIN**, et avec **les trois
+  syntaxes** (`](/x)`, `href="/x"`, `internalHref: "/x"`). **Classement complet
+  des liens entrants depuis le blog** : `/vendre` **23** (11 + 12 CTA) ·
+  `/estimation` **15** (9 + 6) · `/gestion-locative` **15** (11 + 4) ·
+  `/honoraires` **11** · `/estimation-immobiliere-villeurbanne` **9** ·
+  `/agence-immobiliere-gratte-ciel` **8** · `/agence-immobiliere-cusset` **8** ·
+  `/acheter` **8** (0 + 8 CTA) · `/agence-immobiliere-charpennes` **7** ·
+  `/agence-immobiliere-villeurbanne` **5** · `/annonces` **4** ·
+  `/estimation-immobiliere-lyon` **4** (les quatre du 02/12) ·
+  **`/faire-gerer` 2.**
+  📌 **Elle était donc la seule page argent sous le seuil de 4** atteint le
+  02/12 par la page lyonnaise, et **deux routes non-argent sont à 0**
+  (`/equipe`, `/recrutement` — à verser au backlog, pas un chantier argent).
+- ✅ **ET LE TROU SIGNALÉ LE 30/11 EST CONFIRMÉ, CONTRAIREMENT À LA CRAINTE
+  INSCRITE AU BACKLOG.** Sur les 30 articles, **deux seulement n'ont AUCUN lien
+  contextuel vers une page argent** : `charges-copropriete` et
+  `capacite-emprunt-immobilier`. **Les deux portent bien un `internalHref:
+  "/acheter"`** — mais c'est le **bouton de fin d'article rendu par le gabarit**,
+  pas un lien en prose. 📌 **La leçon du 02/12 ne s'applique donc PAS ici à
+  l'envers** : sur `/acheter` le `internalHref` comblait un trou de *page
+  cible*, ici il ne comble pas un trou de *texte hôte*. ⛔ **Les deux comptes
+  ne doivent jamais être additionnés : un CTA de gabarit et un lien contextuel
+  ne font pas le même travail.**
+- ✅ **DEUX PHRASES ÉCRITES, CHACUNE SUR UN MANQUE MESURÉ DU TEXTE HÔTE — PAS
+  SUR UNE IMPRESSION :**
+  1. `charges-copropriete` (**9 liens entrants**, 5ᵉ article le plus cité,
+     **26 mentions de « syndic »** et **56 de « copropriété »**) ne dit **rien**
+     de la rémunération du syndic : **0 occurrence** de « rémunération »,
+     « forfait », « contrat type », « 2015-342 », « mise en concurrence »,
+     « mandat » ni « conseil syndical » dans tout l'article. La phrase est
+     posée **après le repère villeurbannais des 95,5 % de syndics
+     professionnels**, c'est-à-dire là où le lecteur vient d'apprendre qu'il a
+     un syndic professionnel.
+  2. `gestion-locative-villeurbanne-deleguer-ou-non` (1 lien entrant) écrit que
+     **« les votes en assemblée générale de copropriété » ne se délèguent pas**,
+     sans dire **ce qui s'y vote**. La phrase le dit (contrat de syndic,
+     signataire et objet différents du mandat de gestion) — et c'est
+     **exactement la question que la FAQ de `/faire-gerer` traite déjà**.
+     📌 **Choisi sur la justesse topique, pas sur le degré entrant** : c'est le
+     seul endroit du site où la frontière entre les deux offres de la page
+     cible est posée sans être tranchée.
+- ✅ **AUCUN CHIFFRE NEUF, AUCUN CALCUL : les deux phrases ne citent que ce que
+  `/faire-gerer` publie déjà**, relu sur le fichier avant d'écrire — forfait
+  annuel voté en AG, contrat type du **26 mars 2015** et sa liste limitative de
+  prestations facturables en plus, **fin de la mise en concurrence triennale au
+  1er juin 2020** (ordonnance n° 2019-1101, art. 21 de la loi de 1965), et
+  absence volontaire d'une ligne « syndic » au barème public.
+- 🆕 ✅ **`updated` AVANCÉ AU 04/12 SUR LES DEUX ARTICLES — ET C'EST UN ÉCART
+  ASSUMÉ AVEC LE RUN DU 02/12**, qui n'avait avancé aucun `dateModified`. Motif :
+  le 02/12 les phrases **ne faisaient que citer ce que la page cible publiait
+  déjà** (renvoi pur) ; ici elles **ajoutent à l'article des faits qu'il ne
+  portait pas** (contrat type, fin de la périodicité triennale), donc le
+  `dateModified` doit le refléter. 📌 **Le champ alimente quatre rendus** :
+  `og:modifiedTime`, le `dateModified` du JSON-LD, le « Mis à jour le » visible
+  et le `lastModified` du sitemap — **les quatre vérifiés servis**.
+- ✅ **GARDE-FOUS DU 27/11 REJOUÉS, ET LES DEUX ANCRES ÉTAIENT UNIQUES DU
+  PREMIER COUP** : ancre **unique dans tout le fichier** (0 occurrence avant
+  insertion), **insertion dans les bornes de l'article** et **avant `faq:`**
+  (les deux vérifiées par programme, repères trouvés par contenu et non par
+  numéro de ligne), **hôte ne liant pas déjà la cible** (0 pour les deux), et
+  **contrôle typographique sur le texte seul** : 0 apostrophe courbe,
+  0 insécable, 0 fine insécable, **0 double espace** (le compte brut en rend 3
+  par ligne : c'est l'indentation, pas la prose — contrôler la valeur de `text:`
+  et non la ligne entière).
+- ✅ **CONTRÔLES** : `tsc --noEmit` **0** ; `eslint lib/blog.ts` **0** ;
+  `next build` **OK** après `rm -rf .next` ; **diff = 1 fichier, 4 insertions,
+  2 suppressions** (les deux lignes de date) ; les deux pages rendues en local
+  en **200** avec **`href="/faire-gerer"` = 2** (contextuel porteur de la classe
+  `underline`, + pied de page global en `no-underline text-sm`), **un article
+  témoin non modifié rendant bien 1** ; **3 chaînes témoins servies sur 3** ;
+  **`FAQPage` et nombre de `Question` inchangés** (7 et 3, conformes aux FAQ
+  visibles) ; **8 blocs `ld+json`** ; **sitemap `lastmod` = 2026-12-04** ;
+  `/llms.txt` est **dynamique** et liste déjà les deux articles et la page
+  cible — **aucune dérive, rien à mettre à jour**.
+- ⛔ **CE QUE J'AI DÉCIDÉ DE NE PAS FAIRE, ET POURQUOI.** (1) **Aucun lien posé
+  sur `capacite-emprunt-immobilier`**, bien que son trou soit réel : son seul
+  renvoi honnête est `/estimation-immobiliere-villeurbanne` (les médianes par
+  quartier qu'il cite), **page déjà à 9 liens entrants** — impact quasi nul, et
+  l'article est par ailleurs bloqué (35 % / 25 ans non lus sur un texte
+  primaire). (2) **Aucun lien depuis `questions-a-poser-visite`** (3 liens
+  entrants, 4 mentions d'AG) : un acheteur en visite **ne cherche pas un
+  syndic**, la phrase aurait été forcée. (3) **Aucun lien depuis
+  `rentabilite-locative-lyon`** : il est l'un des articles que le chantier du
+  loyer devra recalculer, **ne rien y toucher avant l'arbitrage**.
+  (4) **Aucune ligne de `/faire-gerer` touchée** : la page porte le `14,6 €/m²`
+  mal libellé — on lie vers elle, on ne la modifie pas.
+- 🔴 **L'ACCUEIL EST TOUJOURS SERVI SANS LA SECTION « QUI SOMMES-NOUS » —
+  TRENTE-SIXIÈME JOUR.** **Non recontrôlé en ligne ce jour** (le chantier ne
+  touche pas l'accueil). **Non corrigé, et c'est volontaire** (page de Tony,
+  règle des 90 jours). ⚠️ **NON renotifié.**
+- 🔴 **INVITATION DISCORD TOUJOURS MORTE**, non recontrôlée ce jour (contrôle du
+  26/11 : `code 10006`). **Quarante-deuxième jour au moins.** ⚠️ **NON
+  renotifiée** (8 notifications déjà envoyées, aucune action possible de notre
+  côté).
+- ⚠️ **LE GRAND TABLEAU « Positions mesurées » EST TOUJOURS FIGÉ AU 04/10.**
+  **Les mesures vivent dans ces blocs « État des lieux ».**
+- ✅ **AUCUNE NOTIFICATION ENVOYÉE CE JOUR**, et c'est conforme à la règle :
+  le chantier est fait et poussé, aucun fait neuf n'exige d'arbitrage, et la
+  question du loyer (03/12) comme celle des délais de vente (28/11) restent
+  posées **sans être renotifiées**.
+- ⚠️ **ARCHIVAGE DU JOURNAL NON FAIT** : 34 089 lignes au démarrage.
+  **Toujours en attente.** 📌 **Ce run ne l'a pas lu en entier** : « État des
+  lieux », les bornes des sections et le haut de « Chantiers en attente ».
+
 **Au 2026-12-03 (jeudi)**
 
 - ✅ **LE RUN A EU LIEU.** Aucun manque depuis le 18/11. **Deux manques en
@@ -15359,6 +15536,194 @@ local sur 2022. Contrôle de routine, pas de temps de chantier (règle du 28/09)
 Par ordre d'impact estimé. **Alterner les angles** — ne pas refaire deux jours
 de suite un chantier « contenu blog ».
 
+**Angle du dernier run : NON-CONTENU — `/faire-gerer`, page argent la plus
+pauvre du site, passe de 2 à 4 liens contextuels depuis le blog** (04/12 :
+relevé refait sur **les 21 routes réelles de `app/`** et avec **les trois
+syntaxes**, qui a montré `/faire-gerer` **seule sous le seuil de 4** quand
+`/vendre` en a 23 ; le trou du 30/11 **confirmé** — 2 articles sur 30 sans aucun
+lien contextuel vers une page argent, leur `internalHref: "/acheter"` étant le
+bouton du gabarit et non un lien en prose ; 2 phrases écrites depuis
+`charges-copropriete` (9 liens entrants, 0 occurrence de « rémunération »,
+« forfait », « contrat type » ou « mise en concurrence ») et
+`gestion-locative-villeurbanne-deleguer-ou-non` (le vote en AG y est dit
+non délégable sans dire ce qui s'y vote) ; aucun chiffre neuf ; `updated`
+avancé au 04/12 sur les deux, **écart assumé avec le 02/12**).
+
+→ 🔴 **L'ANGLE DU PROCHAIN RUN (05/12, samedi) DOIT ÊTRE DU CONTENU**
+(alternance : 02/12 non-contenu → 03/12 contenu → **04/12 non-contenu**).
+🟢 **Veille du lundi faite le 30/11 — prochaine échéance : lundi 07/12.**
+
+🟡 **CONTRÔLE D'USAGE DÛ AU DÉMARRAGE DU 05/12, ET IL COÛTE UNE MINUTE** :
+vérifier que les 2 liens du 04/12 sont servis en production.
+⚠️ **Suivre les redirections (`curl -sL`)** : le domaine sans `www` répond 308.
+📌 **Le contrôle qui compte** : sur `/blog/charges-copropriete` et
+`/blog/gestion-locative-villeurbanne-deleguer-ou-non`,
+**`grep -c 'href="/faire-gerer"'` doit rendre 2** (il rendait **1** avant ce
+run). 📌 **Le 2 est normal et ne signale pas un doublon** : la seconde
+occurrence est le lien « Faire gérer » du **pied de page global**, servi sur
+tout le site — un article non modifié en rend bien **1** (témoin vérifié :
+`/blog/dpe-2026-ce-qui-change`). **Le lien contextuel est celui qui porte la
+classe `underline`** ; celui du pied de page est en `no-underline text-sm`.
+📌 **Chaînes témoins de prose continue** (⚠️ **aucune ne traverse une balise
+ni un retour à la ligne**) : « forfait annuel voté en assemblée générale »,
+« liste limitative les prestations particulières » et « plus triennale depuis
+le 1er juin 2020 » sur `charges-copropriete` ; « ni le même signataire ni le
+même objet » sur l'autre.
+📌 **Contrôle secondaire, une ligne** : le « Mis à jour le 4 décembre 2026 »
+visible et le `"dateModified":"2026-12-04"` du JSON-LD, **sur les deux pages**.
+⛔ **Ne pas rouvrir ce chantier** : `/faire-gerer` est désormais à 4, à égalité
+avec `/annonces` et `/estimation-immobiliere-lyon`.
+
+🔴🔴 **LE CHANTIER N°1 DU SITE RESTE CELUI DU LOYER DE RÉFÉRENCE, ET SON
+PREMIER BLOCAGE TOMBE AUJOURD'HUI MAIS PAS LE SECOND — NE PAS LE LANCER À
+MOITIÉ :** remettre le loyer au carré sur tout le site.
+  • ✅ **Gel levé** : `rentabilite-locative-lyon` et
+    `preavis-depot-garantie-location-villeurbanne` sont réouvrables **depuis le
+    05/12**. Les deux articles centraux du chantier sont donc libres.
+  • ⛔ **BLOQUANT QUI DEMEURE — L'OUTIL D'ESTIMATION.** `lib/loyers.ts` alimente
+    `getRentBenchmark` → `lib/estimation.ts`, **interdit par la consigne
+    client**. **Notification envoyée le 03/12, sans réponse au 04/12.**
+    ⛔ **Ne pas renotifier sans fait neuf.** ⛔ **Ne pas « commencer par les
+    pages non concernées »** : la moitié du site dirait « charges comprises »
+    et l'autre « hors charges » pour le même 14,6.
+  • **Ce qui est établi et sourcé** (détail dans « État des lieux » du 03/12 et
+    au-dessus de `LOYER_MEDIAN_HC` dans `lib/quartiers.ts`) : la carte des
+    loyers est **charges comprises** (structurel), **ce n'est pas une médiane**
+    mais une prédiction économétrique, et **14,6 ne correspond à aucun
+    millésime** (14,19 · 14,54 · 15,23 · 15,63 pour 2022 · 2023 · 2024 · 2025).
+  • ⚠️ **Les deux mouvements vont en sens inverse** : dire CC **baisse** les
+    rendements, passer au 2025 (15,63) les **monte**.
+    ⛔ **Recalculer, jamais arbitrer de tête, jamais patcher un chiffre isolé.**
+  • 📌 **Surface réelle, mesurée par `grep`** : **/gestion-locative**,
+    **/faire-gerer**, **/agence-immobiliere-charpennes** (rendus),
+    **`rentabilite-locative-lyon`**, **`preavis-depot-garantie-location-villeurbanne`**,
+    **`ou-acheter-villeurbanne-quartiers`**, **`lmnp-location-meublee`** et un
+    article sur le congé.
+
+🔴 **À LIRE AVANT TOUTE CONCLUSION SUR UNE POSITION : LE « DECEMBER 2026 CORE
+UPDATE », DÉMARRÉ LE 24/11, TOURNAIT TOUJOURS LE 04/12 (J+10).** Relevé sur le
+tableau de bord d'état de Google Search, dé-balisé depuis le HTML brut
+(« Duration » = « Information »).
+⛔ **Relever à l'échéance, ne pas conclure.** ⛔ **Ne pas prédire de date de fin**
+(11 j 21 h à 45 j sur les entrées du tableau) : **le seul signal est
+l'apparition d'une durée.** 📌 **À recontrôler chaque jour, une ligne de `curl`.**
+
+🟢 **CANDIDATS CONTENU POUR LE 05/12, par ordre d'impact :**
+  1. 🔴 **LE RENDEMENT PAR ARRONDISSEMENT DE LYON RESTE LE N°1 CONTENU, ET IL
+     RESTE BLOQUÉ DERRIÈRE LE CHANTIER DU LOYER.** ⚠️ **Le créneau n'est pas
+     vide** : `pondelo.fr` publie déjà le rendement brut par arrondissement sur
+     la carte des loyers 2025 (3,8 % médiane, 3,3 % dans le 6e → 4,4 % dans le
+     9e) **en libellant correctement « charges comprises »**.
+     📌 **Ce qui resterait nôtre : le prix SIGNÉ (DVF) avec le `n` publié par
+     arrondissement**, et la dispersion interquartile déjà en ligne.
+     ✅ **Les 10 loyers 2025 sont déjà relevés** (« État des lieux » du 03/12).
+     ⛔ **Publier un rendement lyonnais libellé CC à côté des rendements
+     villeurbannais libellés HC serait incohérent.**
+  2. 🔴 **`mandat-simple-ou-exclusif` MÉRITE D'ÊTRE ROUVERT** : `salengro-immo.fr`
+     a occupé le créneau local (SERP du 22/11). **2 315 mots rendus** — pas un
+     article faible, un article **concurrencé**. ⚠️ **Lire la page de Salengro
+     avant d'écrire.** 📌 **C'est le candidat le plus simple à mener demain**,
+     puisqu'il ne dépend ni du loyer ni d'un arbitrage.
+  3. 🟡 **LA MATIÈRE FISCALE LUE LE 29/11 EST EN RÉSERVE** (forfait de 20 € par
+     local, frais d'acquisition/cession non déductibles, honoraires de syndic
+     via la provision) — **appartient à `/gestion-locative` ou `/faire-gerer`**.
+     ⚠️ **Vérifier avant d'écrire que `/gestion-locative` ne le porte pas déjà.**
+     🆕 📌 **Et vérifier aussi `/faire-gerer`** : sa section syndic porte
+     désormais, depuis le relevé du 04/12, le contrat type du 26 mars 2015, la
+     liste limitative des prestations facturables et la fin de la mise en
+     concurrence triennale — **ne pas réécrire ce qui y est déjà.**
+  4. 🟡 **SI `compromis-de-vente-delais` EST ROUVERT** : écrire **la distinction**
+     entre les « 30 jours », « 45 à 60 jours » et « 3 mois », pas une
+     quatrième durée.
+  5. 🟡 **LE SUJET DU PRORATA** (`taxe-fonciere-vente-qui-paie`) — **remesurer
+     le 08/12 AVANT de décider.**
+  6. 🟡 **LA FAMILLE DU MEUBLÉ EST OUVERTE ET VIDE SUR LE SITE.** ⚠️ **Triple
+     contrôle du 03/11.**
+  7. 🟡 **LA FAMILLE « ZÉRO OCCURRENCE » À ROUVRIR** : `donation-partage`,
+     `SCI familiale`, `prêt à taux zéro`, `déficit foncier`, `copropriété en
+     difficulté`. ⚠️ **Triple contrôle du 03/11.**
+  8. 🟢 **LA DURÉE ET LA RÉSILIATION D'UN MANDAT DE GESTION SONT À ZÉRO.**
+     ⚠️ **Exige une lecture du décret n° 72-678 à la source.**
+     🆕 ⚠️ **Et la durée du mandat de SYNDIC, elle, est déjà publiée sur
+     `/faire-gerer`** (trois ans au plus, art. 28 du décret n° 67-223, pas de
+     reconduction tacite) : **ne pas la réécrire, ne pas la confondre avec le
+     mandat de gestion.**
+  9. ⛔ **`capacite-emprunt-immobilier` RESTE BLOQUÉ** (35 % / 25 ans non lus sur
+     un texte primaire) — **et c'est LE SEUL contenu du site sans `FAQPage`.**
+     🆕 📌 **Son trou de maillage est réel mais à faible impact** (mesuré le
+     04/12) : son seul renvoi honnête est `/estimation-immobiliere-villeurbanne`,
+     **déjà à 9 liens entrants**. **Ne pas en faire un chantier à part** — le
+     traiter le jour où l'article sera débloqué et réécrit.
+ 10. ⛔ **LA QUESTION « POURQUOI LES PRIX PUBLIÉS DIVERGENT » EST CLOSE POUR
+     VILLEURBANNE** (vérifié le 03/12 : `investir-locatif-lyon` la traite déjà,
+     et bien). 📌 **Reste un problème de VISIBILITÉ, pas de contenu manquant.**
+ 11. ⛔ **NE PAS RÉÉCRIRE** : `/estimation-immobiliere-lyon` (01/12) → **15/12** ·
+     `cout-gestion-locative` (29/11) → **13/12** ·
+     `vendre-vite-lyon` (27/11) → **11/12** ·
+     `vendre-appartement-lyon-etapes` (25/11) → **09/12** ·
+     `faire-offre-achat` (23/11) → **07/12**.
+     🆕 **Gels échus le 05/12** (donc réouvrables) : `achat-immobilier-lyon-checklist`,
+     `rentabilite-locative-lyon` et `preavis-depot-garantie-location-villeurbanne`.
+     📌 **Échus plus tôt** : `questions-a-poser-visite`,
+     `prix-immobilier-villeurbanne-2026`.
+     🆕 ⛔ **Nouveaux gels posés le 04/12** : `charges-copropriete` et
+     `gestion-locative-villeurbanne-deleguer-ou-non` → **18/12**.
+     📌 **Rappel : un gel interdit la RÉÉCRITURE, pas l'ajout d'une phrase de
+     renvoi.**
+ 12. ⛔ **NE PAS ÉCRIRE SUR LES HONORAIRES** : le contenu existe, le manque était
+     de la visibilité. **Remesurer le 05/12.**
+ 13. ⛔ **SI LES CHIFFRES LYONNAIS SONT UN JOUR REPUBLIÉS, TOUT RECALCULER** —
+     les quatre phrases du blog du 02/12 citent ces chiffres.
+     📌 **`grep -n 'estimation-immobiliere-lyon' lib/blog.ts` les retrouve.**
+
+🟢 **CANDIDATS NON-CONTENU POUR LE RUN D'APRÈS (06/12), par ordre d'impact :**
+  1. 🆕 🟡 **`/equipe` ET `/recrutement` SONT À ZÉRO LIEN DEPUIS LE BLOG**
+     (mesuré le 04/12, relevé sur les 21 routes de `app/`). ⚠️ **Ce ne sont pas
+     des pages argent** : à traiter comme un chantier de maillage secondaire, et
+     **seulement si une phrase est inconditionnellement vraie** (un article qui
+     parle de l'équipe ou du métier, pas un renvoi plaqué).
+     ⚠️ **Vérifier d'abord qu'elles ne reçoivent pas déjà des liens hors blog**
+     (pied de page, header, pages de service) : le relevé du 04/12 ne comptait
+     que `lib/blog.ts`.
+  2. 🟡 **FAIRE LIER `vendre-appartement-lyon-etapes` PAR `app/vendre/page.tsx`.**
+     Relevé du 28/11 : la page de destination du parcours vendeur lie neuf
+     articles et PAS la chronologie d'une vente. ⚠️ **Prose en JSX.**
+     📌 **Faire le n°4 dans le même passage, c'est le même fichier.**
+  3. 🟡 **FAIRE LIER LE H2 DU 29/11 DEPUIS `/honoraires`.** ⚠️ **Écrire une
+     phrase neuve, ne pas réancrer.**
+  4. 🟡 **ALIGNER `app/vendre/page.tsx` SUR LA FORMULATION DES 1° ET 2°.**
+  5. 🟡 **CHERCHER D'AUTRES PAIRES DE PAGES QUI TRAITENT LE MÊME MOMENT SANS SE
+     CITER.** Recette dans « Techniques apprises » du 24/11.
+     🆕 📌 **La recette du 04/12 est plus directe et se rejoue en deux
+     commandes** : énumérer les routes avec `ls app`, compter les trois syntaxes
+     par route, et traiter la plus pauvre. **Elle a trouvé `/faire-gerer` que
+     les listes manuelles ne regardaient pas.**
+  6. 🟡 **TRANCHER L'HYPOTHÈSE DU 19/11 SUR `vendre-sans-agence`.**
+     📌 **La voie `codes.droit.org` est éprouvée quatre fois.**
+  7. 🟡 **DONNER AUX FICHES D'ANNONCE UN LIEN VERS LEUR PAGE DE QUARTIER.**
+  8. 🟢 **AUDITER LES AUTRES TEXTES PORTÉS PAR DU CODE** (leçon du 11/11).
+  9. 🟢 **RELANCER `justice.fr`** (**trente-quatre runs** sans recontrôle).
+ 10. 🟢 **CORRIGER `lib/page-builder/definitions.tsx`** — **jour creux.**
+ 11. 🟢 **CORRIGER LES DEUX `<a>` INTERNES DE `/mentions-legales`.** **Jour creux.**
+ 12. 🟡 **ARCHIVER LE JOURNAL.** **34 089 lignes au démarrage du 04/12.**
+     ⚠️ **Ne jamais archiver « État des lieux » ni « Chantiers en attente ».**
+
+📅 **ÉCHÉANCES DE REMESURE** — une entrée s'ajoute, une se referme :
+- 🆕 **« vendre appartement Villeurbanne »** (6ᵉ relevé le 04/12, site absent,
+  13 résultats, **zéro page éditoriale**) → **18/12**.
+  📌 **Et la cadence est à tenir** : elle était échue depuis le **21/11**,
+  treize jours sans relevé sur une requête commerciale du client.
+- **« rendement locatif Lyon par arrondissement 2025 »** → **17/12**.
+- **« prix m2 Villeurbanne »** → **17/12**.
+- **« appartement à vendre Villeurbanne agence »** → **16/12**.
+- **« estimation immobilière Lyon agence gratuite »** → **15/12**.
+- **« agence immobilière Villeurbanne »** et **« estimation immobilière
+  Villeurbanne »** → **14/12**, échéance fixée le 30/11, **ne pas l'avancer**.
+  📌 **Ces deux-là sont les requêtes commerciales principales : c'est la
+  métrique de progrès du chantier, pas une SERP de sujet.**
+
+---
+
 **Angle du dernier run : CONTENU ABANDONNÉ EN COURS DE VÉRIFICATION — le loyer
 qui porte tous les rendements du site est mal libellé** (03/12 : le candidat
 contenu n°1 exigeait de vérifier le millésime de `lib/loyers.ts` ; la
@@ -27989,6 +28354,55 @@ reste du diff n'est que de l'ajout.
 ---
 
 ## Techniques apprises
+
+**2026-12-04 — AUDITER LE MAILLAGE INTERNE : ÉNUMÉRER LES ROUTES RÉELLES, ET NE
+JAMAIS ADDITIONNER UN CTA DE GABARIT AVEC UN LIEN CONTEXTUEL.**
+
+**Le problème.** Trois relevés de maillage successifs se sont contredits —
+30/11 (deux syntaxes), 02/12 (trois syntaxes), 04/12 — et chaque fois la cause
+était la **méthode de comptage**, pas le site.
+
+**Ce qui a enfin donné un classement stable, en deux commandes.**
+1. **Énumérer les cibles depuis le disque, pas depuis une liste écrite à la
+   main** : `fs.readdirSync('app')` filtré des routes techniques (`api`,
+   `admin`, `radar`, `signin`, `espace-client`, les segments `[...]`) rend les
+   **21 routes réelles**. 📌 **C'est ce qui a fait apparaître `/faire-gerer` à
+   2 liens** — la page argent la plus pauvre du site, **absente de toutes les
+   listes manuelles des runs précédents**, qui regardaient `/vendre`,
+   `/estimation`, `/acheter`, `/honoraires` et les pages de quartier.
+2. **Compter les trois syntaxes séparément et les afficher séparément** :
+   `](/x)` (prose), `href="/x"` (JSX) et `internalHref: "/x"` (champ de données
+   rendu en bouton par `app/blog/[slug]/page.tsx`).
+
+**La règle qui manquait, et elle est la vraie leçon.** ⛔ **Un `internalHref` et
+un lien en prose ne font pas le même travail et ne doivent jamais être
+additionnés en un seul total.** Le premier est **le bouton de fin d'article posé
+par le gabarit sur tous les articles** ; le second est un renvoi **choisi dans
+une phrase**. D'où deux conclusions opposées tirées du même champ :
+- **02/12** : `/acheter` paraissait à zéro ; il recevait **8 `internalHref`** →
+  **la page cible n'avait aucun trou**, chantier annulé à moitié.
+- **04/12** : `charges-copropriete` et `capacite-emprunt-immobilier` portent
+  chacun un `internalHref` → **mais leur texte n'a aucun lien argent**, le trou
+  du **texte hôte** est réel, chantier mené.
+📌 **Formuler la question avant de compter** : « cette PAGE reçoit-elle des
+liens ? » (additionner est légitime) ou « ce TEXTE en pose-t-il un ? » (le CTA
+ne compte pas).
+
+**Corollaire de mesure, qui complète la règle du 02/12.** La vérification d'une
+chaîne ne doit traverser **ni une balise ni un retour à la ligne**. Le contrôle
+d'usage du 04/12 cherchait `"charges comprises"` dans trois fichiers et a rendu
+**1 · 0 · 0** alors que les trois notes du 03/12 étaient bien là : le texte dit
+« CHARGES / COMPRISES » **coupé par le retour à la ligne d'un commentaire**
+(` * `). 📌 **Chercher un mot unique (`-i charges`), puis relire le passage** —
+jamais une locution de deux mots sur un fichier qu'on n'a pas dé-wrappé.
+
+**Et un piège de contrôle typographique.** Le compte de doubles espaces sur une
+**ligne entière** de `lib/blog.ts` rend toujours ≥ 3 : c'est **l'indentation à
+six espaces**. 📌 **Contrôler la valeur de `text:` extraite par expression
+régulière, pas la ligne** — sinon le garde-fou typographique crie à chaque
+insertion.
+
+---
 
 **2026-12-03 — POUR LIRE UNE SEULE LIGNE D'UN GROS CSV DE data.gouv.fr QUAND LE
 TÉLÉCHARGEMENT ÉCHOUE : L'API TABULAIRE. ET POUR DATER UN CHIFFRE : LA DOC DU
