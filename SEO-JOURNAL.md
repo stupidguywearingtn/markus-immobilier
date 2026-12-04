@@ -8888,6 +8888,16 @@ Deux enseignements de SERP, utiles pour choisir les prochains chantiers :
 
 ## Chantiers faits
 
+### 2026-12-04 (2e déclenchement, 06h42 UTC) — Aucun changement du client, aucun chantier : le run du jour avait déjà eu lieu (maillage vers `/faire-gerer`, `b5c8300`)
+
+- **Déclenchement en double** : après `checkout -B main origin/main`, `HEAD` = `19d4256`, aucun commit tiers. Un chantier par jour → **rien publié**.
+- **Étape 0** : sitemap **58 URL** ; les deux seuls `lastmod` = 04/12 sont `/blog/gestion-locative-villeurbanne-deleguer-ou-non` et
+  `/blog/charges-copropriete`, touchés par `b5c8300` (ce matin, liens vers `/faire-gerer`). Toutes les URL hors `/annonces/*` et `/blog/*`
+  ont un dossier `app/` → **aucune page de l'éditeur**. `<title>` de la home = `DEFAULT_TITLE`. **Pas d'email.**
+- **Santé production** : `/`, `/agence-immobiliere-villeurbanne`, `/estimation`, `/estimation-immobiliere-villeurbanne`,
+  `/estimation-immobiliere-lyon`, `/faire-gerer`, `/robots.txt`, `/llms.txt`, `/sitemap.xml` → 200 ; pas de `meta robots` noindex sur la home.
+- **Non fait** : archivage du journal (~34 500 lignes) — pas dans un déclenchement en double ; à faire dans un run principal.
+
 ### 2026-12-03 (2e déclenchement, 06h42 UTC) — Aucun changement du client, aucun chantier : le run du jour avait déjà eu lieu (documentation du loyer de référence, `6c29e4b`)
 
 - **Déclenchement en double** : après `checkout -B main origin/main`, `HEAD` = `f9b9136`, aucun commit tiers. Un chantier par jour → **rien publié**.
