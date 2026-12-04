@@ -1398,7 +1398,7 @@ export const ARTICLES: Article[] = [
     excerpt:
       "Un mandat de gestion couvre six familles de tâches : trouver le locataire, rédiger le bail, les états des lieux, encaisser les loyers, traiter impayés et sinistres, suivre les obligations légales. Trois choses restent au propriétaire.",
     date: "2026-05-19",
-    updated: "2026-10-01",
+    updated: "2026-12-04",
     internalHref: "/gestion-locative",
     internalLabel: "Déléguer ou gérer seul : le calcul chiffré",
     blocks: [
@@ -1416,6 +1416,7 @@ export const ARTICLES: Article[] = [
       { type: "h2", text: "Qu'est-ce qui reste au propriétaire, même en gestion déléguée ?" },
       { type: "p", text: "Trois choses, et elles ne se délèguent pas. **Les travaux** : l'agence obtient les devis, suit le chantier et le réceptionne, mais c'est vous qui décidez de les engager. **Les votes en assemblée générale de copropriété** : la voix appartient au propriétaire du lot, pas au gestionnaire. **La déclaration fiscale** : les revenus fonciers se déclarent à votre nom, l'agence ne fournit qu'un état comptable et, en option, un document d'aide." },
       { type: "p", text: "À cela s'ajoute l'assurance propriétaire non occupant, obligatoire en copropriété : elle reste souscrite par vous, à votre nom." },
+      { type: "p", text: "📌 **Ce vote en assemblée générale porte notamment sur un contrat que votre mandat de gestion ne couvre pas : celui du syndic.** Les deux n'ont ni le même signataire ni le même objet — le mandat de gestion est signé par le propriétaire pour son lot loué, le contrat de syndic est voté par le syndicat des copropriétaires et porte sur les parties communes de l'immeuble. [Ce que recouvre chacun des deux, et pourquoi le syndic n'a pas de tarif public](/faire-gerer)." },
       { type: "h2", text: "Qui choisit le locataire, l'agence ou le propriétaire ?" },
       { type: "p", text: "**Le choix final appartient au propriétaire.** L'agence diffuse l'annonce, fait visiter, réunit les dossiers et vérifie les pièces — dans la limite de la liste fixée par décret, qui interdit de réclamer autre chose — puis vous présente les candidatures recevables. Un refus ne peut en aucun cas reposer sur un critère discriminatoire : c'est la raison pour laquelle le tri se fait sur des éléments vérifiables, essentiellement la stabilité et le niveau des ressources." },
       { type: "h2", text: "La mise en location est-elle comprise dans les honoraires de gestion ?" },
@@ -3028,7 +3029,7 @@ export const ARTICLES: Article[] = [
     excerpt:
       "Les charges générales se répartissent à la quote-part du lot, celles d'équipement selon l'utilité objective. À la vente, le vendeur doit la provision du trimestre en cours et ne récupère pas son fonds de travaux. L'état daté reste plafonné à 380 € TTC.",
     date: "2026-03-05",
-    updated: "2026-10-15",
+    updated: "2026-12-04",
     internalHref: "/acheter",
     internalLabel: "Acheter en toute sérénité",
     blocks: [
@@ -3132,6 +3133,7 @@ export const ARTICLES: Article[] = [
         "**Les équipements qui pèsent durablement** : ascenseur, chauffage collectif, gardiennage, espaces verts. Ce sont eux, et non la surface du lot, qui expliquent l'essentiel des écarts de charges d'un immeuble à l'autre.",
       ] },
       { type: "p", text: "Un dernier repère villeurbannais, utile pour savoir à qui s'adresser : **parmi les 1 480 copropriétés de la commune qui déclarent au registre le type de leur syndic, 95,5 % ont un syndic professionnel et 4,5 % un syndic bénévole.** Les 585 autres n'ont pas renseigné ce champ, ce qui ne veut pas dire qu'elles sont sans syndic." },
+      { type: "p", text: "📌 **La rémunération de ce syndic est un forfait annuel voté en assemblée générale, propre à chaque copropriété : elle ne figure dans aucun barème public, y compris le nôtre.** Le contrat type imposé par le décret du 26 mars 2015 enferme en outre dans une liste limitative les prestations particulières qui peuvent être facturées en plus de ce forfait. Nous expliquons [pourquoi aucun tarif de syndic ne peut être affiché à l'avance, et quand une copropriété peut remettre le sien en concurrence](/faire-gerer) : la mise en concurrence n'est plus triennale depuis le 1er juin 2020, contrairement à ce que beaucoup de pages publient encore." },
 
       { type: "h2", text: "Où sont écrites ces règles ?" },
       { type: "p", text: "**La répartition des charges est à l'article 10 de la loi n° 65-557 du 10 juillet 1965, le fonds de travaux à son article 14-2-1, le plan pluriannuel de travaux à son article 14-2 et les frais d'état daté à son article 10-1.** La répartition entre vendeur et acquéreur relève des articles 6-2 et 6-3 du décret n° 67-223 du 17 mars 1967, et le contenu de l'état daté de son article 5. Le plafond de 380 € TTC est fixé par le décret n° 2020-153 du 21 février 2020. Les documents à remettre à l'acquéreur sont aux articles L721-1 à L721-3 du code de la construction et de l'habitation, les délais de rétractation et de réflexion aux articles L271-1 à L271-3 du même code." },
