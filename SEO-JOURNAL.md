@@ -14,6 +14,190 @@
 
 *(mis à jour à chaque run, à partir de mesures réelles — pas de recopie de notes)*
 
+**Au 2026-12-06 (dimanche)**
+
+- 🔴 **LE RUN DU 05/12 (SAMEDI) N'A PAS EU LIEU. TROISIÈME MANQUE EN 100 JOURS**
+  (05/11, 18/11, **05/12**). Constaté sur `git log --date=short` : **aucun commit
+  daté du 05/12**, le dernier étant `e04e475` du 04/12. ⛔ **Conséquence directe :
+  l'angle « contenu » que le backlog assignait au 05/12 n'a pas été consommé —
+  c'est donc lui qui est exécuté aujourd'hui, et l'alternance n'est pas rompue.**
+- ✅ **AUCUN ÉCART DE `main`, CONTRÔLE FAIT AVANT TOUT `fetch`.** `HEAD` de
+  départ = **`e04e475`**, `git ls-remote origin refs/heads/main` = **`e04e475`** :
+  identiques. **Aucun commit tiers.**
+- ⚠️ **Conteneur démarré sur `claude/dazzling-feynman-v7eatg`**, pas sur `main`.
+  **Trente-quatrième constat consécutif**, nom différent chaque fois.
+- ⚠️ **`node_modules` absent au démarrage** — `npm ci` avant tout contrôle.
+  **Soixante-neuvième constat identique** (21/09 → 06/12).
+- ⚠️ **Auteur Git du conteneur = `Claude <noreply@anthropic.com>` au démarrage.**
+  Reconfiguré en `Yanis Ouammou` avant le commit. **Cinquante-deuxième confirmation.**
+
+- 🆕 🔴 **LE CONTRÔLE D'USAGE DU 04/12 EST FAIT, ET IL A RENDU UN FAUX NÉGATIF
+  DONT LA CAUSE EST LE PROTOCOLE LUI-MÊME, PAS LE SITE. `grep -c` COMPTE DES
+  LIGNES, ET LE HTML SERVI N'EN A AUCUNE.** Le backlog demandait
+  `grep -c 'href="/faire-gerer"'` **= 2** sur les deux articles du 04/12 : il
+  rend **1 · 1**, et **1 aussi sur le témoin non modifié** — soit exactement le
+  résultat qui aurait signifié « le chantier n'est pas en ligne ».
+  ⛔ **C'est faux.** `wc -l` sur le HTML de production rend **0 ligne** : la page
+  est minifiée d'un seul bloc, donc `grep -c` ne peut JAMAIS rendre autre chose
+  que 0 ou 1, quel que soit le nombre d'occurrences.
+  ✅ **Contrôle refait avec `grep -o ... | wc -l`, et le chantier du 04/12 est
+  intégralement servi : 2 · 2 occurrences, et 1 sur le témoin
+  `/blog/dpe-2026-ce-qui-change`** — exactement ce que le backlog prévoyait.
+  ✅ **Les 4 chaînes témoins sont servies** (« forfait annuel voté en assemblée
+  générale », « liste limitative les prestations particulières », « plus
+  triennale depuis le 1er juin 2020 » sur `charges-copropriete` ; « ni le même
+  signataire ni le même objet » sur l'autre), **le lien contextuel porte bien la
+  classe `underline decoration-sauge`** et le second est celui du pied de page
+  (`no-underline text-sm`), **`"dateModified":"2026-12-04"` servi sur les deux**,
+  pages **200**. 📌 **Le chantier du 04/12 est clos.**
+  📌 **Portée de l'erreur : tout contrôle d'occurrences de ce journal fait avec
+  `grep -c` sur du HTML servi est sans valeur.** Inscrit en « Erreurs commises
+  et corrigées ».
+
+- 🔴 **LE *CORE UPDATE* DE DÉCEMBRE TOURNE TOUJOURS — J+12.** Relevé comme les
+  dix veilles précédentes sur la **source primaire** (historique « Ranking » du
+  tableau de bord d'état de Google Search), **dé-balisé depuis le HTML brut** :
+  « December 2026 core update », **24 Nov 2026**, colonne « Duration » =
+  **« Information »** ; « November 2026 core update », 10 Nov 2026,
+  **« 13 days, 20 hours »**.
+  ⛔ **Donc rien de ce qui est mesuré aujourd'hui n'est interprétable**, et
+  ⛔ **toujours aucune prédiction de date de fin** : le seul signal reste
+  l'apparition d'une durée. **Le contrôle a coûté une ligne de `curl`.**
+
+- 🟡 **LES DEUX SERP DONT LA REMESURE ÉTAIT FIXÉE AU 06/12 (ÉCHÉANCE POSÉE LE
+  22/11) ONT ÉTÉ RELEVÉES AVANT D'ÉCRIRE. SITE ABSENT DES DEUX. ÉCHÉANCE TENUE
+  AU JOUR, POUR LA PREMIÈRE FOIS DEPUIS PLUSIEURS CYCLES.**
+  (1) **« mandat simple ou exclusif lequel choisir vendre appartement
+  Villeurbanne »** — **9 résultats, site absent, 3ᵉ mesure** (08/11, 22/11,
+  06/12). 🔴 **`salengro-immo.fr` tient toujours le créneau local** pris entre le
+  08 et le 22/11. **Deux faits neufs** : `guy-hoquet.com` prend la **1ʳᵉ place**
+  avec une page nationale, et `legalplace`, `cataneo-investissement-immobilier`
+  et `alter-immo` entrent ; `fnaim`, `pap`, `seloger` et `blog.iadfrance`
+  complètent. 🆕 📌 **ET LE RÉSUMÉ DU MOTEUR SE DÉFIE LUI-MÊME DE LA SOURCE
+  LOCALE** : il signale que les chiffres de prix au m² et de délai de Salengro
+  « ne sont pas vérifiés et ne doivent pas être pris comme référence ».
+  📌 **C'est le constat qui a décidé le chantier : la place locale est tenue par
+  une page que le moteur lui-même présente comme non sourcée.**
+  (2) **« résilier mandat exclusif vente immobilière durée engagement délai »** —
+  **10 résultats, site absent, 3ᵉ mesure**. 🆕 🔴 **L'APPORT PROPRE IDENTIFIÉ LE
+  08/11 EST ENTAMÉ, MAIS PAS PRIS.** `immobilier.fm` entre avec une page dont
+  l'URL même porte « clause-penale », et `zenimmo.com` avec une page 2026 sur la
+  durée d'engagement. ✅ **Page d'`immobilier.fm` lue avant de conclure** (publiée
+  le **15/08/2026**) : elle traite la **modération judiciaire** d'une clause
+  manifestement excessive, mais **ne mentionne AUCUN plafond légal, aucun
+  pourcentage et aucune jurisprudence**. 📌 **Donc le plafond de l'article 78
+  — la clause pénale ne peut excéder les honoraires stipulés — reste bien le
+  seul apport de notre page, et il tient pour la troisième mesure consécutive.**
+  ⚠️ **Les deux mesurées à J+12 d'un core update : relevé, pas conclu.
+  Remesure des deux : 20/12.**
+  ⚠️ **Les deux requêtes commerciales principales n'ont PAS été remesurées ce
+  jour** : échéance au **14/12**, fixée le 30/11. **Ne pas l'avancer.**
+  ⛔ **Et « agence immobilière Gratte-Ciel » comme « agence immobilière
+  Charpennes », bien qu'inscrites au brief client, restent écartées** (requêtes
+  de marque de concurrents — décisions du 11/09 et du 01/10, non rouvertes).
+
+- 🟢 🔴 **CHANTIER DU JOUR — CONTENU, conformément à l'angle non consommé du
+  05/12 : LA PAGE QUI VISE LE CRÉNEAU LOCAL DU MANDAT N'AVAIT AUCUN ANCRAGE
+  LOCAL, ET SA PROPRE CONCLUSION AFFIRMAIT SANS RIEN PROUVER.**
+- ✅ **LE DÉFAUT A ÉTÉ MESURÉ SUR LE FICHIER, PAS SUPPOSÉ.** `mandat-simple-ou-exclusif`
+  compte **2 315 mots** et une structure GEO déjà correcte (réponse directe en
+  gras en tête de chaque H2) : **ce n'est pas un article faible.** Mais dans tout
+  l'article : **« Villeurbanne » 2 fois, « €/m² » 0, « DVF » 0, « quartier » 1.**
+- 🆕 📌 **LE POINT QUI A DÉCIDÉ L'ANGLE : LA CONCLUSION DE LA PAGE ÉCRIVAIT DÉJÀ
+  « à Villeurbanne, le levier qui décide d'une vente reste le prix de départ,
+  pas le type de mandat », SANS PUBLIER UN SEUL CHIFFRE** — juste un lien vers
+  un autre article. ⛔ **Un passage qui ne se suffit pas à lui-même n'est jamais
+  cité par un LLM** : l'affirmation existait, la preuve était ailleurs.
+- ✅ **UN H2 AJOUTÉ, « À Villeurbanne, le type de mandat change-t-il le prix de
+  vente ? », réponse directe en tête puis développement**, et **aucun chiffre
+  neuf, aucun recalcul** : tout est repris **tel quel** de `lib/quartiers.ts`
+  (source de vérité unique, règle du 02/10). Médiane communale **3 567 €/m² sur
+  1 875 ventes**, prix médian **195 000 €**, surface médiane **62 m²**, puis
+  **les SEPT médianes de quartier AVEC leur nombre de ventes** : Ferrandière –
+  Maisons-Neuves 3 923 (187) · Gratte-Ciel – Dedieu – Charmettes 3 846 (655) ·
+  Charpennes – Tonkin 3 524 (200) · Perralière – Grandclément 3 375 (330) ·
+  Buers – Croix-Luizet 3 271 (223) · Cusset – Bonnevay 3 171 (213) ·
+  Cyprian – Les Brosses 2 738 (53).
+  📌 **Le `n` par quartier n'était publié que sur trois pages de quartier prises
+  séparément ; les sept ensemble ne l'étaient nulle part. C'est la donnée que
+  personne d'autre ne publie.**
+- ✅ **ET UN CONSTAT VÉRIFIABLE PLUTÔT QU'UNE OPINION SUR LE CONCURRENT** : une
+  fourchette donnée pour la commune entière **part au-dessus de la médiane de
+  cinq des sept quartiers dès qu'elle commence à 3 800 €/m²**, et **son haut
+  dépasse la médiane des sept dès qu'il atteint 4 500 €/m²** (3 800 est sous
+  Ferrandière 3 923 et Gratte-Ciel 3 846, au-dessus des cinq autres ;
+  4 500 est au-dessus des sept). 📌 **Personne n'est nommé : le fait est posé,
+  le lecteur reconnaît la fourchette qu'il a lue ailleurs.**
+- 🆕 ✅ **LE POINT DE DROIT QUI TRANSFORME LE CHIFFRE EN CONSEIL, VÉRIFIÉ À LA
+  SOURCE PRIMAIRE CE JOUR.** Pendant les trois mois où le mandat exclusif ne peut
+  pas être dénoncé (article 78), **le prix qui y est écrit ne change que par
+  avenant signé des deux parties.** Fondement : **article 1193 du code civil**,
+  lu sur le **payload XML de `codes.droit.org`** (voie éprouvée, 5ᵉ fois),
+  attributs `etat="VIGUEUR"`, `modTitle="Ordonnance n°2016-131 du 10 février
+  2016 - art. 2"`, mot pour mot : « Les contrats ne peuvent être modifiés ou
+  révoqués que du consentement mutuel des parties, ou pour les causes que la loi
+  autorise. » **Ajouté au paragraphe Sources de l'article.**
+- ✅ **UNE ENTRÉE FAQ CORRESPONDANTE**, donc `FAQPage` **6 → 7 Questions** et FAQ
+  visible **6 → 7 `<summary>`** : **vérifié 7 = 7, même libellé, même ordre** —
+  aucun mismatch. **Un lien contextuel** vers
+  `/estimation-immobiliere-villeurbanne`, **justifié par la phrase** (règle du
+  16/09) : c'est la page qui publie ces sept médianes.
+  📌 **L'ancre ne promet que ce que la cible sert** : elle annonce « les sept
+  médianes de quartier, et l'ordre de grandeur qu'elles donnent pour un T2 et un
+  T3 » — vérifié dans `REPERES` — et **ne dit pas « avec le nombre de ventes »,
+  parce que la cible ne le publie pas.**
+- ⛔ **CE QUE J'AI DÉCIDÉ DE NE PAS FAIRE, ET POURQUOI.**
+  (1) **Ni le `title`, ni le `h1`, ni la `metaDescription` n'ont été touchés.**
+  Y glisser « Villeurbanne » demandait de couper dans une `metaDescription`
+  **déjà à 161 caractères**, donc de sacrifier ce qui classe aujourd'hui sur la
+  requête générique pour un gain non mesuré sur la locale. ⚠️ **Conséquence à
+  assumer : ce chantier est d'abord GEO (un passage citable) et un peu maillage ;
+  il ne suffira probablement pas à prendre la SERP locale.** Versé en
+  « Hypothèses à vérifier ».
+  (2) **Aucun délai de vente publié** : la question posée au client le **28/11**
+  est **sans réponse**, et un délai observé non arbitré n'est pas publiable.
+  (3) **Aucun chiffre de loyer, aucun rendement** : le `14,6 €/m²` est mal
+  libellé (03/12) — ce chantier **n'utilise que des prix de vente DVF**, ce qui
+  le rend indépendant du chantier n°1.
+  (4) **La page de Salengro n'est ni citée ni liée.**
+- ✅ **CONTRÔLES** : `tsc --noEmit` **0** ; `eslint lib/blog.ts` **0** ;
+  `next build` **OK** après `rm -rf .next` ; **diff = 1 fichier, 10 insertions,
+  2 suppressions**. Page rendue en local **200**, **H2 servi en 7ᵉ position**
+  (juste avant celui des honoraires, comme voulu), chaînes témoins servies,
+  **`href="/estimation-immobiliere-villeurbanne"` = 2** (contextuel porteur de
+  `underline decoration-sauge` + pied de page global), **`FAQPage` = 1**,
+  **`Question` = 7**, **`<summary>` = 7**, « **Mis à jour le 6 décembre 2026** »
+  visible, **`dateModified` = 2026-12-06**, **`datePublished` = 2026-04-30
+  inchangée**, **sitemap `lastmod` = 2026-12-06**, **`/llms.txt` dynamique et
+  déjà à jour** (aucune page ajoutée, aucune dérive).
+  **Typographie du texte seul** : 0 apostrophe courbe, 0 insécable, 0 fine
+  insécable, 0 double espace, 0 guillemet droit.
+- ✅ **Commit `748a889`, poussé sur `main`** (`e04e475..748a889`), `ls-remote`
+  recontrôlé après push.
+- 🔴 **LE CHANTIER N°1 DU SITE (loyer de référence mal libellé) RESTE EN ATTENTE
+  D'ARBITRAGE CLIENT** — notification du 03/12 **sans réponse, et NON
+  renotifiée** (règle : pas de répétition sans fait neuf). 📌 **Les deux gels
+  sont échus depuis le 05/12, donc les articles sont libres** ; **le bloquant
+  « outil d'estimation » demeure et c'est lui qui tient.**
+- 🔴 **L'ACCUEIL EST TOUJOURS SERVI SANS LA SECTION « QUI SOMMES-NOUS » —
+  TRENTE-HUITIÈME JOUR.** **Non recontrôlé en ligne ce jour** (le chantier ne
+  touche pas l'accueil). **Non corrigé, et c'est volontaire** (page de Tony,
+  règle des 90 jours). ⚠️ **NON renotifié.**
+- 🔴 **INVITATION DISCORD TOUJOURS MORTE**, non recontrôlée ce jour (contrôle du
+  26/11 : `code 10006`). **Quarante-quatrième jour au moins.** ⚠️ **NON
+  renotifiée** (8 notifications déjà envoyées, aucune action possible de notre
+  côté).
+- ⚠️ **LE GRAND TABLEAU « Positions mesurées » EST TOUJOURS FIGÉ AU 04/10.**
+  **Les mesures vivent dans ces blocs « État des lieux ».**
+- ✅ **AUCUNE NOTIFICATION ENVOYÉE CE JOUR**, et c'est conforme à la règle : le
+  chantier est fait et poussé, et le seul fait neuf — le faux négatif du
+  protocole `grep -c` — est un défaut de **notre** méthode, pas une décision
+  du client.
+- ⚠️ **ARCHIVAGE DU JOURNAL NON FAIT** : 34 525 lignes au démarrage.
+  **Toujours en attente.** 📌 **Ce run ne l'a pas lu en entier** : « État des
+  lieux », les bornes des sections, le haut de « Chantiers en attente » et des
+  `grep` ciblés.
+
 **Au 2026-12-04 (vendredi)**
 
 - ✅ **LE RUN A EU LIEU.** Aucun manque depuis le 18/11. **Deux manques en
@@ -15558,6 +15742,195 @@ local sur 2022. Contrôle de routine, pas de temps de chantier (règle du 28/09)
 Par ordre d'impact estimé. **Alterner les angles** — ne pas refaire deux jours
 de suite un chantier « contenu blog ».
 
+**Angle du dernier run : CONTENU — `mandat-simple-ou-exclusif` reçoit l'ancrage
+local qui lui manquait entièrement** (06/12 : les deux SERP dues ce jour
+relevées avant d'écrire, site absent des deux ; `salengro-immo.fr` tient
+toujours le créneau local **et le résumé du moteur avertit lui-même que ses
+chiffres ne sont pas vérifiés** ; notre page faisait 2 315 mots mais
+**« Villeurbanne » 2 fois, « €/m² » 0, « DVF » 0**, et **sa conclusion affirmait
+déjà que le prix décide, sans publier un chiffre** ; un H2 ajouté avec les
+7 médianes de quartier **et leur `n`**, repris tels quels de `lib/quartiers.ts` ;
+article 1193 du code civil vérifié à la source ; FAQPage 6 → 7 = FAQ visible
+6 → 7 ; `title`/`h1`/`metaDescription` **volontairement intacts**).
+
+→ 🔴 **L'ANGLE DU PROCHAIN RUN (07/12, lundi) DOIT ÊTRE DU NON-CONTENU**
+(alternance : 03/12 contenu → 04/12 non-contenu → **06/12 contenu**).
+🔴🔴 **ET LE 07/12 EST UN LUNDI : LA VEILLE EST DUE** (dernière faite le 30/11).
+**La faire AVANT de choisir le chantier**, comme l'étape 5 le demande.
+
+🟡 **CONTRÔLE D'USAGE DÛ AU DÉMARRAGE DU 07/12, ET IL EXIGE LA BONNE COMMANDE** :
+vérifier que le H2 du 06/12 est servi en production sur
+`/blog/mandat-simple-ou-exclusif`.
+⛔⛔ **NE JAMAIS UTILISER `grep -c` POUR COMPTER DES OCCURRENCES DANS DU HTML
+SERVI** — le HTML de ce site est minifié sans aucun retour à la ligne (`wc -l`
+rend **0**), donc `grep -c` ne peut rendre que 0 ou 1. **Le protocole du 04/12
+reposait dessus et a rendu un faux négatif.** ✅ **Commande juste :**
+`grep -o '<motif>' page.html | wc -l`.
+⚠️ **Suivre les redirections (`curl -sL`)** : le domaine sans `www` répond 308.
+📌 **Les contrôles qui comptent** : `href="/estimation-immobiliere-villeurbanne"`
+**= 2** (contextuel en `underline decoration-sauge` + pied de page global en
+`no-underline text-sm`) ; `"@type":"Question"` **= 7** et `<summary` **= 7**
+(égalité obligatoire) ; `"dateModified":"2026-12-06"`.
+📌 **Chaînes témoins de prose continue** (⚠️ **aucune ne traverse une balise ni un
+retour à la ligne**) : « le type de mandat change-t-il le prix de vente »,
+« Cyprian – Les Brosses (53 ventes) » (⚠️ **tiret demi-cadratin littéral, pas
+l'entité `&#x2013;`** — vérifié : le HTML sert le caractère), « code civil,
+article 1193 » et « avenant signé des deux parties ».
+⛔ **Ne pas rouvrir ce chantier.** 🆕 ⛔ **Nouveau gel : `mandat-simple-ou-exclusif`
+→ 20/12.**
+
+🔴🔴 **LE CHANTIER N°1 DU SITE RESTE CELUI DU LOYER DE RÉFÉRENCE, ET SON SECOND
+BLOCAGE N'EST PAS TOMBÉ :** remettre le loyer au carré sur tout le site.
+  • ✅ **Gels échus depuis le 05/12** : `rentabilite-locative-lyon` et
+    `preavis-depot-garantie-location-villeurbanne` sont libres.
+  • ⛔ **BLOQUANT QUI DEMEURE — L'OUTIL D'ESTIMATION.** `lib/loyers.ts` alimente
+    `getRentBenchmark` → `lib/estimation.ts`, **interdit par la consigne
+    client**. **Notification envoyée le 03/12, sans réponse au 06/12.**
+    ⛔ **Ne pas renotifier sans fait neuf.** ⛔ **Ne pas « commencer par les pages
+    non concernées »** : la moitié du site dirait « charges comprises » et
+    l'autre « hors charges » pour le même 14,6.
+  • **Ce qui est établi et sourcé** (détail dans « État des lieux » du 03/12 et
+    au-dessus de `LOYER_MEDIAN_HC` dans `lib/quartiers.ts`) : la carte des loyers
+    est **charges comprises** (structurel), **ce n'est pas une médiane** mais une
+    prédiction économétrique, et **14,6 ne correspond à aucun millésime**
+    (14,19 · 14,54 · 15,23 · 15,63 pour 2022 · 2023 · 2024 · 2025).
+  • ⚠️ **Les deux mouvements vont en sens inverse** : dire CC **baisse** les
+    rendements, passer au 2025 (15,63) les **monte**.
+    ⛔ **Recalculer, jamais arbitrer de tête, jamais patcher un chiffre isolé.**
+  • 📌 **Surface réelle, mesurée par `grep`** : **/gestion-locative**,
+    **/faire-gerer**, **/agence-immobiliere-charpennes** (rendus),
+    **`rentabilite-locative-lyon`**, **`preavis-depot-garantie-location-villeurbanne`**,
+    **`ou-acheter-villeurbanne-quartiers`**, **`lmnp-location-meublee`** et un
+    article sur le congé.
+  • 🆕 📌 **Le chantier du 06/12 a montré qu'un contenu local peut avancer sans
+    attendre cet arbitrage, à une condition : n'utiliser que des prix de vente
+    DVF, jamais un loyer ni un rendement.** À rejouer.
+
+🔴 **À LIRE AVANT TOUTE CONCLUSION SUR UNE POSITION : LE « DECEMBER 2026 CORE
+UPDATE », DÉMARRÉ LE 24/11, TOURNAIT TOUJOURS LE 06/12 (J+12).** Relevé sur le
+tableau de bord d'état de Google Search, dé-balisé depuis le HTML brut
+(« Duration » = « Information »).
+⛔ **Relever à l'échéance, ne pas conclure.** ⛔ **Ne pas prédire de date de fin**
+(11 j 21 h à 45 j sur les entrées du tableau) : **le seul signal est l'apparition
+d'une durée.** 📌 **À recontrôler chaque jour, une ligne de `curl`.**
+
+🟢 **CANDIDATS NON-CONTENU POUR LE 07/12, par ordre d'impact :**
+  1. 🟡 **`/equipe` ET `/recrutement` SONT À ZÉRO LIEN DEPUIS LE BLOG**
+     (mesuré le 04/12 sur les 21 routes de `app/`). ⚠️ **Ce ne sont pas des pages
+     argent** : chantier de maillage secondaire, et **seulement si une phrase est
+     inconditionnellement vraie**. ⚠️ **Vérifier d'abord qu'elles ne reçoivent pas
+     déjà des liens hors blog** (pied de page, header, pages de service) : le
+     relevé du 04/12 ne comptait que `lib/blog.ts`.
+  2. 🟡 **FAIRE LIER `vendre-appartement-lyon-etapes` PAR `app/vendre/page.tsx`.**
+     Relevé du 28/11 : la page de destination du parcours vendeur lie neuf
+     articles et PAS la chronologie d'une vente. ⚠️ **Prose en JSX.**
+     📌 **Faire le n°4 dans le même passage, c'est le même fichier.**
+  3. 🟡 **FAIRE LIER LE H2 DU 29/11 DEPUIS `/honoraires`.** ⚠️ **Écrire une phrase
+     neuve, ne pas réancrer.**
+  4. 🟡 **ALIGNER `app/vendre/page.tsx` SUR LA FORMULATION DES 1° ET 2°.**
+  5. 🆕 🟡 **REFAIRE LE CLASSEMENT DES LIENS ENTRANTS APRÈS LE 06/12.**
+     `/estimation-immobiliere-villeurbanne` passe de 9 à 10. **Le bas du
+     classement est désormais `/annonces` 4 et `/estimation-immobiliere-lyon` 4**
+     (`/faire-gerer` est remontée à 4 le 04/12). 📌 **Recette du 04/12, deux
+     commandes** : `ls app` pour les routes, puis compter les trois syntaxes
+     (`](/x)`, `href="/x"`, `internalHref: "/x"`) par route.
+  6. 🟡 **TRANCHER L'HYPOTHÈSE DU 19/11 SUR `vendre-sans-agence`.**
+     📌 **La voie `codes.droit.org` est éprouvée CINQ fois** (5ᵉ le 06/12,
+     article 1193 du code civil).
+  7. 🟡 **DONNER AUX FICHES D'ANNONCE UN LIEN VERS LEUR PAGE DE QUARTIER.**
+  8. 🟡 **CHERCHER D'AUTRES PAIRES DE PAGES QUI TRAITENT LE MÊME MOMENT SANS SE
+     CITER.** Recette dans « Techniques apprises » du 24/11.
+  9. 🟢 **AUDITER LES AUTRES TEXTES PORTÉS PAR DU CODE** (leçon du 11/11).
+ 10. 🟢 **RELANCER `justice.fr`** (**trente-six runs** sans recontrôle).
+ 11. 🟢 **CORRIGER `lib/page-builder/definitions.tsx`** — **jour creux.**
+ 12. 🟢 **CORRIGER LES DEUX `<a>` INTERNES DE `/mentions-legales`.** **Jour creux.**
+ 13. 🆕 🟡 **REPASSER LES CONTRÔLES D'USAGE DES RUNS PASSÉS AVEC `grep -o | wc -l`.**
+     ⚠️ **Tout contrôle d'occurrences fait avec `grep -c` sur du HTML servi est
+     sans valeur** (découvert le 06/12). 📌 **Ne pas rouvrir les chantiers, juste
+     revérifier que ce qui a été déclaré servi l'est bien** — commencer par les
+     maillages du 02/12 et du 01/12, dont le contrôle annonçait « 2 » partout.
+ 14. 🟡 **ARCHIVER LE JOURNAL.** **34 525 lignes au démarrage du 06/12.**
+     ⚠️ **Ne jamais archiver « État des lieux » ni « Chantiers en attente ».**
+
+🟢 **CANDIDATS CONTENU POUR LE RUN D'APRÈS (08/12), par ordre d'impact :**
+  1. 🔴 **LE RENDEMENT PAR ARRONDISSEMENT DE LYON RESTE LE N°1 CONTENU, ET IL
+     RESTE BLOQUÉ DERRIÈRE LE CHANTIER DU LOYER.** ⚠️ **Le créneau n'est pas
+     vide** : `pondelo.fr` publie déjà le rendement brut par arrondissement sur la
+     carte des loyers 2025 (3,8 % médiane, 3,3 % dans le 6e → 4,4 % dans le 9e)
+     **en libellant correctement « charges comprises »**.
+     📌 **Ce qui resterait nôtre : le prix SIGNÉ (DVF) avec le `n` publié par
+     arrondissement.** ✅ **Les 10 loyers 2025 sont déjà relevés** (03/12).
+     ⛔ **Publier un rendement lyonnais libellé CC à côté des rendements
+     villeurbannais libellés HC serait incohérent.**
+  2. 🟡 **LE SUJET DU PRORATA** (`taxe-fonciere-vente-qui-paie`) — **la remesure
+     était fixée au 08/12 : c'est donc le jour.** ⚠️ **Mesurer AVANT de décider.**
+  3. 🟡 **LA MATIÈRE FISCALE LUE LE 29/11 EST EN RÉSERVE** (forfait de 20 € par
+     local, frais d'acquisition/cession non déductibles, honoraires de syndic via
+     la provision) — **appartient à `/gestion-locative` ou `/faire-gerer`**.
+     ⚠️ **Vérifier avant d'écrire que `/gestion-locative` ne le porte pas déjà, et
+     que `/faire-gerer` non plus** (sa section syndic porte depuis le 04/12 le
+     contrat type du 26 mars 2015, la liste limitative et la fin de la mise en
+     concurrence triennale).
+  4. 🟡 **SI `compromis-de-vente-delais` EST ROUVERT** : écrire **la distinction**
+     entre les « 30 jours », « 45 à 60 jours » et « 3 mois », pas une quatrième
+     durée.
+  5. 🟡 **LA FAMILLE DU MEUBLÉ EST OUVERTE ET VIDE SUR LE SITE.** ⚠️ **Triple
+     contrôle du 03/11.**
+  6. 🟡 **LA FAMILLE « ZÉRO OCCURRENCE » À ROUVRIR** : `donation-partage`,
+     `SCI familiale`, `prêt à taux zéro`, `déficit foncier`, `copropriété en
+     difficulté`. ⚠️ **Triple contrôle du 03/11.**
+  7. 🟢 **LA DURÉE ET LA RÉSILIATION D'UN MANDAT DE GESTION SONT À ZÉRO.**
+     ⚠️ **Exige une lecture du décret n° 72-678 à la source.**
+     ⚠️ **La durée du mandat de SYNDIC est déjà publiée sur `/faire-gerer`**
+     (trois ans au plus, art. 28 du décret n° 67-223) : **ne pas la réécrire, ne
+     pas la confondre avec le mandat de gestion.**
+  8. ⛔ **`capacite-emprunt-immobilier` RESTE BLOQUÉ** (35 % / 25 ans non lus sur
+     un texte primaire) — **et c'est LE SEUL contenu du site sans `FAQPage`.**
+     📌 **Son trou de maillage est réel mais à faible impact** : son seul renvoi
+     honnête est `/estimation-immobiliere-villeurbanne`, **désormais à 10 liens
+     entrants**.
+  9. ⛔ **LA QUESTION « POURQUOI LES PRIX PUBLIÉS DIVERGENT » EST CLOSE POUR
+     VILLEURBANNE** (vérifié le 03/12). 📌 **Reste un problème de VISIBILITÉ.**
+ 10. ⛔ **NE PAS RÉÉCRIRE** : 🆕 `mandat-simple-ou-exclusif` (06/12) → **20/12** ·
+     `charges-copropriete` et `gestion-locative-villeurbanne-deleguer-ou-non`
+     (04/12) → **18/12** · `/estimation-immobiliere-lyon` (01/12) → **15/12** ·
+     `cout-gestion-locative` (29/11) → **13/12** · `vendre-vite-lyon` (27/11) →
+     **11/12** · `vendre-appartement-lyon-etapes` (25/11) → **09/12**.
+     📌 **Gels échus** : `faire-offre-achat` (07/12), `achat-immobilier-lyon-checklist`,
+     `rentabilite-locative-lyon`, `preavis-depot-garantie-location-villeurbanne`,
+     `questions-a-poser-visite`, `prix-immobilier-villeurbanne-2026`.
+     📌 **Rappel : un gel interdit la RÉÉCRITURE, pas l'ajout d'une phrase de
+     renvoi.**
+ 11. ⛔ **NE PAS ÉCRIRE SUR LES HONORAIRES** : le contenu existe, le manque était
+     de la visibilité.
+ 12. ⛔ **SI LES CHIFFRES LYONNAIS SONT UN JOUR REPUBLIÉS, TOUT RECALCULER** — les
+     quatre phrases du blog du 02/12 citent ces chiffres.
+     📌 **`grep -n 'estimation-immobiliere-lyon' lib/blog.ts` les retrouve.**
+     🆕 📌 **Même règle pour le 06/12** : le nouveau H2 cite les 7 médianes et les
+     7 `n` de `lib/quartiers.ts`. **Si DVF 2026 est intégré, ce H2 et sa FAQ sont
+     à recalculer** — `grep -n '53 ventes' lib/blog.ts` les retrouve.
+
+📅 **ÉCHÉANCES DE REMESURE** — une entrée s'ajoute, une se referme :
+- 🆕 **« mandat simple ou exclusif lequel choisir vendre appartement
+  Villeurbanne »** (3ᵉ relevé le 06/12, site absent, 9 résultats, Salengro
+  toujours présent) → **20/12**. 📌 **C'est la SERP du chantier du 06/12 : c'est
+  elle qui dira si un H2 local sans « Villeurbanne » dans le `title` suffit.**
+- 🆕 **« résilier mandat exclusif vente immobilière durée engagement délai »**
+  (3ᵉ relevé le 06/12, site absent, 10 résultats, `immobilier.fm` et `zenimmo`
+  entrent) → **20/12**.
+- **« vendre appartement Villeurbanne »** → **18/12**.
+- **« rendement locatif Lyon par arrondissement 2025 »** → **17/12**.
+- **« prix m2 Villeurbanne »** → **17/12**.
+- **« appartement à vendre Villeurbanne agence »** → **16/12**.
+- **« estimation immobilière Lyon agence gratuite »** → **15/12**.
+- **« agence immobilière Villeurbanne »** et **« estimation immobilière
+  Villeurbanne »** → **14/12**, échéance fixée le 30/11, **ne pas l'avancer**.
+  📌 **Ces deux-là sont les requêtes commerciales principales : c'est la métrique
+  de progrès du chantier, pas une SERP de sujet.**
+- **`taxe-fonciere-vente-qui-paie`** → **08/12** (prochain run contenu).
+
+---
+
 **Angle du dernier run : NON-CONTENU — `/faire-gerer`, page argent la plus
 pauvre du site, passe de 2 à 4 liens contextuels depuis le blog** (04/12 :
 relevé refait sur **les 21 routes réelles de `app/`** et avec **les trois
@@ -23174,6 +23547,37 @@ fonctionne ».
 
 ## Hypothèses à vérifier
 
+**2026-12-06 — UN H2 LOCAL SUFFIT-IL À PRENDRE UNE REQUÊTE LOCALE, QUAND LE
+`title` ET LE `h1` DE LA PAGE RESTENT GÉNÉRIQUES ? L'EXPÉRIENCE EST EN COURS,
+ET ELLE A UNE DATE.**
+`mandat-simple-ou-exclusif` a reçu ce jour un H2 entièrement villeurbannais, avec
+les sept médianes DVF de quartier et leur `n`. Mais son `title` (« Mandat simple
+ou exclusif : durée, résiliation et pénalité »), son `h1` et sa
+`metaDescription` (**161 caractères, déjà à la limite**) ne contiennent pas
+« Villeurbanne », **et n'ont volontairement pas été touchés** : y glisser le mot
+demandait de couper dans ce qui classe aujourd'hui sur la requête générique, pour
+un gain non mesuré sur la locale.
+⚠️ **Donc l'hypothèse à trancher est précise** : un passage local, sourcé et
+autonome, dans une page au `title` générique, suffit-il (a) à se faire **citer**
+par une IA sur « le mandat change-t-il le prix à Villeurbanne », (b) à **classer**
+sur « mandat simple ou exclusif … Villeurbanne » ?
+📌 **Ma prédiction, à confronter le 20/12 : oui pour (a), non pour (b).** Si la
+remesure du **20/12** confirme l'absence en SERP alors que le contenu est servi,
+**c'est l'argument chiffré pour toucher enfin le `title`** — et ce sera un
+chantier à part entière, avec une position de départ à relever avant.
+⛔ **Ne pas toucher le `title` avant cette remesure** : on perdrait le témoin.
+
+**2026-12-06 — LE CHANTIER DU JOUR MONTRE UNE VOIE DE CONTOURNEMENT DU CHANTIER
+N°1, ET IL FAUT VÉRIFIER QU'ELLE EST GÉNÉRALISABLE.**
+Le loyer mal libellé (03/12) bloque tout ce qui touche à un rendement, mais
+**pas ce qui ne touche qu'aux prix de vente DVF** : le H2 du 06/12 a été écrit
+sans attendre l'arbitrage client, parce qu'il n'utilise ni loyer ni rendement.
+⚠️ **À vérifier avant de rejouer la recette** : que la page visée ne porte pas
+déjà, ailleurs dans son texte, un rendement dérivé de `LOYER_MEDIAN_HC` — sinon
+le même article dirait un prix juste à côté d'un rendement faux.
+📌 **Le contrôle coûte une ligne** : `grep -n 'rendement\|€/mois\|%/an'` sur le
+bloc de l'article, avant d'écrire.
+
 **2026-12-02 — LA RÈGLE « UNE PHRASE DE RENVOI N'AVANCE PAS `dateModified` »
 MÉRITE D'ÊTRE PRÉCISÉE, PARCE QUE LES PHRASES DU JOUR PORTENT DES CHIFFRES.**
 La règle, posée du 17 au 28/11 et appliquée le 30/11, dit qu'un lien ajouté ne
@@ -25144,6 +25548,57 @@ apparaissent recrawlées — ce qui, là encore, **demanderait Search Console**.
 ---
 
 ## Erreurs commises et corrigées
+
+**2026-12-06 — LE PROTOCOLE DE CONTRÔLE D'USAGE DE CE JOURNAL REPOSAIT SUR
+`grep -c`, QUI COMPTE DES LIGNES. LE HTML SERVI N'EN A AUCUNE. TOUT CONTRÔLE
+D'OCCURRENCES FAIT AINSI EST SANS VALEUR.**
+
+**Le fait.** Le backlog du 04/12 demandait, pour vérifier en production les deux
+liens posés ce jour-là :
+`grep -c 'href="/faire-gerer"'` **doit rendre 2**, contre 1 sur un article
+témoin non modifié. Exécuté ce matin sur le HTML de production, il rend
+**1 · 1 · 1** — les deux pages modifiées **et** le témoin. C'est-à-dire
+exactement le résultat qui signifie « le chantier n'est pas en ligne ».
+
+**Pourquoi c'était faux.** `grep -c` ne compte pas les occurrences, il compte les
+**lignes qui contiennent au moins une occurrence**. Et `wc -l` sur ces pages rend
+**0** : Next.js sert le HTML minifié d'un seul tenant, sans retour à la ligne.
+Donc `grep -c` sur ce HTML **ne peut rendre que 0 ou 1**, quelle que soit la
+vérité. Le « 2 » attendu par le protocole était **mathématiquement inatteignable**.
+
+**Pourquoi le piège a tenu plusieurs runs.** Parce que le résultat est
+vraisemblable. `1` au lieu de `2` ressemble à « le lien contextuel manque, seul
+celui du pied de page est là » — une panne plausible, qu'on est tenté
+d'investiguer plutôt que de mettre en doute l'instrument. Et quand le même
+protocole était exécuté **en local avec le serveur de développement**, il pouvait
+rendre le bon compte, le HTML n'étant pas minifié de la même façon : l'écart
+local/production passait pour un problème de déploiement.
+
+**La correction.** `grep -o '<motif>' page.html | wc -l`. Recontrôlé ainsi, le
+chantier du 04/12 est **intégralement servi** : **2 · 2** occurrences sur les
+deux articles, **1** sur le témoin `/blog/dpe-2026-ce-qui-change` — exactement ce
+que le backlog prévoyait. Les 4 chaînes témoins sont servies, le lien contextuel
+porte bien `underline decoration-sauge`, et `"dateModified":"2026-12-04"` est là.
+
+**Ce que ça invalide, et ce que ça n'invalide pas.**
+- ⛔ **Invalidé** : tout contrôle **d'occurrences** de ce journal fait avec
+  `grep -c` sur du HTML servi. Les comptes annoncés « 2 » les 01/12 et 02/12 sont
+  à refaire (inscrit au backlog non-contenu, n°13) — **sans rouvrir les
+  chantiers**, juste pour confirmer qu'ils sont servis.
+- ✅ **Non invalidé** : les contrôles de **présence** (`grep -c` ≥ 1 sur une
+  chaîne témoin), qui ne demandent qu'un booléen. Le faux négatif du 04/12 sur
+  `grep -c "charges comprises"` relevait d'une **autre** cause (la chaîne
+  traversait un retour à la ligne de commentaire) — les deux leçons se cumulent
+  et ne se remplacent pas.
+
+**La règle, à appliquer sans exception.**
+1. **Un compte d'occurrences se fait avec `grep -o ... | wc -l`.** `grep -c` est
+   réservé au « au moins un ».
+2. **Avant de conclure qu'un déploiement a échoué, vérifier l'instrument** :
+   `wc -l` sur le fichier téléchargé. Zéro ligne = `grep -c` inutilisable.
+3. **Un protocole de contrôle s'écrit avec la commande exacte, et cette commande
+   doit avoir été exécutée une fois sur le fichier réel** avant d'être inscrite
+   au backlog comme attendu chiffré.
 
 **2026-12-03 — LE SITE ATTRIBUE DEPUIS DES MOIS DEUX PROPRIÉTÉS QU'ELLE N'A PAS
 À SA SOURCE DE LOYERS, ET LA VALEUR PUBLIÉE NE CORRESPOND À AUCUN MILLÉSIME.
@@ -28376,6 +28831,65 @@ reste du diff n'est que de l'ajout.
 ---
 
 ## Techniques apprises
+
+**2026-12-06 — RENDRE CITABLE UNE PAGE QUI AFFIRME DÉJÀ LA BONNE CHOSE : LE
+DÉFAUT GEO N'EST PAS L'ABSENCE DE THÈSE, C'EST L'ABSENCE DE PREUVE DANS LE MÊME
+PASSAGE.**
+
+**Le problème.** `mandat-simple-ou-exclusif` faisait 2 315 mots, une structure
+GEO correcte (réponse directe en gras en tête de chaque H2), des sources
+primaires datées — et **zéro position** sur la requête locale que la page vise,
+tandis qu'une page d'agence concurrente **sans une source ni un texte de loi**
+la tenait. Le réflexe était de conclure « article faible, à réécrire ». Le relevé
+sur le fichier a montré autre chose : **« Villeurbanne » 2 fois, « €/m² » 0,
+« DVF » 0** — et, surtout, une **conclusion qui affirmait déjà** « à Villeurbanne,
+le levier qui décide d'une vente reste le prix de départ, pas le type de mandat »,
+avec pour seule preuve **un lien vers un autre article**.
+
+**La leçon, et elle est générale.** Un LLM extrait des passages isolés. Une thèse
+dont la preuve est **dans une autre page**, même liée, est une thèse
+**incitable** : le passage ne se suffit pas à lui-même. Le travail n'était donc
+pas de réécrire l'article, c'était de **rapatrier la preuve à côté de
+l'affirmation**.
+
+**La recette, réutilisable sur n'importe quelle page de fond.**
+1. **Compter l'ancrage avant de juger la qualité** : sur le bloc de l'article
+   seul, compter les occurrences du nom de ville, de l'unité du chiffre
+   (`€/m²`), du nom de la source (`DVF`). Un article long et bien structuré peut
+   être à zéro sur les trois.
+2. **Chercher dans la page les affirmations non étayées** — surtout dans la
+   conclusion, où l'on se permet d'« affirmer ». Chacune est un H2 à écrire.
+3. **Reprendre les chiffres TELS QUELS depuis la source de vérité du code**
+   (ici `lib/quartiers.ts`), jamais en recalculant : c'est la règle du 02/10, et
+   elle évite qu'une page publie une variante d'un chiffre déjà publié ailleurs.
+4. **Publier la donnée que les autres n'ont pas plutôt qu'une donnée de plus** :
+   les sept médianes de quartier existaient déjà sur le site ; **leur `n`
+   (nombre de ventes) n'était publié que sur trois pages de quartier prises
+   séparément**. Les sept `n` ensemble sont neufs sans être un calcul neuf.
+5. **Opposer un fait, pas un concurrent.** Plutôt que « telle agence annonce
+   3 800 à 4 500 €/m² sans source », écrire le fait vérifiable : « une fourchette
+   donnée pour la commune entière part au-dessus de la médiane de cinq des sept
+   quartiers dès qu'elle commence à 3 800 €/m² ». Le lecteur reconnaît la
+   fourchette qu'il a lue ailleurs, personne n'est nommé, et l'énoncé reste vrai
+   sans dépendre d'une page tierce qui peut changer demain.
+6. **Finir par le point de droit qui transforme le chiffre en conseil.** Ici :
+   pendant les trois mois d'irrévocabilité, le prix écrit au mandat **ne change
+   que par avenant signé des deux parties** — article 1193 du code civil, lu sur
+   le payload XML de `codes.droit.org` (`etat="VIGUEUR"`, ordonnance n° 2016-131
+   du 10 février 2016). C'est ce qui fait qu'un chiffre de marché devient une
+   raison d'agir avant de signer, et c'est ce qu'aucun concurrent n'écrit.
+
+**Le garde-fou qui va avec.** Une entrée FAQ reprenant le même raisonnement, et
+le contrôle d'égalité **`"@type":"Question"` = nombre de `<summary>` servis**
+(ici 7 = 7). Un H2 ajouté sans son pendant FAQ laisse le JSON-LD en retard sur
+le contenu visible ; un pendant FAQ ajouté sans contrôle laisse passer un
+mismatch sanctionnable.
+
+**Ce que la recette NE règle pas, et il faut le dire.** Le `title`, le `h1` et la
+`metaDescription` n'ont pas été touchés (161 caractères déjà, et ce sont eux qui
+classent sur la requête générique). **Un H2 local dans une page au `title`
+générique est un pari GEO, pas un pari SEO.** La remesure du 20/12 tranchera, et
+c'est pour ça qu'elle est inscrite.
 
 **2026-12-04 — AUDITER LE MAILLAGE INTERNE : ÉNUMÉRER LES ROUTES RÉELLES, ET NE
 JAMAIS ADDITIONNER UN CTA DE GABARIT AVEC UN LIEN CONTEXTUEL.**
