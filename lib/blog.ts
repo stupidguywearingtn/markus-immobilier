@@ -2682,7 +2682,7 @@ export const ARTICLES: Article[] = [
     excerpt:
       "Le mandat simple ouvre à plusieurs agences, l'exclusif en confie une seule. Durée d'engagement réelle, résiliation après trois mois, rétractation de 14 jours et plafond de la clause pénale, texte en main.",
     date: "2026-04-30",
-    updated: "2026-11-08",
+    updated: "2026-12-06",
     internalHref: "/vendre",
     internalLabel: "Discuter de la vente de mon bien",
     blocks: [
@@ -2735,6 +2735,10 @@ export const ARTICLES: Article[] = [
       { type: "p", text: "**Le mandat semi-exclusif n'est pas défini par la loi : c'est un mandat exclusif dont une clause réserve au propriétaire le droit de vendre lui-même.** Il n'existe donc aucun régime juridique « semi-exclusif » à invoquer. Ce qui s'applique à vous dépend uniquement des clauses réellement écrites dans votre acte." },
       { type: "p", text: "La conséquence pratique est simple : lisez les clauses, pas l'étiquette. Un mandat intitulé « semi-exclusif » qui contient une clause d'honoraires dus même sans l'intervention de l'agence vous expose exactement comme un exclusif classique." },
 
+      { type: "h2", text: "À Villeurbanne, le type de mandat change-t-il le prix de vente ?" },
+      { type: "p", text: "**Non. Le mandat fixe qui a le droit de vendre et pendant combien de temps il ne peut pas être dénoncé ; il n'a aucun effet sur le prix auquel les acheteurs signent.** Ce que les acheteurs ont effectivement signé à Villeurbanne en 2025, c'est une médiane de 3 567 €/m² sur 1 875 ventes d'appartements, pour un prix médian de 195 000 € et une surface médiane de 62 m². Source : base DVF (demandes de valeurs foncières), Etalab / data.gouv.fr, commune 69266, dernière année complète publiée." },
+      { type: "p", text: "**La médiane communale ne suffit pourtant pas à juger le prix inscrit dans un mandat, parce que l'écart entre quartiers villeurbannais atteint 43 %.** Sur les sept quartiers dont nous publions la médiane 2025, elle va de 2 738 €/m² à Cyprian – Les Brosses (53 ventes) à 3 923 €/m² à Ferrandière – Maisons-Neuves (187 ventes), avec entre les deux Gratte-Ciel – Dedieu – Charmettes à 3 846 €/m² (655 ventes), Charpennes – Tonkin à 3 524 €/m² (200 ventes), Perralière – Grandclément à 3 375 €/m² (330 ventes), Buers – Croix-Luizet à 3 271 €/m² (223 ventes) et Cusset – Bonnevay à 3 171 €/m² (213 ventes). Une fourchette donnée pour la commune entière part donc au-dessus de la médiane de cinq de ces sept quartiers dès qu'elle commence à 3 800 €/m², et son haut dépasse la médiane des sept dès qu'il atteint 4 500 €/m²." },
+      { type: "p", text: "**C'est à cet endroit que le délai de trois mois de l'article 78 cesse d'être une formalité : pendant ces trois mois, le mandat exclusif ne peut pas être dénoncé, et le prix qui y est écrit ne change que par un avenant signé des deux parties.** Un contrat ne se modifie en effet que du consentement mutuel des parties, ou pour les causes que la loi autorise (code civil, article 1193). La question à trancher avant de signer n'est donc pas « simple ou exclusif », c'est « à quelle médiane de quartier mon prix se compare-t-il » : [les sept médianes de quartier, et l'ordre de grandeur qu'elles donnent pour un T2 et un T3](/estimation-immobiliere-villeurbanne)." },
       { type: "h2", text: "Le type de mandat change-t-il le montant des honoraires ?" },
       { type: "p", text: "**Chez nous, non : notre barème de transaction ne dépend que du prix de vente.** 9 000 € forfaitaires de 50 001 à 170 000 €, 6 % de 170 001 à 300 000 €, 5 % jusqu'à 500 000 € — et aucune ligne « mandat simple » ou « mandat exclusif ». [Le barème complet](/honoraires) est publié tranche par tranche et consultable avant toute signature." },
       { type: "p", text: "C'est une vérification à faire partout, et pas seulement chez nous : rien n'interdit à une agence de tarifer différemment les deux mandats. Posez la question avant de signer, et demandez le barème écrit." },
@@ -2742,7 +2746,7 @@ export const ARTICLES: Article[] = [
       { type: "h2", text: "Notre conseil" },
       { type: "p", text: "**L'exclusivité se justifie quand elle achète de l'engagement, pas quand elle achète du temps.** Une agence qui obtient l'exclusivité concentre ses moyens sur un seul bien, et c'est tout l'intérêt du dispositif. Mais à Villeurbanne, le levier qui décide d'une vente reste le prix de départ, pas le type de mandat : [les médianes réellement signées par quartier](/blog/prix-immobilier-villeurbanne-2026) sont le vrai point de départ de la discussion." },
       { type: "p", text: "Avant de signer, trois vérifications suffisent : que les modalités de dénonciation figurent en caractères très apparents, que votre exemplaire vous soit remis le jour même, et que le barème ne dépende pas du type de mandat. Nous en parlons volontiers au 04 78 37 13 67, et [notre façon de mener une vente](/vendre) est décrite étape par étape." },
-      { type: "p", text: "Sources : décret n° 72-678 du 20 juillet 1972, article 78, dans sa version en vigueur depuis le 1er juillet 2015 (décret n° 2015-724 du 24 juin 2015) ; code de la consommation, articles L221-1 et L221-18 ; Cour de cassation, 1re chambre civile, 24 mai 1989, pourvoi n° 88-10.126. Textes consultés sur Légifrance le 8 novembre 2026." },
+      { type: "p", text: "Sources : décret n° 72-678 du 20 juillet 1972, article 78, dans sa version en vigueur depuis le 1er juillet 2015 (décret n° 2015-724 du 24 juin 2015) ; code de la consommation, articles L221-1 et L221-18 ; Cour de cassation, 1re chambre civile, 24 mai 1989, pourvoi n° 88-10.126 ; code civil, article 1193 ; base DVF (demandes de valeurs foncières), Etalab / data.gouv.fr, ventes d'appartements enregistrées en 2025 sur la commune de Villeurbanne (69266). Textes consultés sur Légifrance le 8 novembre 2026, article 1193 vérifié à la source le 6 décembre 2026." },
     ],
     faq: [
       {
@@ -2768,6 +2772,10 @@ export const ARTICLES: Article[] = [
       {
         q: "Le mandat simple ou exclusif change-t-il le montant des honoraires d'agence ?",
         a: "Chez Markus Immobilier, non : le barème de transaction ne dépend que du prix de vente — 9 000 € forfaitaires de 50 001 à 170 000 €, 6 % de 170 001 à 300 000 €, 5 % jusqu'à 500 000 € — et ne comporte aucune ligne distinguant mandat simple et mandat exclusif. Rien n'interdit toutefois à une autre agence de tarifer différemment les deux mandats : demandez le barème écrit avant de signer.",
+      },
+      {
+        q: "Le mandat exclusif permet-il de vendre plus cher à Villeurbanne ?",
+        a: "Non. Le type de mandat fixe qui a le droit de vendre et pendant combien de temps le mandat ne peut pas être dénoncé ; il n'a pas d'effet sur le prix auquel les acheteurs signent. À Villeurbanne, les ventes d'appartements enregistrées dans la base DVF en 2025 donnent une médiane de 3 567 €/m² sur 1 875 ventes, et cette médiane va de 2 738 €/m² à Cyprian – Les Brosses à 3 923 €/m² à Ferrandière – Maisons-Neuves, soit 43 % d'écart entre quartiers. Ce qu'un mandat exclusif engage, c'est le prix écrit dans l'acte : pendant les trois mois où il ne peut pas être dénoncé, ce prix ne change que par un avenant signé des deux parties (code civil, article 1193).",
       },
     ],
   },
