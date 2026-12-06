@@ -9084,6 +9084,15 @@ Deux enseignements de SERP, utiles pour choisir les prochains chantiers :
 
 ## Chantiers faits
 
+### 2026-12-06 (2e déclenchement, 06h42 UTC) — Aucun changement du client, aucun chantier : le run du jour avait déjà eu lieu (médianes DVF sur `/blog/mandat-simple-ou-exclusif`, `748a889`)
+
+- **Déclenchement en double** : après `checkout -B main origin/main`, `HEAD` = `78c4579`, aucun commit tiers. Un chantier par jour → **rien publié**.
+- **Étape 0** : sitemap **58 URL** ; seul `lastmod` ≥ 05/12 = `/blog/mandat-simple-ou-exclusif` (chantier de ce matin, `"dateModified":"2026-12-06"` servi).
+  Toutes les URL hors `/annonces/*` et `/blog/*` ont un dossier `app/` → **aucune page de l'éditeur**. `<title>` de la home = `DEFAULT_TITLE`. **Pas d'email.**
+- **Santé production** : `/`, `/agence-immobiliere-villeurbanne`, `/estimation`, `/estimation-immobiliere-villeurbanne`,
+  `/estimation-immobiliere-lyon`, `/faire-gerer`, `/robots.txt`, `/llms.txt` → 200 ; pas de `meta robots` noindex sur la home.
+- **Non fait** : archivage du journal (~35 000 lignes) — pas dans un déclenchement en double ; à faire dans un run principal.
+
 ### 2026-12-04 (2e déclenchement, 06h42 UTC) — Aucun changement du client, aucun chantier : le run du jour avait déjà eu lieu (maillage vers `/faire-gerer`, `b5c8300`)
 
 - **Déclenchement en double** : après `checkout -B main origin/main`, `HEAD` = `19d4256`, aucun commit tiers. Un chantier par jour → **rien publié**.
