@@ -193,6 +193,18 @@
   chantier est fait et poussé, et le seul fait neuf — le faux négatif du
   protocole `grep -c` — est un défaut de **notre** méthode, pas une décision
   du client.
+- ⚠️ **LE STOP HOOK ANNONCE 2 COMMITS NON POUSSÉS — VINGT-QUATRIÈME FOIS, ET
+  C'EST TOUJOURS FAUX.** « There are 2 unpushed commit(s) on branch
+  `claude/dazzling-feynman-v7eatg` ». Le compte (2) correspond aux deux commits
+  du run (`748a889` et `e71dba2`) — même piège de vraisemblance que les
+  vingt-trois fois précédentes. ✅ **Contrôle refait à l'identique :**
+  `ls-remote origin refs/heads/main` = **`e71dba2`** = `HEAD`,
+  `merge-base --is-ancestor HEAD` = **OUI**, `ls-remote` de la branche du
+  conteneur = **0 ref**, arbre **propre**, `@{u}` = **AUCUN**.
+  📌 **Comportement normal du hook quand on pousse en `git push origin HEAD:main`**
+  (il compte contre l'upstream inexistant de la branche locale).
+  📌 **Et cette ligne-ci crée un commit que le hook signalera à son tour : c'est
+  attendu, et on s'arrête là.**
 - ⚠️ **ARCHIVAGE DU JOURNAL NON FAIT** : 34 525 lignes au démarrage.
   **Toujours en attente.** 📌 **Ce run ne l'a pas lu en entier** : « État des
   lieux », les bornes des sections, le haut de « Chantiers en attente » et des
