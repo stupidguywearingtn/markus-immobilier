@@ -70,6 +70,7 @@ export async function GET() {
       }`,
   ).join(" · ")}
 - [Contact](${BASE}/contact): adresse, téléphone et horaires de l'agence
+- [Recrutement](${BASE}/recrutement): l'agence recrute des agents commerciaux indépendants sur Villeurbanne et Lyon — ce que propose l'agence (outil d'estimation, accompagnement par un coach dédié, formations, communauté Discord), et un formulaire de candidature. Agence indépendante, 7 ans d'expérience, plus de 250 biens accompagnés.
 
 ## Annonces (biens à vendre / à louer)
 - [Toutes nos annonces](${BASE}/annonces): biens à vendre et à louer à Villeurbanne et Lyon

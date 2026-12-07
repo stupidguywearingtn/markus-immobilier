@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { shareMeta } from "@/lib/seo/share";
+import { JsonLd, breadcrumbLd } from "@/components/seo/json-ld";
 import { Eyebrow } from "@/components/ui/eyebrow";
 import { Reveal } from "@/components/reveal";
 import { Button, ArrowRight } from "@/components/ui/button";
@@ -69,6 +70,17 @@ const PROFIL = [
 export default function RecrutementPage() {
   return (
     <>
+      {/* Fil d'Ariane : /recrutement etait la SEULE des 21 routes du site
+          servie sans BreadcrumbList (releve en production le 2026-12-07 sur
+          les 46 URL indexables). Meme forme que /equipe et les autres pages
+          hors blog ; aucun autre noeud n'est ajoute, la page n'ayant ni FAQ
+          visible ni date de mise a jour a declarer. */}
+      <JsonLd
+        data={breadcrumbLd([
+          { name: "Accueil", path: "/" },
+          { name: "Recrutement", path: "/recrutement" },
+        ])}
+      />
       <PageHero
         eyebrow="On recrute"
         title={
