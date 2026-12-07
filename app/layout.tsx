@@ -56,9 +56,21 @@ export const metadata: Metadata = {
   // et app/apple-icon.png (apple-touch-icon / écran d'accueil iOS) — même recette
   // que TEL & CASH. Pas de metadata.icons explicite (évite les balises en double).
   // Vérification Google Search Console — pose le code dans la var d'env
-  // GOOGLE_SITE_VERIFICATION (Vercel). Rend <meta name="google-site-verification">.
-  ...(process.env.GOOGLE_SITE_VERIFICATION
-    ? { verification: { google: process.env.GOOGLE_SITE_VERIFICATION } }
+  // GOOGLE_SITE_VERIFICATION (Vercel) → <meta name="google-site-verification">.
+  // BING_SITE_VERIFICATION (Vercel, ajouté le 2026-12-07, vide tant que Yanis
+  // n'a pas créé la propriété Bing Webmaster Tools) → <meta name="msvalidate.01">.
+  // Aucune balise n'est rendue tant que la variable est absente.
+  ...(process.env.GOOGLE_SITE_VERIFICATION || process.env.BING_SITE_VERIFICATION
+    ? {
+        verification: {
+          ...(process.env.GOOGLE_SITE_VERIFICATION
+            ? { google: process.env.GOOGLE_SITE_VERIFICATION }
+            : {}),
+          ...(process.env.BING_SITE_VERIFICATION
+            ? { other: { "msvalidate.01": process.env.BING_SITE_VERIFICATION } }
+            : {}),
+        },
+      }
     : {}),
 };
 
