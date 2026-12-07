@@ -5,7 +5,18 @@ import { Reveal } from "@/components/reveal";
 import { Button, ArrowRight } from "@/components/ui/button";
 import { KeysIllust } from "@/components/illustrations/keys";
 import { DrawOnScroll } from "@/components/illustrations/draw-on-scroll";
-import { SignatureSequence } from "@/components/property/signature-sequence";
+import dynamic from "next/dynamic";
+import { WhenVisible } from "@/components/ui/when-visible";
+
+// Séquence animée (framer-motion) chargée seulement à l'approche de la
+// section : hors du JS initial de l'accueil (performance mobile, 2026-12-07).
+const SignatureSequence = dynamic(
+  () =>
+    import("@/components/property/signature-sequence").then(
+      (m) => m.SignatureSequence,
+    ),
+  { ssr: false },
+);
 import { EditableText } from "@/components/backoffice/EditableText";
 import { useV } from "@/hooks/useV";
 
@@ -96,11 +107,13 @@ export function Estimation() {
 
           {/* Séquence signature partagée */}
           <Reveal delay={120}>
-            <SignatureSequence
-              triggerKey={runKey}
-              autoTriggerOnIntersection={true}
-              size="default"
-            />
+            <WhenVisible minHeight={380}>
+              <SignatureSequence
+                triggerKey={runKey}
+                autoTriggerOnIntersection={true}
+                size="default"
+              />
+            </WhenVisible>
           </Reveal>
         </div>
       </div>

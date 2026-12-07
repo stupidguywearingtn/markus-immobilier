@@ -15,6 +15,17 @@ import { useEffect, useRef, useState } from "react";
  *
  * Respecte prefers-reduced-motion : pause si l'utilisateur le demande
  * (design-system §6).
+ *
+ * PERFORMANCE (2026-12-07) — Lighthouse mobile mesurait 2,6 Mo de vidéo
+ * téléchargés pendant le chargement de la page. Désormais :
+ *   1. l'affiche (hero-poster.webp / hero-poster-mobile.webp, 22 à 75 Ko) est
+ *      rendue côté serveur et s'affiche dès le premier rendu ;
+ *   2. la balise <video> n'est montée qu'à la PREMIÈRE INTERACTION (toucher,
+ *      clic, molette, défilement, clavier) ; sur ordinateur, aussi quand le
+ *      navigateur est inactif après le chargement complet de la page ;
+ *   3. jamais de vidéo si « économiseur de données » / réseau 2G, ni si
+ *      prefers-reduced-motion : l'affiche reste seule ;
+ *   4. la vidéo apparaît en fondu par-dessus l'affiche quand elle joue.
  */
 export function HeroVideo() {
   const videoRef = useRef<HTMLVideoElement>(null);
@@ -22,6 +33,58 @@ export function HeroVideo() {
   const [src, setSrc] = useState<string | null>(null);
   const [reduce, setReduce] = useState(false);
   const [needsTap, setNeedsTap] = useState(false);
+  // La vidéo n'est montée qu'après interaction ou inactivité (voir en-tête).
+  const [armed, setArmed] = useState(false);
+  const [playing, setPlaying] = useState(false);
+
+  useEffect(() => {
+    const nav = navigator as Navigator & {
+      connection?: { saveData?: boolean; effectiveType?: string };
+    };
+    if (
+      nav.connection?.saveData ||
+      /(^|-)2g$/.test(nav.connection?.effectiveType ?? "")
+    ) {
+      return; // affiche seule
+    }
+    const mobile = window.matchMedia("(max-width: 767.98px)").matches;
+    let done = false;
+    let idleId: number | undefined;
+    let timerId: number | undefined;
+    const events = ["pointerdown", "touchstart", "keydown", "wheel", "scroll"] as const;
+    const arm = () => {
+      if (done) return;
+      done = true;
+      setArmed(true);
+      cleanup();
+    };
+    const w = window as Window & {
+      requestIdleCallback?: (cb: () => void, o?: { timeout: number }) => number;
+      cancelIdleCallback?: (id: number) => void;
+    };
+    const onIdle = () => {
+      timerId = window.setTimeout(arm, 0);
+    };
+    const afterLoad = () => {
+      if (w.requestIdleCallback) idleId = w.requestIdleCallback(onIdle, { timeout: 4000 });
+      else timerId = window.setTimeout(onIdle, 1500);
+    };
+    function cleanup() {
+      events.forEach((e) => window.removeEventListener(e, arm));
+      window.removeEventListener("load", afterLoad);
+      if (idleId !== undefined) w.cancelIdleCallback?.(idleId);
+      if (timerId !== undefined) window.clearTimeout(timerId);
+    }
+    events.forEach((e) => window.addEventListener(e, arm, { once: true, passive: true }));
+    // Mobile : interaction seulement (2,6 Mo + décodage vidéo pendant le
+    // chargement faisaient exploser le temps de blocage mesuré).
+    // Ordinateur : aussi après chargement + inactivité.
+    if (!mobile) {
+      if (document.readyState === "complete") afterLoad();
+      else window.addEventListener("load", afterLoad, { once: true });
+    }
+    return cleanup;
+  }, []);
 
   // Choix du fichier selon la largeur écran (mobile-first : < 768px = portrait)
   useEffect(() => {
@@ -66,7 +129,6 @@ export function HeroVideo() {
       return;
     }
 
-    setNeedsTap(false);
     const tryPlay = () => v.play().catch(() => { /* on réessaie au canplay */ });
     tryPlay();
     // Filet : si la 1re tentative échoue (vidéo pas encore prête sur Safari),
@@ -89,7 +151,10 @@ export function HeroVideo() {
       if (v.paused) setNeedsTap(true);
     }, 1200);
 
-    const onPlaying = () => setNeedsTap(false);
+    const onPlaying = () => {
+      setNeedsTap(false);
+      setPlaying(true);
+    };
     v.addEventListener("playing", onPlaying);
 
     return () => {
@@ -98,7 +163,7 @@ export function HeroVideo() {
       v.removeEventListener("playing", onPlaying);
       window.clearTimeout(checkStalled);
     };
-  }, [reduce, src]);
+  }, [reduce, src, armed]);
 
   const handleTapPlay = () => {
     const v = videoRef.current;
@@ -109,10 +174,35 @@ export function HeroVideo() {
       .catch(() => { /* toujours bloqué : on garde le bouton visible */ });
   };
 
-  if (failed || !src) return null;
+  // Affiche : rendue dès le serveur, reste dessous si la vidéo échoue.
+  const poster = (
+    <picture>
+      <source media="(max-width: 767.98px)" srcSet="/videos/hero-poster-mobile.webp" type="image/webp" />
+      <source srcSet="/videos/hero-poster.webp" type="image/webp" />
+      <img
+        src="/videos/hero-poster.jpg"
+        alt=""
+        aria-hidden="true"
+        fetchPriority="high"
+        decoding="async"
+        className="z-[1]"
+        style={{
+          position: "absolute",
+          inset: 0,
+          width: "100%",
+          height: "100%",
+          objectFit: "cover",
+          objectPosition: "center",
+        }}
+      />
+    </picture>
+  );
+
+  if (failed || !src || reduce || !armed) return poster;
 
   return (
     <>
+      {poster}
       <video
         key={src}
         ref={videoRef}
@@ -124,13 +214,14 @@ export function HeroVideo() {
           height: "100%",
           objectFit: "cover",
           objectPosition: "center",
+          opacity: playing ? 1 : 0,
+          transition: "opacity 0.6s ease",
         }}
         autoPlay
         muted
         loop
         playsInline
         preload="auto"
-        poster="/videos/hero-poster.jpg"
         // Pas de onError → setFailed ici : Safari émet parfois un error transitoire
         // sur <video> (pas sur <source>) ; on ne veut pas masquer définitivement.
         aria-hidden="true"
