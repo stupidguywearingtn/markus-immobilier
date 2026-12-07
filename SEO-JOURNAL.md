@@ -237,6 +237,18 @@
   **Toujours en attente.** 📌 **Ce run ne l'a pas lu en entier** : « État des
   lieux », les bornes des sections, le haut de « Chantiers en attente », le haut
   de « Techniques apprises » et des `grep` ciblés.
+- ⚠️ **LE STOP HOOK ANNONCE 2 COMMITS NON POUSSÉS — VINGT-CINQUIÈME FOIS, ET
+  C'EST TOUJOURS FAUX.** « There are 2 unpushed commit(s) on branch
+  `claude/dazzling-feynman-yoiy5m` ». Le compte (2) correspond aux deux commits
+  du run (`2729688` et `e6971dd`) — même piège de vraisemblance que les
+  vingt-quatre fois précédentes. ✅ **Contrôle refait à l'identique :**
+  `ls-remote origin refs/heads/main` = **`e6971dd`** = `HEAD`,
+  `merge-base --is-ancestor HEAD origin/main` = **OUI**, `ls-remote` de la
+  branche du conteneur = **0 ref**, arbre **propre**, `@{u}` = **AUCUN**.
+  📌 **Comportement normal du hook quand on pousse en `git push origin HEAD:main`**
+  (il compte contre l'upstream inexistant de la branche locale).
+  📌 **Et cette ligne-ci crée un commit que le hook signalera à son tour : c'est
+  attendu, et on s'arrête là.**
 
 **Au 2026-12-06 (dimanche)**
 
