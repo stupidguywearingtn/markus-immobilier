@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { LogoFull } from "@/components/ui/logo";
+import { DISCORD_INVITE } from "@/lib/discord";
 
 const SERVICES = [
   { href: "/vendre", label: "Vendre" },
@@ -66,7 +67,7 @@ const FOOTER_SOCIALS = [
     stroke: false,
   },
   {
-    href: "https://discord.gg/fSyn28G5U",
+    href: DISCORD_INVITE,
     label: "Discord",
     svg: (
       <path d="M19 5a16 16 0 00-4-1l-.3.5a12 12 0 013.5 1.8 14 14 0 00-12.4 0A12 12 0 019.3 4.5L9 4a16 16 0 00-4 1C2.5 8.7 1.8 12.3 2.1 15.8A16 16 0 007 18l.6-1c-.7-.3-1.4-.6-2-1l.5-.3a11 11 0 009.8 0l.5.3c-.6.4-1.3.7-2 1l.6 1a16 16 0 005-2.2c.4-4-.8-7.6-3-10.6zM9.3 14c-.8 0-1.4-.7-1.4-1.6s.6-1.6 1.4-1.6 1.4.7 1.4 1.6S10 14 9.3 14zm5.4 0c-.8 0-1.4-.7-1.4-1.6s.6-1.6 1.4-1.6 1.4.7 1.4 1.6S15.4 14 14.7 14z" />
@@ -149,7 +150,7 @@ export function SiteFooter() {
 
           {/* Réseaux sociaux — centrés */}
           <div className="flex gap-3 flex-wrap justify-center">
-            {FOOTER_SOCIALS.map((s) => (
+            {FOOTER_SOCIALS.filter((s) => s.href).map((s) => (
               <a
                 key={s.label}
                 href={s.href}

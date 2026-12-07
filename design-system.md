@@ -111,7 +111,7 @@ X          : x.com/markusimmo_
 YouTube    : youtube.com/@markusimmobilier
 Facebook   : facebook.com/profile.php?id=61566295948630
 LinkedIn   : linkedin.com/company/markusimmobilier
-Discord    : discord.gg/fSyn28G5U
+Discord    : (retiré le 2026-12-07 — invitation morte ; remettre une invitation permanente dans lib/discord.ts)
 ```
 
 ## 12. À NE JAMAIS faire

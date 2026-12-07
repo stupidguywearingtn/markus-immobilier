@@ -1,6 +1,7 @@
 import { Eyebrow } from "@/components/ui/eyebrow";
 import { Reveal } from "@/components/reveal";
 import { Button } from "@/components/ui/button";
+import { DISCORD_INVITE } from "@/lib/discord";
 
 const SOCIALS = [
   {
@@ -92,6 +93,9 @@ export function Social() {
           ))}
         </div>
 
+        {/* Carte Discord : affichée seulement si une invitation valide est
+            renseignée dans lib/discord.ts (vide depuis le 2026-12-07). */}
+        {DISCORD_INVITE && (
         <Reveal>
           <div className="relative max-w-[760px] mx-auto bg-anthracite text-blanc rounded-[20px] p-12 max-md:p-8 overflow-hidden text-center">
             <div
@@ -127,7 +131,7 @@ export function Social() {
 
             <div className="relative">
               <Button
-                href="https://discord.gg/fSyn28G5U"
+                href={DISCORD_INVITE}
                 external
                 variant="sauge"
               >
@@ -136,6 +140,7 @@ export function Social() {
             </div>
           </div>
         </Reveal>
+        )}
       </div>
     </section>
   );
