@@ -21,6 +21,7 @@ const STATIC_PAGES: { path: string; priority: number; changeFrequency: Freq }[] 
   { path: "/agence-immobiliere-gratte-ciel", priority: 0.8, changeFrequency: "monthly" },
   { path: "/agence-immobiliere-charpennes", priority: 0.8, changeFrequency: "monthly" },
   { path: "/agence-immobiliere-cusset", priority: 0.8, changeFrequency: "monthly" },
+  { path: "/vendre-meyzieu", priority: 0.8, changeFrequency: "monthly" },
   { path: "/annonces", priority: 0.8, changeFrequency: "daily" },
   { path: "/faire-gerer", priority: 0.8, changeFrequency: "monthly" },
   { path: "/blog", priority: 0.8, changeFrequency: "weekly" },

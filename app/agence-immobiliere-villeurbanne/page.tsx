@@ -192,7 +192,12 @@ export default function AgenceVilleurbannePage() {
                   <Link href="/agence-immobiliere-charpennes" className={A}>Charpennes</Link> et{" "}
                   <Link href="/agence-immobiliere-cusset" className={A}>Cusset</Link>,
                   mais aussi au Tonkin, aux Brosses, et plus largement sur Lyon
-                  et la métropole.
+                  et la métropole — en particulier dans l&apos;Est lyonnais,
+                  où se situent la plupart de nos ventes récentes :{" "}
+                  <Link href="/vendre-meyzieu" className={A}>
+                    vendre à Meyzieu
+                  </Link>
+                  .
                 </p>
               </>
             ),

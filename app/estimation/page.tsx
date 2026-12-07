@@ -215,7 +215,12 @@ export default function EstimationPage() {
                 <Link href="/agence-immobiliere-cusset" className={LNK}>
                   Cusset
                 </Link>
-                , et la méthode complète est dans notre analyse des{" "}
+                , et dans l&apos;Est lyonnais sur{" "}
+                <Link href="/vendre-meyzieu" className={LNK}>
+                  vendre à Meyzieu
+                </Link>
+                , où se trouvent la plupart de nos ventes récentes. La méthode
+                complète est dans notre analyse des{" "}
                 <Link href="/blog/prix-immobilier-villeurbanne-2026" className={LNK}>
                   prix au m² réels par quartier de Villeurbanne
                 </Link>

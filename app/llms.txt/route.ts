@@ -8,6 +8,8 @@ import {
 import { getAllListings } from "@/lib/listings-all";
 import { ARTICLES } from "@/lib/blog";
 import { getTeam } from "@/lib/content-db";
+import { EST_DVF_ANNEE, MEYZIEU } from "@/lib/est-lyonnais";
+import { fmtM2 } from "@/lib/quartiers";
 
 /**
  * llms.txt — généré dynamiquement (GEO : ChatGPT, Claude, Perplexity…).
@@ -81,6 +83,7 @@ ${disponibles.map(listingLine).join("\n")}
 - [Agence immobilière Gratte-Ciel](${BASE}/agence-immobiliere-gratte-ciel): quartier Gratte-Ciel – Dedieu – Charmettes — médiane 3 846 €/m² sur 655 ventes d'appartements en 2025 (le quartier le plus actif de Villeurbanne), surface accessible par budget, ce que coûte une vente sur place, FAQ
 - [Agence immobilière Charpennes](${BASE}/agence-immobiliere-charpennes): quartier Charpennes – Tonkin — médiane 3 524 €/m² sur les ventes 2025, secteur le plus touché par la baisse depuis 2022 (−13,2 %), surface accessible par budget, FAQ
 - [Agence immobilière Cusset](${BASE}/agence-immobiliere-cusset): quartier Cusset – Bonnevay — médiane 3 171 €/m² sur 213 ventes en 2025, soit 11,1 % sous la médiane communale, surface accessible par budget, FAQ
+- [Vendre à Meyzieu](${BASE}/vendre-meyzieu): prix de vente réels à Meyzieu en ${EST_DVF_ANNEE} (DVF) — appartements ${fmtM2(MEYZIEU.appartements.m2)} en médiane sur ${MEYZIEU.appartements.n} ventes, maisons ${fmtM2(MEYZIEU.maisons.m2)} sur ${MEYZIEU.maisons.n} ventes ; prix par type (T2, T3, T4, maison 5 pièces), comparaison avec Décines, Jonage, Bron et Vaulx-en-Velin, et les biens que l'agence a vendus dans l'Est lyonnais (majorité à Meyzieu).
 
 ## Blog (conseils immobiliers Lyon / Villeurbanne)
 - [Index du blog](${BASE}/blog): les ${ARTICLES.length} articles, du plus récent au plus ancien
