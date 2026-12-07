@@ -35,8 +35,10 @@ le 07/12.
    `GEO-SUIVI.md`). Aucun faux avis, jamais.
 3. **Bing** (Yanis) — Bing Webmaster Tools : importer depuis Google Search
    Console OU coller le code `msvalidate.01` dans la variable Vercel
-   `BING_SITE_VERIFICATION` (emplacement en cours de codage, session du 07/12). Puis Bing Places
-   (import depuis la fiche Google). **IndexNow** : en cours (session du 07/12).
+   `BING_SITE_VERIFICATION` (emplacement codé le 07/12, `218a6de`, vide). Puis Bing Places
+   (import depuis la fiche Google). **IndexNow est en place** (clé `e5df73433b0070e7fd2cd864572922db`,
+   fichier `public/<clé>.txt`, commande dans `lib/indexnow.ts`) : après chaque
+   déploiement, pinger les SEULES URL modifiées (réponse 200/202 = reçu).
 4. **Annuaires qui sortent dans les réponses IA** (Tony) — PagesJaunes (alimente
    Mappy), Leboncoin boutique pro (Decultieux sort sur 6/10 questions), RealAdvisor
    (vitrine + ventes déclarées), Bien'ici vitrine, Meilleurs Agents, Apple
@@ -45,12 +47,13 @@ le 07/12.
 5. **Accueil servi par l'éditeur SANS « Qui sommes-nous »** depuis le 30/10
    (perte des chiffres validés 7 ans / 250+ / 40 M€ / 300+). Page de Tony :
    on ne touche pas. Textes prêts à coller pour Tony dans le document du 07/12.
-6. **Cannibalisation** — en cours de traitement (session du 07/12). À surveiller dans la
+6. **Cannibalisation** — traitée le 07/12 (`9ce4c55`, voir entrée). À surveiller dans la
    Search Console (tâche hebdo du lundi) : `/gestion-locative`, `/faire-gerer`,
    `/acheter`, `/estimation` ne doivent plus partager leurs requêtes.
 7. **Titles / H1 bloqués par la règle des 90 jours** (ne pas toucher avant) :
    `/vendre` H1 slogan « Vendre, et savoir ce qu'il reste. » → libre le
-   **07/02/2027** ; `/agence-immobiliere-charpennes` title 70 car. → libre le
+   **07/02/2027** ; `/estimation` H1 « Estimez votre bien en moins de 2 minutes. »
+   → libre le **13/12/2026** (cible : « Estimation immobilière en ligne gratuite ») ; `/agence-immobiliere-charpennes` title 70 car. → libre le
    **02/01/2027** ; `/agence-immobiliere-gratte-ciel` title 64 car. → libre le
    **04/02/2027** ; `/equipe` H1 « Notre équipe. » → libre le **12/12/2026**.
 8. **Loyer de référence mal libellé** (chantier n°1 du site depuis le 03/12) —
@@ -61,7 +64,8 @@ le 07/12.
 9. **Pages minces** — `/equipe`, `/contact`, `/estimation` (~424 mots hors
    outil), `/blog/capacite-emprunt-immobilier` (bloqué : 35 % / 25 ans à lire sur
    le texte primaire HCSF, seul article sans `FAQPage`).
-10. **Contenu local Est lyonnais** — page « ventes réelles Est lyonnais » en cours (session du 07/12). Suivant possible seulement si de nouvelles ventes réelles
+10. **Contenu local Est lyonnais** — `/vendre-meyzieu` publiée le 07/12 (`d6b4a30`, ventes
+    réelles + DVF 2025). **Rythme : pas d'autre nouvelle page avant le 14/12.** Suivant possible seulement si de nouvelles ventes réelles
     arrivent dans `lib/sold-gallery.ts` (Décines/Bron/Vaulx = 1 vente chacune :
     trop mince pour une page). Rendement par arrondissement de Lyon : bloqué
     derrière le n°8.
@@ -78,6 +82,13 @@ Yanis (voir entrée du jour).
 - **Sitemap** : 58 URL avant la session du 07/12 ; aucune page de l'éditeur hors
   accueil. L'**accueil est servi par l'éditeur** (pas de `id="apropos"` dans le
   HTML, section « Qui sommes-nous » absente) mais son `<title>` = `DEFAULT_TITLE`.
+- **Session Yanis du 07/12 (après le run principal)** : 8 commits, voir l'entrée
+  du jour. Sitemap passé à **58 URL** (−1 article redirigé, +`/vendre-meyzieu`).
+- **Performance accueil mobile (Lighthouse 13.7, mobile, production)** :
+  avant **78-80**, TBT 800-970 ms, 6,3 Mo ; après **76-91 (4 mesures, médiane
+  88)**, TBT 358-1 186 ms (médiane ~490), 0,68 Mo. LCP ~1,1-1,4 s, CLS 0.
+  ⚠️ Variance forte de la machine de mesure : comparer des médianes de 3+ runs.
+  Reste : l'hydratation React de l'accueil (~1,5 s de script sous 4× CPU).
 - **Core update de décembre 2026** : démarré le 24/11, toujours en cours au 07/12
   (J+13, tableau de bord d'état Google, colonne « Duration » = « Information »).
   **Ne rien conclure sur les positions tant qu'une durée n'est pas affichée.**
@@ -91,7 +102,8 @@ Yanis (voir entrée du jour).
 - **GEO** : Markus cité 0/10 (11ᵉ run GEO). Aucune présence tierce trouvable
   (ni Google Business, ni PagesJaunes, ni RealAdvisor, ni Leboncoin pro).
 - **Discord** : invitation `discord.gg/fSyn28G5U` morte (« Unknown Invite »,
-  code 10006, depuis ≥ 01/11) → retrait en cours (session du 07/12, accord de Yanis).
+  code 10006, depuis ≥ 01/11) → **liens retirés le 07/12** (`07331a5`, accord de Yanis) ; source unique
+  `lib/discord.ts` (vide = rien d'affiché).
   Si Tony fournit une invitation PERMANENTE : la remettre dans
   `components/layout/site-footer.tsx` et `components/home/social.tsx`.
 - **Gels de réécriture en cours** (règle interne des runs, en plus des 90 jours) :
@@ -112,6 +124,25 @@ Yanis (voir entrée du jour).
 
 ## Chantiers faits (14 derniers jours)
 
+- **2026-12-07 (session Yanis, après le run principal ; `bd5fdab` → `d6b4a30`)** —
+  8 commits, tous servis en production (vérifié par `curl -sL`) :
+  `bd5fdab` journal compacté (35 681 → < 400 lignes, archive intégrale) ·
+  `9ce4c55` cannibalisation (article déléguer-ou-non fusionné dans
+  `/gestion-locative` + 301 ; H2 coût retiré de `/agence-immobiliere-villeurbanne` ;
+  `cout-gestion-locative` → angle barème ; `/acheter` ↔ calendrier séparés) ·
+  `ccd2d0a` titles ≤ 60 car. + H1 avec requête (`/gestion-locative`,
+  `/faire-gerer`, `/acheter`, `/contact`, `/equipe` title, `/recrutement` H1 ;
+  prop `subtitle` sur `PageHero`/`SeoLanding`) · `07331a5` Discord retiré ·
+  `31a0a35` + `faf850d` perf accueil (affiche WebP, vidéo au 1er geste, Lenis
+  différé, séquence estimation chargée à l'approche, formulaire de contact en
+  import dynamique, pas de prefetch sur les 4 boutons du hero) · `218a6de`
+  IndexNow + emplacement `msvalidate.01` · `d6b4a30` `/vendre-meyzieu` (DVF 2025
+  recalculé, `lib/est-lyonnais.ts`, contrôle Villeurbanne identique).
+  IndexNow pingé (14 URL, réponse 202). **Non fait (règle des 90 jours)** : H1 de
+  `/vendre` et `/estimation`, titles Charpennes / Gratte-Ciel (dates en backlog n°7).
+  ⛔ **Ne pas refaire, ne pas défaire.** Contrôle d'usage au prochain run :
+  `/blog/gestion-locative-villeurbanne-deleguer-ou-non` → 301 ; `/vendre-meyzieu`
+  200 avec `"@type":"Question"` = 5 = `<summary` ; `discord.gg` = 0 sur `/`.
 - **2026-12-07 (run principal, `2729688`)** — NON-CONTENU. `/recrutement` reçoit son
   `BreadcrumbList` (seule route sur 21 sans) et sa ligne `llms.txt` ; 2 liens
   contextuels vers `/equipe` depuis `estimation-en-ligne-ou-agence` et
@@ -154,7 +185,15 @@ Antérieur au 23/11 : `docs/seo-journal-archive.md`.
   `/agence-immobiliere-villeurbanne` ; « estimation en ligne gratuite » →
   `/estimation` ; « estimation Villeurbanne » → `/estimation-immobiliere-villeurbanne` ;
   la home porte la marque et les services.
-- 07/12/2026 (session Yanis) : voir l'entrée du jour — complète cette liste.
+- 07/12/2026 (session Yanis) — cannibalisation :
+  « gestion locative Villeurbanne » / déléguer ou gérer seul → `/gestion-locative`
+  (l'article `gestion-locative-villeurbanne-deleguer-ou-non` y est fusionné, 301) ;
+  « tarif / coût gestion locative Villeurbanne » + « syndic » → `/faire-gerer` ;
+  « barème gestion locative » (négociable, affichage obligatoire) →
+  `/blog/cout-gestion-locative` ; « acheter appartement Villeurbanne » + budget →
+  `/acheter` ; calendrier d'un achat → `/blog/achat-immobilier-lyon-checklist` ;
+  « vendre Meyzieu » / prix Meyzieu → `/vendre-meyzieu`. `/contact` et `/equipe`
+  ne visent plus « agence immobilière Villeurbanne ». Ne pas rouvrir.
 
 ---
 
