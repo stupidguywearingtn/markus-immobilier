@@ -415,7 +415,7 @@ export default function HonorairesPage() {
                 ne couvrent pas — et le texte qui impose cet affichage sont
                 détaillés dans{" "}
                 <Link href="/blog/cout-gestion-locative" className={A}>
-                  ce que coûte vraiment une gestion locative
+                  ce qu&apos;un barème de gestion locative doit afficher
                 </Link>
                 .
               </p>

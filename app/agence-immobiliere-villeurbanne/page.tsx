@@ -227,40 +227,32 @@ export default function AgenceVilleurbannePage() {
           },
           {
             eyebrow: "Location & gestion",
-            h2: "Combien coûte la gestion locative à Villeurbanne ?",
+            // H2 « Combien coûte la gestion locative à Villeurbanne ? » retiré
+            // le 2026-12-07 : même question que /faire-gerer (page des tarifs,
+            // canonique pour le coût) — cannibalisation. Ici : simple aiguillage.
+            h2: "L'agence gère-t-elle aussi les biens en location ?",
             body: (
               <>
                 <p className="mb-3">
-                  La gestion courante est facturée <strong>6 % TTC</strong> des
-                  encaissements mensuels par lot, avec un minimum de 25 €. La
-                  garantie loyers impayés est optionnelle, à{" "}
-                  <strong>2,5 % du loyer</strong>. La mise en location est
-                  facturée à part : <strong>9 % du loyer annuel hors charges</strong>{" "}
-                  côté propriétaire, et de 8 à 12 €/m² côté locataire selon la
-                  zone, plus 3 €/m² par état des lieux.
-                </p>
-                <p>
-                  Ce sont les tarifs du{" "}
+                  Oui : mise en location, gestion courante et syndic de
+                  copropriété se traitent dans la même agence, rue Édouard
+                  Vaillant. La gestion courante est facturée{" "}
+                  <strong>6 % TTC</strong> des encaissements, selon le{" "}
                   <Link href="/honoraires" className={A}>
                     barème public
                   </Link>
-                  , identiques pour tous les mandants. Aucun barème national ne
-                  fixe le taux de gestion : ce qui est réglementé, c&apos;est son
-                  affichage, et le prix affiché par une agence est un{" "}
-                  <strong>maximum</strong> que le texte invite à négocier à la
-                  baisse. Le détail de cette obligation est dans notre analyse
-                  du{" "}
-                  <Link href="/blog/cout-gestion-locative" className={A}>
-                    coût réel d&apos;une gestion locative
-                  </Link>
-                  . Le détail de ce que
-                  couvre la gestion est sur la page{" "}
-                  <Link href="/gestion-locative" className={A}>
-                    gestion locative
-                  </Link>
-                  , et le dossier se lance depuis{" "}
+                  , identique pour tous les mandants.
+                </p>
+                <p>
+                  Le coût traduit en euros sur un appartement villeurbannais,
+                  options comprises, est sur{" "}
                   <Link href="/faire-gerer" className={A}>
-                    faire gérer mon bien
+                    nos tarifs de gestion locative et de syndic
+                  </Link>
+                  . La question « déléguer ou gérer seul ? », fiscalité et
+                  risques compris, est traitée sur la page{" "}
+                  <Link href="/gestion-locative" className={A}>
+                    gestion locative à Villeurbanne
                   </Link>
                   .
                 </p>

@@ -218,6 +218,10 @@ const FAQ: FaqItem[] = [
     q: "Un propriétaire bailleur en copropriété doit-il souscrire une assurance ?",
     a: "Oui. L'article 9-1 de la loi du 10 juillet 1965 impose à chaque copropriétaire, occupant ou bailleur, d'être assuré au minimum contre les risques de responsabilité civile. C'est l'assurance dite « propriétaire non occupant » (PNO), distincte de l'assurance habitation du locataire et de l'assurance de l'immeuble souscrite par le syndic. Elle est déductible des revenus fonciers au régime réel.",
   },
+  {
+    q: "Qui s'occupe de l'état des lieux de sortie et de la restitution du dépôt de garantie ?",
+    a: "En gestion déléguée, l'agence réalise l'état des lieux de sortie, le compare à celui d'entrée, chiffre les éventuelles retenues et restitue le dépôt de garantie dans le délai légal — un mois si l'état des lieux de sortie est conforme à celui d'entrée, deux mois sinon. Le retard de restitution est sanctionné par une majoration de 10 % du loyer mensuel hors charges par mois de retard entamé (article 22 de la loi du 6 juillet 1989).",
+  },
 ];
 
 export default function GestionLocativePage() {
@@ -777,6 +781,65 @@ export default function GestionLocativePage() {
             ),
           },
           {
+            // Section reprise de l'article « gestion-locative-villeurbanne-
+            // deleguer-ou-non », fusionné ici le 2026-12-07 (cannibalisation :
+            // même intention « déléguer ou gérer seul », 301 dans next.config).
+            eyebrow: "Le mandat",
+            h2: "Que fait l'agence à votre place, et qu'est-ce qui reste au propriétaire ?",
+            body: (
+              <>
+                <p>
+                  <strong>
+                    Un mandat de gestion locative couvre six familles de
+                    tâches, du choix du locataire à la quittance mensuelle.
+                  </strong>{" "}
+                  Trois décisions restent au propriétaire quoi qu&apos;il
+                  arrive : les travaux, les votes en assemblée générale de
+                  copropriété et la déclaration fiscale.
+                </p>
+              </>
+            ),
+            bullets: [
+              "Recherche et sélection du locataire : diffusion, visites, constitution des dossiers et vérification des pièces justificatives.",
+              "Rédaction du bail et de ses annexes (diagnostics, règlement de copropriété, notice d'information).",
+              "États des lieux d'entrée et de sortie, et comparaison des deux.",
+              "Encaissement des loyers, quittances, décompte annuel des charges, révision du loyer selon l'indice de référence.",
+              "Impayés et sinistres : relances, mise en œuvre de la garantie si elle a été souscrite, déclaration et suivi du sinistre.",
+              "Obligations légales du bailleur : renouvellement des diagnostics, décence du logement, calendrier énergétique du DPE.",
+            ],
+          },
+          {
+            eyebrow: "Le partage",
+            h2: "Qui choisit le locataire, l'agence ou le propriétaire ?",
+            body: (
+              <>
+                <p>
+                  <strong>Le choix final appartient au propriétaire.</strong>{" "}
+                  L&apos;agence diffuse l&apos;annonce, fait visiter, réunit
+                  les dossiers et vérifie les pièces, dans la limite de la liste
+                  fixée par décret qui interdit de réclamer autre chose, puis
+                  présente les candidatures recevables. Un refus ne peut jamais
+                  reposer sur un critère discriminatoire : la sélection se fonde
+                  sur des éléments vérifiables, essentiellement la stabilité et
+                  le niveau des ressources.
+                </p>
+                <p>
+                  Le reste ne se délègue pas non plus. <strong>Les travaux</strong>{" "}
+                  : l&apos;agence obtient les devis, suit le chantier et le
+                  réceptionne, mais c&apos;est vous qui décidez de les engager.{" "}
+                  <strong>Les votes en assemblée générale</strong> : la voix
+                  appartient au propriétaire du lot, pas au gestionnaire, et
+                  c&apos;est notamment là que se vote le contrat de syndic, que
+                  le mandat de gestion ne couvre pas.{" "}
+                  <strong>La déclaration fiscale</strong> : les revenus fonciers
+                  se déclarent à votre nom. L&apos;assurance propriétaire non
+                  occupant, obligatoire en copropriété, reste elle aussi
+                  souscrite par vous.
+                </p>
+              </>
+            ),
+          },
+          {
             eyebrow: "À la carte",
             h2: "Peut-on déléguer une partie seulement de la gestion ?",
             body: (
@@ -793,15 +856,8 @@ export default function GestionLocativePage() {
                 <Link href="/honoraires" className={A}>
                   barème public
                 </Link>
-                . Pour savoir ce que couvre exactement chacune des deux, tâche
-                par tâche, voir{" "}
-                <Link
-                  href="/blog/gestion-locative-villeurbanne-deleguer-ou-non"
-                  className={A}
-                >
-                  ce que fait une agence quand vous lui confiez la gestion
-                </Link>
-                . Et si le projet n&apos;est plus de louer mais de vendre, un
+. Ce que couvre la gestion courante, tâche par tâche, est
+                détaillé juste au-dessus. Et si le projet n&apos;est plus de louer mais de vendre, un
                 logement occupé ne se vend pas au calendrier d&apos;un logement
                 vide : congé pour vendre reçu six mois avant l&apos;échéance du
                 bail, offre de vente à faire au locataire, déclaration

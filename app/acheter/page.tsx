@@ -176,10 +176,6 @@ const FAQ: FaqItem[] = [
     a: `Rarement, et l'écart a été mesuré : les prix au m² publiés en ligne pour Villeurbanne dépassent de ${fmtPourcent(ECART_MIN)} à ${fmtPourcent(ECART_MAX)} les médianes des ventes réellement signées dans les mêmes contours de quartier. Sur la commune entière, un site spécialisé annonçait ${fmtM2(AFFICHE_COMMUNE)} quand les ${COMMUNE.n.toLocaleString("fr-FR")} ventes d'appartements enregistrées en ${DVF_ANNEE} donnent ${fmtM2(COMMUNE.median)}. Un prix affiché indique ce qu'un vendeur espère, donc le point de départ d'une négociation, pas son point d'arrivée.`,
   },
   {
-    q: "Combien de temps s'écoule entre l'offre acceptée et la remise des clés ?",
-    a: "Comptez généralement deux à trois mois entre la signature du compromis et celle de l'acte authentique : c'est le temps des vérifications du notaire, des purges de droits de préemption et de l'obtention du prêt. L'acheteur non professionnel dispose en outre d'un délai de rétractation de dix jours calendaires, qui ne court pas depuis la signature mais depuis le lendemain de la première présentation de la lettre recommandée lui notifiant le compromis, ou de sa remise en main propre ; le vendeur, lui, n'en bénéficie pas. Les clés sont remises à l'acte authentique, pas au compromis.",
-  },
-  {
     q: "L'acheteur paie-t-il des honoraires d'agence chez Markus Immobilier ?",
     a: "Non. Notre barème met les honoraires de transaction à la charge du vendeur : le prix affiché sur nos annonces est celui que règle l'acheteur, sans honoraires à y ajouter. Les frais d'acquisition, eux, restent dus en plus du prix — ce sont deux choses distinctes, et la seconde ne nous revient pas : elle va pour l'essentiel à la Métropole de Lyon, à la commune et à l'État.",
   },
@@ -473,7 +469,11 @@ export default function AcheterPage() {
           },
           {
             eyebrow: "Le calendrier",
-            h2: "Combien de temps entre l'offre acceptée et la remise des clés ?",
+            // H2 « Combien de temps entre l'offre acceptée et la remise des
+            // clés ? » renommé le 2026-12-07 : c'est le H2 n°1 de l'article
+            // « achat-immobilier-lyon-checklist », propriétaire du calendrier
+            // (cannibalisation). Ici, l'angle reste celui de l'acheteur protégé.
+            h2: "Quelles protections a l'acheteur entre le compromis et l'acte ?",
             body: (
               <>
                 <p>
@@ -518,6 +518,14 @@ export default function AcheterPage() {
                     questions à poser en visite
                   </Link>{" "}
                   pèsent plus lourd que le prix affiché.
+                </p>
+                <p>
+                  Le calendrier complet, délai par délai et de l&apos;offre aux
+                  clés, est détaillé dans{" "}
+                  <Link href="/blog/achat-immobilier-lyon-checklist" className={A}>
+                    le calendrier d&apos;un achat immobilier à Villeurbanne
+                  </Link>
+                  .
                 </p>
               </>
             ),

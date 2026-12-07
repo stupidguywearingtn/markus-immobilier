@@ -38,6 +38,26 @@ const nextConfig: NextConfig = {
    * `immutable` et rendrait un changement de vidéo invisible pour les
    * visiteurs déjà venus.
    */
+  /**
+   * Redirections permanentes (301/308). Règle : une URL publiée ne casse
+   * jamais — toute fusion ou suppression de page passe par ici.
+   *
+   * 2026-12-07 — cannibalisation « déléguer ou gérer seul sa gestion
+   * locative » : l'article de blog visait la même intention que la page
+   * /gestion-locative (son slug contenait même « gestion-locative-villeurbanne »).
+   * Contenu propre fusionné dans /gestion-locative (sections « Le mandat » et
+   * « Le partage » + 1 question de FAQ), article retiré de lib/blog.ts.
+   */
+  async redirects() {
+    return [
+      {
+        source: "/blog/gestion-locative-villeurbanne-deleguer-ou-non",
+        destination: "/gestion-locative",
+        statusCode: 301,
+      },
+    ];
+  },
+
   async headers() {
     const oneWeek = "public, max-age=604800, stale-while-revalidate=86400";
     return [

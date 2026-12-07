@@ -448,18 +448,11 @@ export default function FaireGererPage() {
                     bail et faire l&apos;état des lieux relèvent d&apos;une
                     facturation distincte, due une seule fois à chaque
                     changement de locataire. Le détail des prestations de gestion
-                    au quotidien est décrit sur la page{" "}
+                    au quotidien — les six familles que le mandat couvre, les
+                    trois décisions qui restent au propriétaire — est décrit sur
+                    la page{" "}
                     <Link href="/gestion-locative" className={A}>
                       gestion locative
-                    </Link>
-                    , et le partage des tâches — les six familles que le mandat
-                    couvre, les trois décisions qui restent au propriétaire —
-                    dans{" "}
-                    <Link
-                      href="/blog/gestion-locative-villeurbanne-deleguer-ou-non"
-                      className={A}
-                    >
-                      ce que fait une agence de gestion, concrètement
                     </Link>
                     .
                   </p>

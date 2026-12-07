@@ -140,13 +140,12 @@
  * 15 avril 2025, téléchargée le 07/10/2026) — ne jamais la rafraîchir de
  * mémoire.
  *
- * Trois articles citent par ailleurs le BARÈME d'honoraires de
+ * Deux articles citent par ailleurs le BARÈME d'honoraires de
  * app/honoraires/page.tsx (gestion 6 %, GLI 2,5 %, frais fixes 20 €/45 €,
- * transaction 9 000 € / 6 % / 5 %) : « cout-gestion-locative »,
- * « gestion-locative-villeurbanne-deleguer-ou-non » et « vendre-sans-agence ».
- * Depuis le 01/10/2026, « gestion-locative-villeurbanne-deleguer-ou-non » cite
- * en plus la MISE EN LOCATION côté propriétaire (9 % du loyer annuel HC,
- * constante LOCATION_PROPRIETAIRE de app/honoraires/page.tsx).
+ * transaction 9 000 € / 6 % / 5 %) : « cout-gestion-locative » et
+ * « vendre-sans-agence ». (« gestion-locative-villeurbanne-deleguer-ou-non »,
+ * qui citait aussi la mise en location à 9 %, a été fusionné dans
+ * /gestion-locative le 2026-12-07 et redirigé en 301 : cannibalisation.)
  * Si le client change son barème, ces textes doivent bouger avec lui.
  *
  * Depuis le 12/10/2026, « diagnostics-obligatoires-vente » est passé de 217 à
@@ -1390,58 +1389,6 @@ export const ARTICLES: Article[] = [
     ],
   },
   {
-    slug: "gestion-locative-villeurbanne-deleguer-ou-non",
-    title: "Que fait une agence de gestion locative, concrètement ?",
-    metaDescription:
-      "Un mandat de gestion couvre la recherche du locataire, le bail, les états des lieux, l'encaissement des loyers, les impayés et les sinistres. Ce qui reste au propriétaire, et ce qui est facturé à part.",
-    h1: "Que fait une agence quand vous lui confiez la gestion locative ?",
-    excerpt:
-      "Un mandat de gestion couvre six familles de tâches : trouver le locataire, rédiger le bail, les états des lieux, encaisser les loyers, traiter impayés et sinistres, suivre les obligations légales. Trois choses restent au propriétaire.",
-    date: "2026-05-19",
-    updated: "2026-12-04",
-    internalHref: "/gestion-locative",
-    internalLabel: "Déléguer ou gérer seul : le calcul chiffré",
-    blocks: [
-      { type: "p", text: "**Un mandat de gestion locative couvre six familles de tâches : trouver et sélectionner le locataire, rédiger le bail, établir les états des lieux, encaisser les loyers et émettre les quittances, traiter les impayés et les sinistres, suivre les obligations légales du bailleur.** Trois décisions restent au propriétaire, quoi qu'il arrive : les travaux, les votes en assemblée de copropriété et la déclaration fiscale des revenus fonciers. Cet article décrit le partage des tâches ; si votre question est plutôt **faut-il déléguer ou gérer seul**, l'arbitrage chiffré au loyer médian villeurbannais est sur [déléguer ou gérer seul : le calcul](/gestion-locative)." },
-      { type: "h2", text: "Que fait l'agence à votre place, précisément ?" },
-      { type: "p", text: "Elle prend en charge la vie courante du logement loué, du candidat locataire à la quittance mensuelle. Concrètement, six blocs de tâches :" },
-      { type: "ul", items: [
-        "**Recherche et sélection du locataire** : diffusion, visites, constitution des dossiers et vérification des pièces justificatives.",
-        "**Rédaction du bail** et de ses annexes (diagnostics, règlement de copropriété, notice d'information).",
-        "**États des lieux** d'entrée et de sortie, et comparaison des deux.",
-        "**Encaissement des loyers**, quittances, décompte annuel des charges, révision du loyer selon l'indice de référence.",
-        "**Impayés et sinistres** : relances, mise en œuvre de la garantie si elle a été souscrite, déclaration et suivi du sinistre.",
-        "**Obligations légales du bailleur** : renouvellement des diagnostics, décence du logement, calendrier énergétique du DPE.",
-      ] },
-      { type: "h2", text: "Qu'est-ce qui reste au propriétaire, même en gestion déléguée ?" },
-      { type: "p", text: "Trois choses, et elles ne se délèguent pas. **Les travaux** : l'agence obtient les devis, suit le chantier et le réceptionne, mais c'est vous qui décidez de les engager. **Les votes en assemblée générale de copropriété** : la voix appartient au propriétaire du lot, pas au gestionnaire. **La déclaration fiscale** : les revenus fonciers se déclarent à votre nom, l'agence ne fournit qu'un état comptable et, en option, un document d'aide." },
-      { type: "p", text: "À cela s'ajoute l'assurance propriétaire non occupant, obligatoire en copropriété : elle reste souscrite par vous, à votre nom." },
-      { type: "p", text: "📌 **Ce vote en assemblée générale porte notamment sur un contrat que votre mandat de gestion ne couvre pas : celui du syndic.** Les deux n'ont ni le même signataire ni le même objet — le mandat de gestion est signé par le propriétaire pour son lot loué, le contrat de syndic est voté par le syndicat des copropriétaires et porte sur les parties communes de l'immeuble. [Ce que recouvre chacun des deux, et pourquoi le syndic n'a pas de tarif public](/faire-gerer)." },
-      { type: "h2", text: "Qui choisit le locataire, l'agence ou le propriétaire ?" },
-      { type: "p", text: "**Le choix final appartient au propriétaire.** L'agence diffuse l'annonce, fait visiter, réunit les dossiers et vérifie les pièces — dans la limite de la liste fixée par décret, qui interdit de réclamer autre chose — puis vous présente les candidatures recevables. Un refus ne peut en aucun cas reposer sur un critère discriminatoire : c'est la raison pour laquelle le tri se fait sur des éléments vérifiables, essentiellement la stabilité et le niveau des ressources." },
-      { type: "h2", text: "La mise en location est-elle comprise dans les honoraires de gestion ?" },
-      { type: "p", text: "**Non : ce sont deux prestations distinctes, facturées séparément.** La mise en location — trouver le locataire et signer le bail — est facturée une fois, à l'entrée : chez Markus Immobilier, **9 % du loyer annuel hors charges** côté propriétaire. La gestion courante, elle, est un pourcentage mensuel des encaissements : **6 % du total des encaissements par lot**, minimum 25 €, auxquels s'ajoutent 20 € par an de frais et débours et 45 € par lot et par an si vous souhaitez recevoir les courriers par voie postale. [Le barème complet est public, ligne par ligne](/honoraires), y compris les interventions occasionnelles." },
-      { type: "p", text: "La garantie loyers impayés est une option distincte, à **2,5 %**. Pour le détail de ce que le pourcentage couvre et de ce qui se facture à l'unité, voir [combien coûte vraiment une gestion locative](/blog/cout-gestion-locative)." },
-      { type: "h2", text: "Alors, faut-il déléguer ou gérer soi-même ?" },
-      { type: "p", text: "**Cette question ne se tranche pas sur le taux, mais sur la vacance et le risque d'impayé** : au loyer médian villeurbannais, une année de gestion déléguée coûte moins qu'un seul mois de logement vide. Le calcul complet — coût net après impôt selon votre régime fiscal, ce que le bailleur qui gère seul doit faire et ce qu'il risque en euros — est développé sur [déléguer sa gestion locative ou gérer seul : le calcul à Villeurbanne](/gestion-locative). C'est cette page qui porte la comparaison ; celle-ci se limite au contenu du mandat." },
-      { type: "p", text: "Un dernier poste décide de la vacance, et il ne figure dans aucun mandat : la vitesse à laquelle le logement se libère. À Villeurbanne, commune classée en zone tendue, **le locataire d'un logement vide peut partir avec un mois de préavis** au lieu de trois — à condition de le mentionner dans son congé. Les délais, les mentions obligatoires et les règles du dépôt de garantie sont réunis sur [préavis et dépôt de garantie en zone tendue](/blog/preavis-depot-garantie-location-villeurbanne)." },
-    ],
-    faq: [
-      {
-        q: "Peut-on confier la mise en location à une agence sans lui confier la gestion ?",
-        a: "Oui. Ce sont deux mandats différents : la mise en location est facturée une fois, à l'entrée du locataire (9 % du loyer annuel hors charges côté propriétaire dans notre barème), et vous pouvez en rester là et gérer ensuite le bien vous-même. La gestion courante, facturée 6 % des encaissements mensuels par lot (minimum 25 €), est une prestation continue qui se souscrit à part.",
-      },
-      {
-        q: "Le propriétaire choisit-il lui-même le locataire ?",
-        a: "Oui, la décision finale lui revient. L'agence réunit les candidatures, vérifie les pièces justificatives dans la limite de la liste fixée par décret, puis présente les dossiers recevables. Le refus d'un candidat ne peut pas reposer sur un critère discriminatoire : la sélection se fonde sur des éléments vérifiables, essentiellement la stabilité et le niveau des ressources.",
-      },
-      {
-        q: "Qui s'occupe de l'état des lieux de sortie et de la restitution du dépôt de garantie ?",
-        a: "L'agence réalise l'état des lieux de sortie, le compare à celui d'entrée, chiffre les éventuelles retenues et restitue le dépôt de garantie dans le délai légal — un mois si l'état des lieux de sortie est conforme à celui d'entrée, deux mois sinon. Le retard de restitution est sanctionné par une majoration de 10 % du loyer mensuel hors charges par mois de retard entamé (article 22 de la loi du 6 juillet 1989).",
-      },
-    ],
-  },
-  {
     slug: "investir-locatif-lyon",
     title:
       "Investir en locatif à Villeurbanne : le prix affiché n'est pas le prix signé",
@@ -2009,10 +1956,10 @@ export const ARTICLES: Article[] = [
   },
   {
     slug: "achat-immobilier-lyon-checklist",
-    title: "Acheter à Villeurbanne : le calendrier et le budget réels, étape par étape",
+    title: "Calendrier d'un achat immobilier à Villeurbanne",
     metaDescription:
       "Trois délais ne se négocient pas dans un achat villeurbannais : 10 jours de rétractation, un mois de condition de prêt, deux mois de préemption tenue par la Métropole. Le calendrier et les frais à provisionner, quartier par quartier.",
-    h1: "Acheter à Villeurbanne : le calendrier et le budget réels d'un achat, étape par étape",
+    h1: "Calendrier d'un achat immobilier à Villeurbanne, de l'offre aux clés",
     excerpt:
       "De l'offre acceptée aux clés, comptez le plus souvent deux à trois mois — et trois délais, eux, ne se raccourcissent pas : les 10 jours de rétractation, le mois minimum de la condition suspensive de prêt, et les deux mois du droit de préemption urbain, qui à Villeurbanne est tenu par la Métropole de Lyon et non par la Ville. Avec les frais à provisionner en plus du prix, calculés quartier par quartier.",
     date: "2026-06-23",
@@ -2053,6 +2000,7 @@ export const ARTICLES: Article[] = [
 
       { type: "h2", text: "Combien faut-il provisionner en plus du prix, quartier par quartier ?" },
       { type: "p", text: "**Entre 7,49 % et 7,72 % du prix aux niveaux villeurbannais pour les deux postes qui se calculent à l'euro près, taxes et émoluments du notaire — soit 14 712 € sur le prix médian d'un appartement villeurbannais de 2025, 195 000 €.** Ces sommes ne sont pas finançables par le prêt dans la plupart des montages : elles se provisionnent en plus de l'apport." },
+      { type: "p", text: "Ce tableau ne couvre que les frais d'acquisition. Le budget complet d'un achat — prix signé plutôt qu'affiché, frais, et ce que la banque ne finance pas — est posé sur [acheter un appartement à Villeurbanne](/acheter)." },
       { type: "p", text: "Ce cadrage est villeurbannais. Un acheteur qui cherche dans Lyon même part d'un autre budget, et il se lit mieux par typologie qu'au mètre carré : en 2025, le T2 médian lyonnais s'est signé 215 520 € et le T3 médian 300 000 €, ce dernier allant de 239 000 € dans le 8e à 416 000 € dans le 6e. [Le budget à prévoir par arrondissement de Lyon](/estimation-immobiliere-lyon) reprend ces repères typologie par typologie." },
       { type: "p", text: "La part fiscale est plus lourde à Villeurbanne qu'ailleurs, parce que la Métropole de Lyon a voté le demi-point de majoration ouvert par la loi de finances pour 2025 : le droit de mutation y est de **5,00 %**, contre 4,50 % pour un primo-accédant. Taxe communale et prélèvement de l'État compris, la part fiscale atteint **6,32 % du prix** pour un acheteur ordinaire et **5,81 %** pour un primo-accédant." },
       {
@@ -3281,7 +3229,7 @@ export const ARTICLES: Article[] = [
 
       { type: "h2", text: "Et le préavis du propriétaire qui veut reprendre son logement ?" },
       { type: "p", text: "**La réduction de la zone tendue ne bénéficie qu'au locataire.** Le propriétaire d'un logement vide doit, lui, faire en sorte que le locataire **reçoive la lettre de congé au moins 6 mois avant la date d'échéance du bail**. Si la lettre parvient en retard au locataire, le congé n'est pas valable — le préavis du bailleur ne se rattrape donc pas, il se planifie." },
-      { type: "p", text: "Pour un bailleur, ces deux délais asymétriques — six mois pour reprendre, un mois pour se voir rendre les clés — sont précisément ce qui rend la vacance locative coûteuse à Villeurbanne. L'arbitrage chiffré entre gérer soi-même et déléguer, vacance et impayés compris, est fait sur [faut-il déléguer sa gestion locative](/blog/gestion-locative-villeurbanne-deleguer-ou-non), et le détail de nos prestations sur [faire gérer son bien](/faire-gerer)." },
+      { type: "p", text: "Pour un bailleur, ces deux délais asymétriques — six mois pour reprendre, un mois pour se voir rendre les clés — sont précisément ce qui rend la vacance locative coûteuse à Villeurbanne. L'arbitrage chiffré entre gérer soi-même et déléguer, vacance et impayés compris, est fait sur [gestion locative à Villeurbanne : déléguer ou gérer seul](/gestion-locative), et le détail de nos prestations sur [faire gérer son bien](/faire-gerer)." },
 
       { type: "h2", text: "Les sources, avec leur date de vérification" },
       { type: "p", text: "Toutes les règles de cette page proviennent de fiches officielles, consultées et relevées le **28 octobre 2026** :" },
@@ -3346,16 +3294,16 @@ export const ARTICLES: Article[] = [
   },
   {
     slug: "cout-gestion-locative",
-    title: "Gestion locative : combien ça coûte vraiment ?",
+    title: "Barème de gestion locative : ce que l'agence doit afficher",
     metaDescription:
       "Le taux de gestion locative est libre, mais son affichage est obligatoire — et c'est un prix maximum, négociable à la baisse depuis le 1er avril 2022. Ce que couvre le pourcentage, les frais fixes, la GLI et la déductibilité.",
-    h1: "Gestion locative : combien ça coûte vraiment ?",
+    h1: "Barème de gestion locative : ce que l'agence doit afficher, et ce qui se négocie",
     excerpt:
       "Aucun barème national ne fixe le taux de gestion locative : il est libre. Ce qui est encadré, c'est son affichage — et depuis le 1er avril 2022 le prix affiché est un maximum, que le texte invite à négocier à la baisse. Chez Markus Immobilier : 6 % des encaissements, minimum 25 € par lot, plus 20 €/an de débours et 2,5 % de GLI en option.",
     date: "2026-02-19",
     updated: "2026-11-29",
-    internalHref: "/gestion-locative",
-    internalLabel: "Découvrir notre gestion locative",
+    internalHref: "/faire-gerer",
+    internalLabel: "Nos tarifs de gestion locative à Villeurbanne",
     blocks: [
       { type: "p", text: "**Les honoraires de gestion locative ne sont fixés par aucun barème national : ils sont libres.** Ce que la réglementation encadre, ce n'est pas leur montant mais leur publication — tout professionnel doit afficher le prix maximum de ses prestations de gestion immobilière, toutes taxes comprises, à l'entrée de son agence, en vitrine et en ligne. Chez Markus Immobilier, la gestion courante est facturée **6 % du total des encaissements mensuels par lot** (minimum 25 €) : [notre barème de gestion locative](/honoraires) est public, ligne par ligne. Leur déductibilité, en revanche, ne dépend pas de l'agence mais de votre régime d'imposition : elle n'existe qu'au régime réel, et pas au micro-foncier, où un abattement forfaitaire est censé tout couvrir — [l'arbitrage est chiffré ailleurs](/gestion-locative)." },
 
@@ -3378,7 +3326,7 @@ export const ARTICLES: Article[] = [
       { type: "h2", text: "Quelles options s'ajoutent au taux de gestion locative ?" },
       { type: "p", text: "**Deux familles de prestations se facturent en dehors du taux : la garantie loyers impayés, et les interventions ponctuelles.** Aucune n'est obligatoire, et c'est là que deux barèmes de même taux se séparent vraiment." },
       { type: "p", text: "La **garantie loyers impayés (GLI)** peut s'ajouter pour sécuriser vos revenus en cas de défaut du locataire : elle est facturée **2,5 %** chez Markus Immobilier. Les interventions ponctuelles (aide à la déclaration des revenus fonciers, envoi d'un congé en recommandé, clôture de gestion, suivi de travaux) sont tarifées à part, à l'unité." },
-      { type: "h2", text: "Déléguer sa gestion locative, est-ce rentable ?" },
+      { type: "h2", text: "Le taux de gestion est-il le bon critère pour choisir une agence ?" },
       { type: "p", text: "**Le taux n'est pas le bon critère : le coût d'une gestion se compare au temps et au risque qu'elle évite, pas à zéro.** Sur un appartement villeurbannais de 62 m² loué au loyer médian communal, une année de gestion déléguée coûte **672 €** quand **un seul mois de vacance locative coûte 905 €**, soit 1,3 année de gestion : l'arbitrage se joue sur la vacance et les impayés, pas sur le taux. Le calcul complet est sur [notre page gestion locative](/gestion-locative)." },
       { type: "p", text: "Cet article donne le cadre de l'affichage des honoraires et nos deux frais fixes. Si votre question est **combien ça coûte en euros sur votre bien**, le calcul complet est fait sur un appartement villeurbannais réel — 62 m² loué au loyer médian communal, coût d'une année de gestion, seuil d'application du minimum, comparaison de deux taux HT et TTC — sur [ce que coûte la gestion locative à Villeurbanne](/faire-gerer)." },
       { type: "p", text: "Deux règles de fin de bail pèsent davantage sur le rendement que le taux de gestion, et elles sont souvent découvertes trop tard : à Villeurbanne, **le préavis du locataire d'un logement vide est de un mois** et non de trois, et le **dépôt de garantie est plafonné à un mois de loyer hors charges**, avec une pénalité de 10 % du loyer par mois entamé en cas de restitution tardive. Le détail, sourcé, est sur [préavis et dépôt de garantie en zone tendue](/blog/preavis-depot-garantie-location-villeurbanne)." },
@@ -3871,7 +3819,7 @@ export const ARTICLES: Article[] = [
       },
       { type: "p", text: "**Le point que la hausse de CSG change, et que presque aucune page n'intègre encore :** calculé avec le même taux de prélèvements sociaux des deux côtés, l'avantage du meublé serait de 1 025 € à 30 % de tranche au lieu de 949 €. Les 1,4 point de CSG supplémentaires absorbent donc de **6 % à 12 %** de l'écart selon la tranche — davantage, proportionnellement, pour les tranches basses." },
       { type: "p", text: "Trois limites, à lire avant de conclure. **Premièrement, ce calcul est fait à loyer égal** : un meublé se loue en général plus cher qu'un logement vide, mais nous ne publions aucun écart meublé/vide villeurbannais, faute de donnée locale sourcée — le loyer de 14,6 €/m² est un loyer médian communal, pas un loyer de meublé. **Deuxièmement, le meublé est une activité commerciale** : il ouvre la cotisation foncière des entreprises, qu'un bailleur en location nue ne paie pas, et impose une immatriculation ; ces coûts se retranchent des montants ci-dessus. **Troisièmement, les seuils ne sont pas comparables** : le micro-foncier s'arrête à 15 000 € de revenus bruts fonciers pour l'ensemble du foyer, le micro-BIC à 83 600 €. Le calcul ne tient pas compte de la CSG déductible (6,8 %), qui vient réduire le revenu imposable de l'année suivante." },
-      { type: "p", text: "Si votre question porte sur le coût de la délégation plutôt que sur le régime fiscal, l'arbitrage chiffré entre gérer soi-même et déléguer est fait sur [notre page gestion locative](/gestion-locative), et le détail de ce que couvre un taux de gestion sur [combien coûte vraiment une gestion locative](/blog/cout-gestion-locative)." },
+      { type: "p", text: "Si votre question porte sur le coût de la délégation plutôt que sur le régime fiscal, l'arbitrage chiffré entre gérer soi-même et déléguer est fait sur [notre page gestion locative](/gestion-locative), et le détail de ce que couvre un taux de gestion sur [ce que doit contenir un barème de gestion locative](/blog/cout-gestion-locative)." },
 
       { type: "h2", text: "Faut-il déclarer son meublé à la mairie de Villeurbanne ?" },
       { type: "p", text: "**À Villeurbanne, il n'y a aucune demande de changement d'usage à déposer pour louer un meublé de tourisme — mais la déclaration en mairie, elle, est obligatoire** dès lors que le logement est une résidence secondaire, ou qu'une résidence principale est louée plus de 120 jours par an. La ville n'a pas délibéré pour mettre en place une télédéclaration : une déclaration simple suffit." },
