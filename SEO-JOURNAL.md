@@ -9320,6 +9320,14 @@ Deux enseignements de SERP, utiles pour choisir les prochains chantiers :
 
 ## Chantiers faits
 
+### 2026-12-07 (2e déclenchement, 06h42 UTC) — Aucun changement du client, aucun chantier : le run du jour avait déjà eu lieu (`2729688`)
+
+- **Déclenchement en double** : `HEAD` = `origin/main` = `524093c`, aucun commit tiers depuis. Un chantier par jour → **rien publié**.
+- **Étape 0** : sitemap **58 URL** ; seul `lastmod` ≥ 06/12 = `/blog/mandat-simple-ou-exclusif` (chantier du 06/12). Toutes les URL hors `/annonces/*` et `/blog/*` ont un dossier `app/` → **aucune page de l'éditeur**. `<title>` de la home = `DEFAULT_TITLE`. **Pas d'email.**
+- **Chantier de ce matin servi** : `/recrutement` contient `BreadcrumbList`, `llms.txt` contient `/recrutement`.
+- **Santé production** : `/`, `/agence-immobiliere-villeurbanne`, `/estimation`, `/estimation-immobiliere-villeurbanne`, `/recrutement`, `/equipe`, `/robots.txt`, `/llms.txt` → 200 ; pas de `meta robots` sur la home.
+- **Non fait** : archivage du journal (~35 700 lignes) — pas dans un déclenchement en double ; à faire dans un run principal.
+
 ### 2026-12-07 (lundi, run principal) — `/recrutement` reçoit son `BreadcrumbList` et sa ligne `llms.txt`, `/equipe` ses deux premiers liens du blog (`2729688`)
 
 - **Angle : NON-CONTENU** (alternance 04/12 non-contenu → 06/12 contenu → 07/12 non-contenu). **Veille du lundi faite AVANT de choisir** (étape 5).
