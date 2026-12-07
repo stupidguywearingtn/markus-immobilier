@@ -10,12 +10,19 @@ import { Eyebrow } from "@/components/ui/eyebrow";
 export function PageHero({
   eyebrow,
   title,
+  subtitle,
   lead,
   illustration,
   actions,
 }: {
   eyebrow: string;
   title: ReactNode;
+  /**
+   * Accroche sous le H1 (ajouté le 2026-12-07). Le H1 porte la requête visée
+   * (« Gestion locative à Villeurbanne »), l'ancien slogan devient ce
+   * sous-titre — même place visuelle, sans priver Google du mot-clé.
+   */
+  subtitle?: ReactNode;
   lead?: ReactNode;
   illustration?: ReactNode;
   actions?: ReactNode;
@@ -42,6 +49,14 @@ export function PageHero({
           >
             {title}
           </h1>
+          {subtitle && (
+            <p
+              className="font-bold tracking-[-0.01em] leading-[1.15] mt-3 lg:mt-4 text-blanc/90"
+              style={{ fontSize: "clamp(22px, 2.6vw, 32px)" }}
+            >
+              {subtitle}
+            </p>
+          )}
           {lead && (
             <p
               className="text-white/75 max-w-[560px] mt-5 lg:mt-6 leading-relaxed"

@@ -8,7 +8,7 @@ import { MapPinDrop } from "@/components/illustrations/map-pin-drop";
 import { JsonLd } from "@/components/seo/json-ld";
 
 export const metadata: Metadata = {
-  title: "Contact — Agence immobilière à Villeurbanne",
+  title: "Contact et horaires — 87 rue Édouard Vaillant, Villeurbanne",
   description:
     "Contactez Markus Immobilier : 87 rue Édouard Vaillant, 69100 Villeurbanne. Téléphone 04 78 37 13 67, email, formulaire et plan d'accès.",
   alternates: { canonical: "/contact" },
@@ -37,9 +37,10 @@ export default function ContactPage() {
         eyebrow="Nous écrire"
         title={
           <>
-            Une question ? <span className="grad-light">Parlons-en.</span>
+            Contacter <span className="grad-light">l&apos;agence.</span>
           </>
         }
+        subtitle="Une question ? Parlons-en."
         lead="Une équipe locale, joignable, qui répond vite. Achat, location, gestion, syndic — on est là pour vous orienter."
         illustration={<MapPinDrop size={340} />}
       />

@@ -83,9 +83,11 @@ export default function RecrutementPage() {
       />
       <PageHero
         eyebrow="On recrute"
+        subtitle="Rejoignez Markus Immobilier."
         title={
           <>
-            Rejoignez <span className="grad-light">Markus Immobilier.</span>
+            Devenir agent immobilier{" "}
+            <span className="grad-light">à Villeurbanne.</span>
           </>
         }
         lead={

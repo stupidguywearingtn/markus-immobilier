@@ -102,7 +102,7 @@ const points = (t: number) =>
   })} point`;
 
 export const metadata: Metadata = {
-  title: "Faire gérer votre bien — Syndic & gestion locative à Villeurbanne",
+  title: "Tarifs gestion locative et syndic à Villeurbanne",
   description: `Gestion locative à Villeurbanne : ${pct(
     TAUX_GESTION,
   )} TTC des encaissements, soit ${eur(
@@ -110,7 +110,7 @@ export const metadata: Metadata = {
   )} par an sur un appartement loué au loyer médian de la commune. Syndic de copropriété, étude chiffrée sous 48h ouvrées.`,
   alternates: { canonical: "/faire-gerer" },
   ...shareMeta({
-    title: "Faire gérer votre bien — gestion locative & syndic à Villeurbanne",
+    title: "Tarifs gestion locative et syndic à Villeurbanne",
     description:
       "Ce que coûte réellement la gestion d'un bien locatif à Villeurbanne, barème public à l'appui, et comment est fixée la rémunération d'un syndic de copropriété.",
     path: "/faire-gerer",
@@ -212,7 +212,7 @@ export default function FaireGererPage() {
       <JsonLd
         data={webPageLd({
           path: "/faire-gerer",
-          name: "Faire gérer votre bien — syndic et gestion locative à Villeurbanne",
+          name: "Tarifs gestion locative et syndic à Villeurbanne",
           description:
             "Ce que coûte la gestion d'un bien à Villeurbanne, ce que le mandat couvre et comment fonctionne un syndic.",
           dateModified: lastmodOf("/faire-gerer"),
@@ -252,10 +252,11 @@ export default function FaireGererPage() {
         eyebrow="Gestion & Syndic"
         title={
           <>
-            Confiez la gestion à une{" "}
-            <span className="grad-light">agence locale.</span>
+            Tarifs de gestion locative{" "}
+            <span className="grad-light">et de syndic.</span>
           </>
         }
+        subtitle="Confiez la gestion à une agence locale."
         lead="Markus Immobilier accompagne propriétaires bailleurs et copropriétés avec des outils modernes et une équipe dédiée à Villeurbanne / Lyon. Étude personnalisée sous 48h ouvrées."
         illustration={
           <DrawOnScroll>

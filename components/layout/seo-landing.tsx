@@ -26,6 +26,7 @@ const fmtDate = (iso: string) =>
 export function SeoLanding({
   eyebrow,
   title,
+  subtitle,
   lead,
   illustration,
   intro,
@@ -39,6 +40,8 @@ export function SeoLanding({
 }: {
   eyebrow: string;
   title: ReactNode;
+  /** Accroche sous le H1 (voir PageHero). */
+  subtitle?: ReactNode;
   lead: string;
   illustration?: ReactNode;
   intro?: ReactNode;
@@ -61,6 +64,7 @@ export function SeoLanding({
       <PageHero
         eyebrow={eyebrow}
         title={title}
+        subtitle={subtitle}
         lead={lead}
         illustration={illustration}
         actions={

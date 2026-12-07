@@ -182,7 +182,7 @@ const FAQ: FaqItem[] = [
 ];
 
 export const metadata: Metadata = {
-  title: `Acheter à Villeurbanne : le budget total, prix signé et frais compris`,
+  title: `Acheter un appartement à Villeurbanne : le budget total`,
   description: `Ce qu'un achat villeurbannais coûte en tout : ${fmtEur(BUDGET_MEDIAN)} au prix médian de ${fmtEur(COMMUNE.prixMedian)}, frais d'acquisition compris. Budget par typologie, écart entre prix affichés et prix signés, ce que la banque ne finance pas.`,
   alternates: { canonical: "/acheter" },
   ...shareMeta({
@@ -198,7 +198,7 @@ export default function AcheterPage() {
       <JsonLd
         data={webPageLd({
           path: "/acheter",
-          name: "Acheter à Villeurbanne : le budget total, prix signé et frais compris",
+          name: "Acheter un appartement à Villeurbanne : le budget total",
           description: `Budget d'acquisition à Villeurbanne : prix médians réellement signés par typologie, frais de notaire additionnés, écart mesuré entre prix affichés et prix signés, part que le prêt ne couvre pas.`,
           dateModified: UPDATED,
         })}
@@ -222,9 +222,10 @@ export default function AcheterPage() {
         eyebrow="Acheter"
         title={
           <>
-            Acheter à Villeurbanne, <span className="grad-light">le budget en entier.</span>
+            Acheter un appartement <span className="grad-light">à Villeurbanne.</span>
           </>
         }
+        subtitle="Le budget en entier."
         lead="La plupart des pages sur l'achat annoncent un prix au m². Celle-ci donne la somme qu'il faut réunir : le prix auquel les biens se signent réellement, et tout ce qui s'y ajoute avant la remise des clés."
         illustration={
           <DrawOnScroll>

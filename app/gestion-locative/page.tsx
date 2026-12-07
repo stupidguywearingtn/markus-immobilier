@@ -151,13 +151,13 @@ const points = (t: number) =>
   })} point`;
 
 export const metadata: Metadata = {
-  title: "Déléguer sa gestion locative ou gérer seul : le calcul à Villeurbanne",
+  title: "Gestion locative à Villeurbanne : déléguer ou gérer seul ?",
   description: `Déléguer sa gestion locative à Villeurbanne coûte ${eur(
     GESTION_AN_TOTAL,
   )} par an sur un appartement loué au loyer médian — moins qu'un seul mois de vacance. Déductibilité réelle, régime micro-foncier, obligations du bailleur qui gère seul.`,
   alternates: { canonical: "/gestion-locative" },
   ...shareMeta({
-    title: "Déléguer sa gestion locative ou gérer seul — le calcul à Villeurbanne",
+    title: "Gestion locative à Villeurbanne : déléguer ou gérer seul ?",
     description: `L'arbitrage chiffré sur un appartement villeurbannais : ${eur(
       GESTION_AN_TOTAL,
     )} par an de gestion, ce que le micro-foncier change à la déductibilité, et ce que le bailleur assume seul.`,
@@ -230,7 +230,7 @@ export default function GestionLocativePage() {
       <JsonLd
         data={webPageLd({
           path: "/gestion-locative",
-          name: "Déléguer sa gestion locative ou gérer seul — le calcul à Villeurbanne",
+          name: "Gestion locative à Villeurbanne : déléguer ou gérer seul ?",
           description:
             "L'arbitrage déléguer / gérer seul chiffré à Villeurbanne, fiscalité comprise.",
           dateModified: lastmodOf("/gestion-locative"),
@@ -259,9 +259,10 @@ export default function GestionLocativePage() {
         eyebrow="Gestion locative"
         title={
           <>
-            Déléguer, ou <span className="grad-light">gérer soi-même ?</span>
+            Gestion locative <span className="grad-light">à Villeurbanne.</span>
           </>
         }
+        subtitle="Déléguer, ou gérer soi-même ?"
         lead="Vous louez un bien à Villeurbanne ou Lyon et vous hésitez à confier sa gestion. Cette page pose l'arbitrage en euros, sur un appartement villeurbannais réel — pas en arguments."
         illustration={
           <DrawOnScroll>
