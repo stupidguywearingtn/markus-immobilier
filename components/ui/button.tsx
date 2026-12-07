@@ -24,6 +24,13 @@ type AnchorProps = CommonProps & {
   external?: boolean;
   /** Optionnel — utile pour le tracking analytics au clic. */
   onClick?: () => void;
+  /**
+   * Préchargement Next.js de la page cible (défaut : comportement Next).
+   * `false` : ni à l'entrée dans l'écran ni au survol — utilisé sur les
+   * boutons du hero de l'accueil, dont le préchargement (JS de l'outil
+   * d'estimation, zod, framer-motion) concurrençait l'hydratation mobile.
+   */
+  prefetch?: boolean;
 };
 
 type ButtonProps = CommonProps &
@@ -62,7 +69,12 @@ export function Button(props: AnchorProps | ButtonProps) {
       );
     }
     return (
-      <Link href={props.href} className={classes} onClick={onClick}>
+      <Link
+        href={props.href}
+        className={classes}
+        onClick={onClick}
+        {...(props.prefetch === false ? { prefetch: false } : {})}
+      >
         {children}
       </Link>
     );

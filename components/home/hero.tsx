@@ -78,20 +78,20 @@ export function Hero() {
 
         {/* Acheter / Louer / Faire gérer */}
         <div className="flex flex-wrap justify-center gap-3.5">
-          <Button href="/annonces?kind=vente" variant="ghost">
+          <Button href="/annonces?kind=vente" variant="ghost" prefetch={false}>
             Acheter
           </Button>
-          <Button href="/annonces?kind=location" variant="ghost">
+          <Button href="/annonces?kind=location" variant="ghost" prefetch={false}>
             Louer
           </Button>
-          <Button href="/faire-gerer" variant="ghost">
+          <Button href="/faire-gerer" variant="ghost" prefetch={false}>
             Faire gérer
           </Button>
         </div>
 
         {/* CTA principal */}
         <div className="mt-8 flex flex-col items-center gap-2">
-          <Button href="/estimation" variant="sauge">
+          <Button href="/estimation" variant="sauge" prefetch={false}>
             Estimer mon bien
             <ArrowRight />
           </Button>
