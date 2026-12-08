@@ -2952,27 +2952,156 @@ export const ARTICLES: Article[] = [
     slug: "capacite-emprunt-immobilier",
     title: "Capacité d'emprunt : combien pouvez-vous acheter ?",
     metaDescription:
-      "Comment calculer sa capacité d'emprunt immobilier : taux d'endettement de 35 %, durée, apport et reste à vivre. Avec exemple.",
+      "Capacité d'emprunt : ce que dit le texte du HCSF (35 %, 25 ans) et ce que l'ACPR mesure vraiment. 16,2 % des prêts de 2025 dépassaient 35 %.",
     h1: "Capacité d'emprunt : combien pouvez-vous acheter ?",
     excerpt:
-      "Votre capacité dépend du taux d'endettement (35 % max), de la durée, de l'apport et du reste à vivre. Exemple chiffré.",
+      "La règle des 35 % n'est pas une interdiction : c'est un plafond posé à la production des banques, avec une marge de 20 %. En 2025, 16,2 % des prêts accordés en France dépassaient 35 % de taux d'effort (ACPR, juillet 2026). Le calcul, les revenus réellement pris en compte, et ce que votre capacité achète à Villeurbanne.",
     date: "2026-03-19",
-    updated: "2026-09-16",
+    updated: "2026-12-08",
     internalHref: "/acheter",
     internalLabel: "Définir mon projet d'achat",
     blocks: [
-      { type: "p", text: "**Votre capacité d'emprunt dépend surtout de votre taux d'endettement, plafonné à 35 % de vos revenus (assurance comprise).** C'est la première chose à calculer avant de chercher un bien." },
-      { type: "h2", text: "La règle des 35 %" },
-      { type: "p", text: "Vos mensualités de crédit (assurance incluse) ne doivent pas dépasser **35 % de vos revenus nets**. La durée maximale est généralement de **25 ans**." },
-      { type: "h2", text: "Ce qui compte aussi" },
-      { type: "ul", items: [
-        "**L'apport** : idéalement 10 % minimum pour couvrir les frais de notaire.",
-        "**Le reste à vivre** : ce qu'il vous reste après le crédit.",
-      ] },
-      { type: "h2", text: "Exemple" },
-      { type: "p", text: "Pour 3 500 € de revenus nets, la mensualité maximale est d'environ **1 225 €**, ce qui ouvre une capacité d'emprunt cohérente selon la durée et le taux." },
+      { type: "p", text: "**Votre capacité d'emprunt est le capital qu'une mensualité plafonnée à 35 % de vos revenus permet d'emprunter sur une durée donnée.** Avec 3 500 € de revenus mensuels nets avant impôt et aucun autre crédit, la mensualité maximale est de 1 225 €, ce qui représente environ **252 700 € sur 25 ans** au taux moyen constaté en mars 2026 (3,2 %). Ce plafond de 35 % vient d'une décision du Haut Conseil de stabilité financière, et il ne dit pas tout à fait ce qu'on lui prête." },
+      { type: "p", text: "Cet article lit le texte lui-même — la [décision n° D-HCSF-2021-7 du 29 septembre 2021](https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000044178669), entrée en vigueur le 1er janvier 2022 — et les chiffres que l'Autorité de contrôle prudentiel et de résolution (ACPR) publie sur les prêts réellement accordés. Les deux disent des choses que les simulateurs ne disent pas." },
+
+      { type: "h2", text: "Comment calculer sa capacité d'emprunt, concrètement ?" },
+      { type: "p", text: "**Le calcul tient en trois opérations : votre mensualité maximale (35 % de vos revenus nets avant impôt, moins vos crédits en cours), puis la conversion de cette mensualité en capital selon la durée et le taux, puis le retrait de l'assurance emprunteur.** Cette dernière étape est celle que presque tous les simulateurs escamotent, et elle coûte cher." },
+      {
+        type: "steps",
+        name: "Calculer sa capacité d'emprunt immobilier",
+        items: [
+          { name: "Additionnez vos revenus annuels nets avant impôt", text: "Le dénominateur du taux d'effort est le revenu annuel net avant impôt de l'emprunteur ou du foyer fiscal, apprécié au moment de l'octroi. Ce n'est donc pas votre revenu après prélèvement à la source." },
+          { name: "Recensez vos crédits en cours", text: "Le numérateur comprend les charges d'emprunt de l'endettement total, prêt projeté inclus, et tous les emprunts en cours quelle qu'en soit leur nature : auto, travaux, crédit à la consommation, prêt étudiant." },
+          { name: "Prenez 35 % du revenu et retranchez ces charges", text: "Le solde est la mensualité maximale disponible pour le nouveau prêt. Sur 3 500 € de revenu mensuel, 35 % représentent 1 225 € ; un crédit auto de 250 € par mois la ramène à 975 €." },
+          { name: "Convertissez la mensualité en capital", text: "À taux et durée donnés, une mensualité correspond à un capital unique. À 3,2 %, une mensualité de 1 225 € emprunte environ 216 900 € sur 20 ans et 252 700 € sur 25 ans." },
+          { name: "Déduisez l'assurance emprunteur", text: "L'assurance est comprise dans les 35 %, donc elle se prend sur la mensualité maximale et pas en plus. À 3,2 % sur 25 ans, chaque 50 € d'assurance mensuelle retire environ 10 300 € de capacité d'emprunt." },
+        ],
+      },
+      {
+        type: "table",
+        caption: "Capital empruntable selon le revenu, à 3,2 % et sans autre crédit",
+        headers: ["Revenu mensuel", "Sur 20 ans", "Sur 25 ans"],
+        rows: [
+          ["2 500 €", "155 000 €", "180 500 €"],
+          ["3 000 €", "186 000 €", "216 600 €"],
+          ["3 500 €", "216 900 €", "252 700 €"],
+          ["4 000 €", "247 900 €", "288 900 €"],
+          ["4 500 €", "278 900 €", "325 000 €"],
+        ],
+        source:
+          "Calcul Markus Immobilier : capital d'un prêt amortissable à mensualité constante, au taux de 3,2 % — taux moyen à l'octroi constaté en mars 2026 (ACPR, Analyses et synthèses n° 183, « Le financement de l'habitat en 2025 », achevé de rédiger le 15 juillet 2026). Hors assurance emprunteur, qui s'impute sur la mensualité maximale. Un taux différent déplace tout le tableau : nous ne publions aucune prévision de taux.",
+      },
+      { type: "p", text: "Les mensualités correspondantes, à 35 % du revenu, sont de 875 €, 1 050 €, 1 225 €, 1 400 € et 1 575 €. Ce tableau n'est pas une offre et ne vaut pas accord de prêt : il montre l'ordre de grandeur qu'ouvre un revenu, au taux du moment. **Deux emprunteurs au même revenu peuvent obtenir des capacités très différentes**, parce que la durée accordée, le coût de l'assurance et l'appréciation du reste à vivre appartiennent à la banque, pas au plafond réglementaire." },
+
+      { type: "h2", text: "La règle des 35 % interdit-elle vraiment d'emprunter au-delà ?" },
+      { type: "p", text: "**Non. Le plafond de 35 % ne s'adresse pas à l'emprunteur, il s'adresse à la banque : c'est un critère que l'établissement doit appliquer à sa production de crédits, avec une marge de dérogation pouvant aller jusqu'à 20 % de la production de chaque trimestre civil.** Autrement dit, une banque peut accorder un prêt au-delà de 35 % — elle doit seulement rester sous ce quota, et le justifier dans une politique écrite." },
+      { type: "p", text: "Ce n'est pas une théorie. **En 2025, 16,2 % des prêts à l'habitat accordés en France dépassaient 35 % de taux d'effort**, soit environ un prêt sur six, contre 15,3 % en 2024 et 27,9 % en 2020. Au total, la part de la production qui dépassait l'un des seuils du HCSF s'est élevée à 16,6 % sur l'année, pour une marge autorisée de 20 %. Ces chiffres sont ceux de l'ACPR, qui collecte mensuellement la production des banques françaises." },
+      { type: "p", text: "La conséquence pratique est simple : **un dossier à 36 ou 37 % n'est pas hors-la-loi, il est hors-norme**, ce qui est très différent. Le quota se calcule sur la production d'un trimestre civil : ce qui est disponible pour votre dossier dépend donc de ce que l'établissement a déjà accordé hors critères depuis le début du trimestre. C'est aussi pourquoi présenter le même dossier à deux banques peut donner deux réponses opposées sans qu'aucune des deux ne se trompe." },
+
+      { type: "h2", text: "Sur quels revenus les 35 % se calculent-ils exactement ?" },
+      { type: "p", text: "**Sur le revenu annuel net avant impôt de l'emprunteur ou du foyer fiscal.** C'est la définition retenue par le HCSF et reprise au glossaire de l'ACPR. La formule largement répandue de « 35 % des revenus nets » est donc imprécise : le revenu de référence se prend avant impôt, et il s'apprécie à l'octroi." },
+      { type: "p", text: "Le numérateur mérite la même attention. Il comprend **les charges annuelles d'emprunt maximales sur l'ensemble de la période d'amortissement du crédit**, et pas seulement la première échéance. Un prêt à paliers, ou un prêt à taux zéro assorti d'un différé, ne se juge donc pas sur sa mensualité de départ mais sur son point le plus haut. Y entrent également tous les emprunts en cours de l'emprunteur et de ses co-emprunteurs, « quelle qu'en soit leur nature »." },
+      {
+        type: "ul",
+        items: [
+          "**Ce qui pèse** : le prêt projeté, l'assurance emprunteur, et chaque crédit en cours — immobilier, auto, travaux, consommation, renouvelable.",
+          "**Ce qui ne change pas le ratio** : l'épargne disponible, qui joue sur l'apport et sur le reste à vivre mais pas sur le taux d'effort lui-même.",
+          "**Ce que le texte ne définit pas** : le reste à vivre. Ce critère existe et il est décisif, mais il relève de la politique de chaque banque, pas de la décision du HCSF.",
+        ],
+      },
+
+      { type: "h2", text: "Peut-on emprunter sur plus de 25 ans ?" },
+      { type: "p", text: "**La maturité du crédit ne doit pas excéder 25 ans, avec une seule exception, qui porte le maximum à 27 ans.** Cette exception ne s'applique que lorsque l'entrée dans le logement est postérieure à l'octroi du prêt, et dans deux situations précises : l'achat sur plan (vente en l'état futur d'achèvement, contrat de construction de maison individuelle, contrat de promotion), ou l'achat d'un bien existant accompagné de travaux représentant **au moins 25 % du coût total de l'opération**." },
+      { type: "p", text: "Deux limites encadrent cette tolérance, et elles sont souvent oubliées : le différé d'amortissement doit être d'une durée analogue au décalage d'entrée dans les lieux, et **la période d'amortissement elle-même ne peut pas dépasser 25 ans**. Les 27 ans ne sont donc pas 27 ans de remboursement, mais au maximum 2 ans de différé suivis de 25 ans d'amortissement." },
+      { type: "p", text: "Dans les faits, les durées longues restent minoritaires : **7,0 % des prêts accordés en 2025 dépassaient 25 ans**, en baisse de 0,5 point sur un an, et la durée moyenne à l'octroi s'établissait à 22,4 ans. Allonger la durée augmente la capacité, mais pas gratuitement : emprunter 250 000 € à 3,2 % coûte environ 88 800 € d'intérêts sur 20 ans et 113 500 € sur 25 ans, soit **près de 24 700 € de plus pour étaler le remboursement sur 5 ans de plus**." },
+
+      { type: "h2", text: "Qui a réellement accès à la marge de dérogation des banques ?" },
+      { type: "p", text: "**Pas tout le monde dans les mêmes proportions. Depuis le 1er juillet 2023, au moins 70 % de la marge de flexibilité est réservée aux acquéreurs de leur résidence principale, dont au moins 30 % aux primo-accédants ; les 30 % restants, soit 6 % de la production trimestrielle, sont libres d'usage.** Cette répartition est la vraie clé de lecture d'un refus." },
+      { type: "p", text: "Traduit en pratique : la production non conforme réalisée hors résidence principale ne peut pas dépasser 6 % de la production totale d'une banque. **Un investisseur locatif à 37 % de taux d'effort se dispute donc une porte trois fois plus étroite qu'un primo-accédant au même ratio.** C'est une contrainte d'allocation, pas un jugement sur la qualité du dossier — et c'est pourquoi un même profil peut passer pour une résidence principale et être refusé pour un locatif." },
+      { type: "p", text: "Une précision honnête, parce qu'elle va contre l'idée reçue : **ce quota de 6 % n'était pas saturé en 2025**. La production non conforme hors résidences principales a représenté 3,2 % de la production totale sur l'année, contre 3,5 % en 2024. Le plafond est donc plus étroit, mais il reste de la place — ce qui veut dire qu'un refus sur un dossier locatif à 37 % tient plus souvent à la politique de la banque qu'au quota réglementaire lui-même." },
+      { type: "p", text: "Le contexte joue aussi dans l'autre sens : les primo-accédants ont représenté **43,7 % de la production de 2025**, en hausse de 3,1 points sur un an, pendant que l'investissement locatif reculait à 12,0 %. La part réservée n'est donc pas une faveur théorique, elle correspond à la structure réelle de la demande." },
+
+      { type: "h2", text: "Un prêt relais entre-t-il dans le calcul des 35 % ?" },
+      { type: "p", text: "**Non : les crédits relais sont expressément exclus du champ de la décision du HCSF, au même titre que les crédits renégociés, les rachats de prêts souscrits auprès d'un autre établissement et les regroupements de crédits.** Le plafond de 35 % et la durée de 25 ans ne s'appliquent donc pas à un prêt relais en tant que tel." },
+      { type: "p", text: "Pour un vendeur qui achète avant d'avoir vendu, c'est une information utile — et il faut en mesurer la portée exacte. L'exclusion porte sur **le champ de la norme réglementaire, pas sur l'analyse de la banque** : l'établissement continue d'apprécier votre solvabilité, et la charge du relais pèse sur votre trésorerie pendant toute la période d'attente. Ce que l'exclusion change, c'est qu'un relais ne consomme pas le quota de dérogation, donc qu'il ne se heurte pas au même rationnement." },
+      { type: "p", text: "La part des prêts relais dans la production s'est d'ailleurs réduite à **6,4 % en 2025** (contre 7,0 % en 2024), dans un marché que l'ACPR décrit comme « devenu plus fluide » — les transactions dans l'ancien ont progressé de 12,5 % sur l'année. Si votre projet suppose cet enchaînement, le calendrier compte autant que le financement : nos [délais réels entre compromis et acte](/blog/compromis-de-vente-delais) donnent le cadrage." },
+
+      { type: "h2", text: "Faut-il 10 % d'apport pour obtenir un prêt immobilier ?" },
+      { type: "p", text: "**Aucun texte n'impose de taux d'apport minimum : ni la décision du HCSF, ni la loi. C'est une politique d'établissement.** Dans les faits, en 2025, **17,5 % des crédits accordés présentaient un prêt principal supérieur à 100 % de la valeur d'achat du bien** (hors droits de mutation), contre 16,3 % en 2024." },
+      { type: "p", text: "Pour autant, la plupart des emprunteurs mettent une part du prix : le prêt principal couvrait en moyenne **79,9 % de la valeur du bien** financé en 2025 (hors droits de mutation), ce qui laisse environ un cinquième du prix à couvrir autrement — épargne, prêt aidé ou prêt complémentaire. Cette proportion a toutefois progressé, de 77,7 % en 2024 à 79,9 % en 2025 : **la part financée par le prêt principal augmente**, et le montant moyen emprunté suit, à **193 948 €** en 2025 contre 183 354 € un an plus tôt." },
+      { type: "p", text: "La vraie question n'est donc pas « combien d'apport », mais **quelle trésorerie reste disponible après la signature**. À Villeurbanne, les frais d'acquisition d'un appartement ancien représentent 7 à 8 % du prix et ne sont finançables par le prêt que dans certains montages : le [calcul détaillé poste par poste](/blog/frais-de-notaire-lyon-2026) chiffre ce qu'il faut réunir en plus du prix." },
+
+      { type: "h2", text: "À quoi ressemble un dossier de prêt moyen en France ?" },
+      { type: "p", text: "**En 2025, le prêt immobilier moyen accordé en France portait sur 193 948 €, sur 22,4 ans, avec un taux d'effort de 30,4 % et un taux d'intérêt moyen de 3,08 % en décembre.** Ces repères servent à situer un dossier : un taux d'effort de 33 % n'est pas « à la limite », il est simplement au-dessus de la moyenne." },
+      {
+        type: "table",
+        caption: "Les critères d'octroi réellement constatés sur la production de 2024 et 2025",
+        headers: ["Indicateur", "2024", "2025"],
+        rows: [
+          ["Prêt moyen", "183 354 €", "193 948 €"],
+          ["Durée moyenne", "22,25 ans", "22,41 ans"],
+          ["Taux d'effort moyen", "30,7 %", "30,4 %"],
+          ["Prêts au-dessus de 35 %", "15,3 %", "16,2 %"],
+          ["Prêts au-delà de 25 ans", "7,5 %", "7,0 %"],
+          ["LTV moyenne", "77,7 %", "79,9 %"],
+          ["Flexibilité utilisée", "15,6 %", "16,6 %"],
+        ],
+        source:
+          "Source : ACPR, Analyses et synthèses n° 183, « Le financement de l'habitat en 2025 », tableau « Chiffres clés », achevé de rédiger le 15 juillet 2026. Chiffres repris tels que publiés, sans recalcul.",
+      },
+      { type: "p", text: "Deux lectures de ce tableau. D'abord, **les conditions se sont détendues sans dérapage** : la production annuelle de crédits est passée de 132,7 à 171,3 milliards d'euros, soit une hausse de 29,1 %, et l'usage de la marge de dérogation n'a progressé que de 0,9 point, en restant sous le plafond de 20 %. Ensuite, le taux d'effort moyen a légèrement baissé alors que les montants empruntés montaient, ce qui s'explique par la baisse des taux amorcée mi-2024." },
+
       { type: "h2", text: "Combien de mètres carrés votre capacité d'emprunt achète-t-elle à Villeurbanne ?" },
-      { type: "p", text: "**Avec 250 000 €, vous achetez environ 65 m² à Gratte-Ciel et 91 m² à Cyprian – Les Brosses** : 27 m² d'écart pour le même budget, dans la même commune. Une capacité d'emprunt ne veut rien dire tant qu'on ne l'a pas traduite en surface. Nous avons converti trois budgets types en [surface accessible quartier par quartier](/blog/ou-acheter-villeurbanne-quartiers), à partir des ventes réellement signées à Villeurbanne en 2025." },
+      { type: "p", text: "**Avec 250 000 €, vous achetez environ 65 m² à Gratte-Ciel et 91 m² à Cyprian – Les Brosses** : 27 m² d'écart pour le même budget, dans la même commune. Une capacité d'emprunt ne veut rien dire tant qu'on ne l'a pas traduite en surface : à budget constant, passer d'un quartier à l'autre fait varier la surface accessible de 40 %, bien davantage que n'importe quel ajustement de taux." },
+      { type: "p", text: "Pour emprunter ces 250 000 € sur 25 ans à 3,2 %, la mensualité est d'environ **1 212 €**, ce qui suppose un revenu mensuel net avant impôt d'au moins **3 460 €** pour rester sous 35 % sans autre crédit. Sur 20 ans, la même somme demande 1 412 € par mois, donc environ **4 030 €** de revenu : **la durée déplace le seuil d'entrée de 570 € de revenu mensuel**, à budget identique." },
+      { type: "p", text: "Nous avons converti trois budgets types en [surface accessible quartier par quartier](/blog/ou-acheter-villeurbanne-quartiers), à partir des ventes réellement signées à Villeurbanne en 2025, et le détail des [médianes par quartier et par typologie](/blog/prix-immobilier-villeurbanne-2026) dit sur quelles ventes ces surfaces reposent. Le budget total d'un achat, frais compris, est chiffré sur notre page [acheter à Villeurbanne](/acheter)." },
+
+      { type: "h2", text: "Que ne dit pas ce calcul ?" },
+      { type: "p", text: "**Une capacité d'emprunt calculée au plafond réglementaire est un maximum théorique, pas une prévision d'accord.** Trois limites doivent être posées, parce qu'elles expliquent l'essentiel des écarts entre un simulateur et une réponse de banque." },
+      {
+        type: "ul",
+        items: [
+          "**Le taux est une hypothèse, pas une donnée.** Les chiffres de cet article utilisent 3,2 %, taux moyen à l'octroi de mars 2026. Un demi-point d'écart déplace la capacité de 5 à 6 %, et nous ne publions aucune prévision de taux.",
+          "**Le reste à vivre n'est pas plafonné par le texte.** Deux dossiers à 34 % de taux d'effort ne se valent pas si l'un a trois enfants à charge et l'autre aucun : cette appréciation appartient à la banque.",
+          "**Les 35 % ne garantissent rien en dessous.** Rester sous le plafond ne crée aucun droit au crédit ; la stabilité des revenus, l'ancienneté professionnelle et la tenue des comptes pèsent lourd, et aucun de ces critères n'apparaît dans la décision du HCSF.",
+        ],
+      },
+      { type: "p", text: "Un dernier point, propre à l'achat : votre capacité d'emprunt conditionne la **condition suspensive de prêt** inscrite au compromis, et son montant doit être cohérent avec votre dossier réel. Surestimer sa capacité au moment de l'offre, c'est risquer de perdre le bien deux mois plus tard. L'ordre dans lequel se déroule un achat — et le moment où le financement doit être bouclé — est détaillé dans notre [calendrier d'un achat immobilier](/blog/achat-immobilier-lyon-checklist)." },
+      { type: "p", text: "Si votre projet est une vente avant un achat, la question se renverse : ce qui compte d'abord est ce que votre bien actuel vaut réellement. Notre [estimation en ligne](/estimation) donne cette fourchette en moins de deux minutes, et nos conseillers la confrontent au terrain." },
+    ],
+    faq: [
+      {
+        q: "Comment calculer sa capacité d'emprunt immobilier ?",
+        a: "Prenez 35 % de vos revenus mensuels nets avant impôt, retirez les mensualités de vos crédits en cours, puis convertissez le solde en capital selon la durée et le taux. Avec 3 500 € de revenu et aucun autre crédit, la mensualité maximale est de 1 225 €, ce qui correspond à environ 216 900 € sur 20 ans et 252 700 € sur 25 ans au taux de 3,2 %. Il faut encore retrancher l'assurance emprunteur, qui est comprise dans les 35 % : chaque 50 € d'assurance mensuelle retire environ 10 300 € de capacité sur 25 ans.",
+      },
+      {
+        q: "Peut-on dépasser 35 % de taux d'endettement ?",
+        a: "Oui. Le plafond de 35 % s'impose à la banque et non à l'emprunteur : la décision n° D-HCSF-2021-7 du 29 septembre 2021 autorise les établissements à y déroger dans la limite de 20 % de la production de nouveaux crédits immobiliers de chaque trimestre civil. En 2025, 16,2 % des prêts à l'habitat accordés en France dépassaient 35 % de taux d'effort, selon l'ACPR. Un dossier au-dessus de 35 % n'est donc pas interdit : il dépend de la place restante dans le quota de dérogation de la banque.",
+      },
+      {
+        q: "Les 35 % se calculent-ils sur le revenu net ou le revenu net avant impôt ?",
+        a: "Sur le revenu annuel net avant impôt de l'emprunteur ou du foyer fiscal. C'est la définition du taux d'effort retenue par le HCSF et reprise au glossaire de l'ACPR. Le numérateur comprend les charges annuelles d'emprunt maximales sur l'ensemble de la période d'amortissement, prêt projeté inclus, ainsi que tous les emprunts en cours quelle qu'en soit leur nature.",
+      },
+      {
+        q: "Quelle est la durée maximale d'un prêt immobilier ?",
+        a: "25 ans, portée à 27 ans dans un seul cas : lorsque l'entrée dans le logement est postérieure à l'octroi du prêt, pour un achat sur plan (VEFA, contrat de construction de maison individuelle, contrat de promotion) ou pour l'achat d'un bien existant avec des travaux représentant au moins 25 % du coût total de l'opération. Dans ce cas, le différé d'amortissement doit correspondre au décalage d'entrée dans les lieux et la période d'amortissement elle-même ne peut pas dépasser 25 ans. En 2025, 7,0 % des prêts accordés dépassaient 25 ans et la durée moyenne à l'octroi était de 22,4 ans.",
+      },
+      {
+        q: "Un prêt relais est-il soumis à la règle des 35 % ?",
+        a: "Non. L'article 3 de la décision du HCSF exclut expressément les crédits relais de son champ d'application, de même que les crédits renégociés, les rachats de prêts souscrits auprès d'un autre établissement et les regroupements de crédits. Le plafond de 35 % et la durée de 25 ans ne s'y appliquent donc pas. La banque continue néanmoins d'apprécier votre solvabilité et la charge du relais pèse sur votre trésorerie jusqu'à la vente.",
+      },
+      {
+        q: "Faut-il 10 % d'apport pour acheter un appartement ?",
+        a: "Aucun texte n'impose de taux d'apport minimum : c'est une politique propre à chaque banque. En 2025, 17,5 % des crédits accordés en France présentaient un prêt principal supérieur à 100 % de la valeur d'achat du bien hors droits de mutation, selon l'ACPR. Le prêt principal couvrait toutefois en moyenne 79,9 % de cette valeur. À Villeurbanne, les frais d'acquisition d'un appartement ancien représentent 7 à 8 % du prix et ne sont finançables par le prêt que dans certains montages.",
+      },
+      {
+        q: "Quel revenu faut-il pour emprunter 250 000 € à Villeurbanne ?",
+        a: "Environ 3 460 € de revenu mensuel net avant impôt pour un prêt sur 25 ans au taux de 3,2 %, ce qui donne une mensualité de 1 212 € hors assurance, soit 35 % du revenu. Sur 20 ans, la mensualité monte à 1 412 € et le revenu nécessaire à environ 4 030 €. Avec un budget de 250 000 € hors frais d'acquisition, on achète environ 65 m² à Gratte-Ciel et 91 m² à Cyprian – Les Brosses, aux prix médians des ventes de 2025.",
+      },
+      {
+        q: "Un investisseur locatif a-t-il les mêmes chances de dépasser 35 % ?",
+        a: "Non. Depuis le 1er juillet 2023, au moins 70 % de la marge de flexibilité des banques est réservée aux acquéreurs de leur résidence principale, dont au moins 30 % aux primo-accédants. La production non conforme réalisée hors résidence principale est donc limitée à 6 % de la production totale, contre 20 % pour l'ensemble. À taux d'effort égal, un investisseur locatif se dispute une part beaucoup plus étroite du quota de dérogation.",
+      },
     ],
   },
   {

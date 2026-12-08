@@ -14,6 +14,10 @@
 > = 10 lignes max. Quand « Chantiers faits » dépasse 14 jours, déplacer les
 > entrées les plus anciennes en tête de `docs/seo-journal-archive.md`.
 > Pas de « 2e déclenchement » journalisé : une ligne dans l'entrée du jour suffit.
+> ⚠️ **418 lignes au 08/12 malgré l'élagage** (2 entrées sorties, additions
+> compressées) : ce sont les DEUX INDEX du bas qui gonflent, de 2 à 4 lignes par
+> jour, et la règle dit de les garder ici. Chantier NON-CONTENU à prendre vers
+> la mi-décembre : compacter l'index « Techniques apprises » par thème.
 
 ---
 
@@ -61,9 +65,10 @@ le 07/12.
    correspond à aucun millésime. **Bloqué** : `lib/loyers.ts` alimente l'outil
    d'estimation (interdit). Notification envoyée le 03/12, sans réponse. Ne pas
    patcher un chiffre isolé.
-9. **Pages minces** — `/equipe`, `/contact`, `/estimation` (~424 mots hors
-   outil), `/blog/capacite-emprunt-immobilier` (bloqué : 35 % / 25 ans à lire sur
-   le texte primaire HCSF, seul article sans `FAQPage`).
+9. **Pages minces** — `/equipe`, `/contact`, `/estimation` (~424 mots hors outil
+   — ⚠️ ne toucher qu'au bloc d'affichage du résultat). ✅ `capacite-emprunt-immobilier`
+   **fait le 08/12** : **plus aucun article sans `FAQPage`**, et le blocage
+   « texte primaire HCSF » est levé (Légifrance répond à WebFetch).
 10. **Contenu local Est lyonnais** — `/vendre-meyzieu` publiée le 07/12 (`d6b4a30`, ventes
     réelles + DVF 2025). **Rythme : pas d'autre nouvelle page avant le 14/12.** Suivant possible seulement si de nouvelles ventes réelles
     arrivent dans `lib/sold-gallery.ts` (Décines/Bron/Vaulx = 1 vente chacune :
@@ -75,6 +80,22 @@ le 07/12.
 ## État des lieux
 
 *(mesures réelles, mises à jour à chaque run — on remplace, on n'empile pas)*
+
+**Au 2026-12-08 (mardi)** — remesuré ce jour ; le reste date du 07/12.
+
+- **Requêtes commerciales, 7ᵉ relevé (08/12, jamais le nom de marque)** :
+  **Markus absent des 6 SERP**, aucune évolution depuis le 04/12. Occupants :
+  réseaux (Orpi — jusqu'à 12 pages de quartier —, Foncia, Square Habitat, Guy
+  Hoquet, Human, Century 21, Laforêt, Solvimo, efficity) + annuaires (PAP,
+  FNAIM, lesiteimmo, immodvisor, bottin, mappy, zimo, RealAdvisor). **Decultieux
+  sort sur 3 des 6** (Gratte-Ciel, vendre, Charpennes). Nouveauté : **Moneyvox
+  occupe à lui seul « prix m2 Villeurbanne »** (une actualité par mois depuis
+  2024). ⚠️ **Instrument** : WebSearch rend des résultats US, pas la SERP
+  française — indicateur de corpus concurrent, jamais un rang.
+- **Contrôles d'usage du 07/12, tous au vert** (301 de l'article fusionné ;
+  `/vendre-meyzieu` 5 `Question` = 5 `<summary` ; `discord.gg` = 0 sur `/`).
+- **Sitemap** : 58 URL en production, **55 en local et c'est NORMAL** (3 annonces
+  viennent de la base, non servies hors ligne). Ne pas rouvrir ce faux écart.
 
 **Au 2026-12-07 (lundi)** — synthèse du run principal + de la session de
 Yanis (voir entrée du jour).
@@ -107,13 +128,13 @@ Yanis (voir entrée du jour).
   Si Tony fournit une invitation PERMANENTE : la remettre dans
   `components/layout/site-footer.tsx` et `components/home/social.tsx`.
 - **Gels de réécriture en cours** (règle interne des runs, en plus des 90 jours) :
+  `capacite-emprunt-immobilier` → 22/12 ·
   `mandat-simple-ou-exclusif` → 20/12 · `charges-copropriete` → 18/12 ·
   `/estimation-immobiliere-lyon` → 15/12 · `cout-gestion-locative` → 13/12 ·
   `vendre-vite-lyon` → 11/12 · `vendre-appartement-lyon-etapes` → 09/12.
-- **Alternance des angles** : dernier run principal = NON-CONTENU (07/12) →
-  le 08/12 doit être du CONTENU. Remesure prévue le 08/12 :
-  `taxe-fonciere-vente-qui-paie` (mesurer avant de décider). Veille du lundi
-  faite le 07/12 → prochaine le 14/12.
+- **Alternance des angles** : 08/12 = CONTENU (`capacite-emprunt-immobilier`) →
+  **le 09/12 doit être du NON-CONTENU** (maillage, balisage, technique).
+  Veille du lundi faite le 07/12 → prochaine le 14/12.
 - **Pièges de contrôle à ne pas refaire** (les 3 plus coûteux) : compter avec
   `grep -o motif | wc -l` (le HTML est minifié, `grep -c` rend 1) ; suivre les
   redirections (`curl -sL`, l'apex répond 308) ; React insère `<!-- -->` entre
@@ -124,6 +145,26 @@ Yanis (voir entrée du jour).
 
 ## Chantiers faits (14 derniers jours)
 
+- **2026-12-08 (mardi)** — CONTENU. **`capacite-emprunt-immobilier` : 285 →
+  3 818 mots**, dernier article squelettique du corpus (2ᵉ = 2 070) et dernier
+  sans `FAQPage`. **Angle** : lire les textes primaires que toute la SERP
+  paraphrase sans les ouvrir. Faits qu'aucun concurrent ne publie : les 35 %
+  s'imposent à la PRODUCTION de la banque, pas à l'emprunteur (marge 20 %/
+  trimestre) et **16,2 % des prêts de 2025 dépassaient 35 %** ; dénominateur =
+  revenu net **avant impôt**, numérateur = charge **maximale sur toute la période
+  d'amortissement** ; les 27 ans exigent travaux ≥ 25 % du coût total ET
+  amortissement ≤ 25 ans ; **crédits relais HORS CHAMP** (art. 3) ; quota hors
+  résidence principale = 6 %, utilisé à 3,2 % seulement. Sources : Légifrance
+  (D-HCSF-2021-7, D-HCSF-2023-2) + ACPR n° 183 (15/07/2026). Ajouts : `HowTo` (5),
+  `FAQPage` (8), 2 tableaux, 7 liens internes ; title et H1 **inchangés**
+  (prudence 90 jours), `excerpt` réécrit donc `llms.txt` suit seul.
+  **NON fait** : (1) le gabarit `min-w-[480px]` des tableaux n'est PAS touché —
+  tous les tableaux du site scrollent à 390 px, c'est un chantier de gabarit
+  partagé ; libellés raccourcis et une colonne retirée à la place ; (2) pas de
+  remesure de `taxe-fonciere-vente-qui-paie` — 3 152 mots, FAQ et `HowTo` déjà
+  là : **le backlog se trompait de candidat**.
+  ⛔ **Contrôle au prochain run** : `/blog/capacite-emprunt-immobilier` 200 avec
+  `Question` = 8 = `<summary`, `HowToStep` = 5, `dateModified` = `2026-12-08`.
 - **2026-12-07 (session Yanis, après le run principal ; `bd5fdab` → `d6b4a30`)** —
   8 commits, tous servis en production (vérifié par `curl -sL`) :
   `bd5fdab` journal compacté (35 681 → < 400 lignes, archive intégrale) ·
@@ -169,13 +210,8 @@ Yanis (voir entrée du jour).
   de vente publiés, source par source.
 - **2026-11-26 (`d5d1826`)** — GEO. `HowTo.name` balisé sur 13 articles mais écrit
   sur 2 seulement : rendu visible partout.
-- **2026-11-25 (`e001ac4`)** — CONTENU. `vendre-appartement-lyon-etapes` devient la
-  chronologie obligatoire d'une vente + mentions d'annonce obligatoires.
-- **2026-11-24 (`93a7a80`)** — NON-CONTENU. Maillage quartiers + prorata.
-- **2026-11-23 (`118c423`)** — CONTENU. `faire-offre-achat` : 113 → 2 150 mots,
-  textes et prix cités.
 
-Antérieur au 23/11 : `docs/seo-journal-archive.md`.
+Antérieur au 26/11 : `docs/seo-journal-archive.md`.
 
 ---
 
@@ -201,6 +237,16 @@ Antérieur au 23/11 : `docs/seo-journal-archive.md`.
 
 *Nouvelle technique = une entrée courte ici (5 lignes max, source + date).*
 
+- 2026-12-08 — **Légifrance n'est plus muré : il répond à WebFetch quand `curl`
+  reçoit 403.** Six semaines de journal écrivent « Légifrance 403 » sur le seul
+  témoignage de `curl`. Idem pour les PDF de l'ACPR, que WebFetch dépose sur
+  disque (`pdftotext -layout` ensuite). Vraiment fermés : `economie.gouv.fr`,
+  `hcsf.fr`. **Essayer les DEUX outils avant de déclarer une source fermée.**
+- 2026-12-08 — **ACPR « Le financement de l'habitat » : la meilleure source de
+  chiffres de crédit, citée par personne.** Millésime 2025 = n° 183, PDF sous
+  `acpr.banque-france.fr/system/files/<AAAA-MM>/…`, tableau « Chiffres clés »
+  p. 3 (deux millésimes côte à côte : rien à recalculer), glossaire en annexe 2
+  pour les définitions exactes. Numéro suivant vers juillet.
 - 2026-11-28 — Compter les liens entrants ne détecte pas un îlot : c'est le degré entrant de chaque SOURCE qu'il faut regarder
 - 2026-11-24 — Trouver les paires de pages qui traitent le même moment sans se citer : grouper les H2 par FORMULE, pas par sujet
 - 2026-11-24 — Le sixième instrument fautif : un contrôle de rendu qui cherche une apostrophe ne trouve rien, parce que le HTML écrit `&#x27;`
@@ -304,6 +350,15 @@ Antérieur au 23/11 : `docs/seo-journal-archive.md`.
 
 *Nouvelle erreur = une entrée courte ici (5 lignes max : erreur, contrôle qui l'attrape).*
 
+- 2026-12-08 — **« L'apport reste la norme et il progresse », écrit juste SOUS
+  mon propre tableau qui montrait la LTV passer de 77,7 % à 79,9 %** — donc
+  l'apport relatif en BAISSE. Aucun contrôle de forme ne voit ça. Le contrôle :
+  relire chaque phrase d'interprétation **contre le tableau qu'elle commente**,
+  dans le sens de la variation. Corrigé avant le commit.
+- 2026-12-08 — **Deux chiffres 2024 reconstitués à la main (183 316 €, 15,6 %)
+  alors que la source les publiait une page plus loin** ; le montant était faux
+  de 38 €. Le contrôle : avant de dériver une valeur d'un % de variation,
+  chercher le tableau de synthèse — un rapport annuel donne les deux millésimes.
 - 2026-11-27 — `git checkout <fichier>` pour défaire une insertion a effacé tout le chantier du jour, et deux insertions par programme avant lui étaient déjà tombées à côté
 - 2026-11-27 — La leçon du 19/11 sur les tableaux à 390 px s'est représentée une troisième fois, et aucun contrôle automatique ne l'a vue
 - 2026-11-25 — J'ai réécrit la leçon du 19/11 au lieu de l'appliquer : deux tableaux de prose, et je ne l'ai vu que sur la capture

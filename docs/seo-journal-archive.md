@@ -2,6 +2,14 @@
 
 > Entrées de plus de 30 jours déplacées depuis `SEO-JOURNAL.md` (règle : le journal dépasse 16 000 lignes). « État des lieux », « Techniques apprises » et « Erreurs commises et corrigées » restent dans le journal.
 
+## Entrées de « Chantiers faits » sorties du journal le 2026-12-08 (règle des 14 jours)
+
+- **2026-11-25 (`e001ac4`)** — CONTENU. `vendre-appartement-lyon-etapes` devient la
+  chronologie obligatoire d'une vente + mentions d'annonce obligatoires.
+- **2026-11-24 (`93a7a80`)** — NON-CONTENU. Maillage quartiers + prorata.
+- **2026-11-23 (`118c423`)** — CONTENU. `faire-offre-achat` : 113 → 2 150 mots,
+  textes et prix cités.
+
 ## Compactage du 2026-12-07 — texte intégral de SEO-JOURNAL.md avant compactage (35 681 lignes)
 
 > Le journal actif a été réduit à < 400 lignes (TOP 10 BACKLOG, État des lieux, 14 derniers jours,
