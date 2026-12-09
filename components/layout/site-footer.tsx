@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { LogoFull } from "@/components/ui/logo";
 import { DISCORD_INVITE } from "@/lib/discord";
+import { GOOGLE_BUSINESS_URL, GOOGLE_REVIEW_URL } from "@/lib/google-business";
 
 const SERVICES = [
   { href: "/vendre", label: "Vendre" },
@@ -145,8 +146,30 @@ export function SiteFooter() {
             >
               villeurbanne@markusimmobilier.fr
             </a>
-            <span>87 rue Édouard Vaillant, 69100 Villeurbanne</span>
+            <a
+              href={GOOGLE_BUSINESS_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              data-umami-event="clic_fiche_google"
+              className="hover:text-blanc transition"
+            >
+              87 rue Édouard Vaillant, 69100 Villeurbanne
+            </a>
           </div>
+
+          {/* Avis Google — ouvre directement la fenêtre « Écrire un avis » de la fiche */}
+          <a
+            href={GOOGLE_REVIEW_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            data-umami-event="clic_laisser_avis"
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-[6px] border border-sauge text-blanc text-[12px] font-semibold uppercase tracking-[0.06em] no-underline transition hover:bg-sauge hover:-translate-y-0.5"
+          >
+            <svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor" aria-hidden="true">
+              <path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z" />
+            </svg>
+            Laisser un avis Google
+          </a>
 
           {/* Réseaux sociaux — centrés */}
           <div className="flex gap-3 flex-wrap justify-center">

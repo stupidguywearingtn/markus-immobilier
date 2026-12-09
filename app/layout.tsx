@@ -8,6 +8,7 @@ import { SiteFooter } from "@/components/layout/site-footer";
 import { ProviderTree } from "@/components/backoffice/ProviderTree";
 import { getPublishedFields } from "@/lib/supabase/content";
 import { AGENCY_ID } from "@/components/seo/json-ld";
+import { GOOGLE_BUSINESS_URL } from "@/lib/google-business";
 import "./globals.css";
 
 // Domaine canonique de production (www). Une seule version en canonique.
@@ -133,7 +134,10 @@ const jsonLd = {
     },
   ],
   areaServed: ["Villeurbanne", "Lyon", "Métropole de Lyon"],
+  // Fiche Google Business Profile (relevée le 09/12/2026, voir lib/google-business.ts).
+  hasMap: GOOGLE_BUSINESS_URL,
   sameAs: [
+    GOOGLE_BUSINESS_URL,
     "https://www.instagram.com/markusimmobilier/",
     "https://www.tiktok.com/@markusimmobilier",
     "https://x.com/markusimmo_",

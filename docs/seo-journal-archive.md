@@ -2,6 +2,33 @@
 
 > Entrées de plus de 30 jours déplacées depuis `SEO-JOURNAL.md` (règle : le journal dépasse 16 000 lignes). « État des lieux », « Techniques apprises » et « Erreurs commises et corrigées » restent dans le journal.
 
+## État des lieux du 07/12 (sorti du journal le 2026-12-09, remplacé par les relevés suivants)
+
+- **Sitemap** : 58 URL avant la session du 07/12 ; aucune page de l'éditeur hors
+  accueil. L'**accueil est servi par l'éditeur** (pas de `id="apropos"` dans le
+  HTML, section « Qui sommes-nous » absente) mais son `<title>` = `DEFAULT_TITLE`.
+- **Session Yanis du 07/12 (après le run principal)** : 8 commits, voir l'entrée
+  du jour. Sitemap passé à **58 URL** (−1 article redirigé, +`/vendre-meyzieu`).
+- **Performance accueil mobile (Lighthouse 13.7, mobile, production)** :
+  avant **78-80**, TBT 800-970 ms, 6,3 Mo ; après **76-91 (4 mesures, médiane
+  88)**, TBT 358-1 186 ms (médiane ~490), 0,68 Mo. LCP ~1,1-1,4 s, CLS 0.
+  ⚠️ Variance forte de la machine de mesure : comparer des médianes de 3+ runs.
+  Reste : l'hydratation React de l'accueil (~1,5 s de script sous 4× CPU).
+- **Requêtes commerciales** (jamais le nom de marque) : site absent de la page 1
+  sur « vendre appartement Villeurbanne » (6ᵉ relevé, 04/12 ; SERP 100 %
+  transactionnelle : pap, laforet, orpi, guy-hoquet, capifrance…). Recrutement :
+  SERP imprenable (job boards), ne pas investir.
+- **Santé** : 46 URL indexables en 200 ; parité `FAQPage` / FAQ visible saine sur
+  les 46 ; robots.txt laisse passer tous les robots IA ; pare-feu Vercel : à
+  vérifier par « Live URL » dans Bing Webmaster Tools (GEO h1).
+- **GEO** : Markus cité 0/10 (11ᵉ run GEO). Aucune présence tierce trouvable
+  (fiche Google Business : elle existe, voir backlog n°1 ; ni PagesJaunes, ni RealAdvisor, ni Leboncoin pro).
+- **Discord** : invitation `discord.gg/fSyn28G5U` morte (« Unknown Invite »,
+  code 10006, depuis ≥ 01/11) → **liens retirés le 07/12** (`07331a5`, accord de Yanis) ; source unique
+  `lib/discord.ts` (vide = rien d'affiché).
+  Si Tony fournit une invitation PERMANENTE : la remettre dans
+  `components/layout/site-footer.tsx` et `components/home/social.tsx`.
+
 ## Entrées de « Chantiers faits » sorties du journal le 2026-12-08 (règle des 14 jours)
 
 - **2026-11-25 (`e001ac4`)** — CONTENU. `vendre-appartement-lyon-etapes` devient la

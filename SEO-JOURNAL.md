@@ -14,10 +14,8 @@
 > = 10 lignes max. Quand « Chantiers faits » dépasse 14 jours, déplacer les
 > entrées les plus anciennes en tête de `docs/seo-journal-archive.md`.
 > Pas de « 2e déclenchement » journalisé : une ligne dans l'entrée du jour suffit.
-> ⚠️ **418 lignes au 08/12 malgré l'élagage** (2 entrées sorties, additions
-> compressées) : ce sont les DEUX INDEX du bas qui gonflent, de 2 à 4 lignes par
-> jour, et la règle dit de les garder ici. Chantier NON-CONTENU à prendre vers
-> la mi-décembre : compacter l'index « Techniques apprises » par thème.
+> ⚠️ Les DEUX INDEX du bas gonflent de 2 à 4 lignes par jour : les compacter par
+> thème à l'archivage du lundi 14/12 (sinon le fichier repasse au-dessus de 400).
 
 ---
 
@@ -29,11 +27,11 @@ Yanis ; la tâche SEO ne peut que préparer le site. Fiche d'actions prête :
 liens, temps, messages WhatsApp → document `markus-actions-tony.md` remis à Yanis
 le 07/12.
 
-1. **Fiche Google Business Profile** (Tony) — créer/revendiquer, catégories
-   « Agence immobilière » + « Service de gestion locative » + « Syndic de
-   copropriété », zone (Villeurbanne, Lyon 3/6, Meyzieu, Décines, Bron, Jonage,
-   Vaulx), photos, horaires. **Dès que l'URL existe** : l'ajouter au `sameAs`
-   (`app/layout.tsx`) + bouton « Laisser un avis » (tâche SEO, 10 min).
+1. **Fiche Google Business Profile** (Tony) — la fiche EXISTE (5,0 ★, 17 avis).
+   ✅ Site câblé le 09/12 (`sameAs` + `hasMap` + bouton « Laisser un avis Google »
+   en pied de page, `lib/google-business.ts`). Reste côté Tony : **horaires de
+   l'après-midi lun–ven 14h–19h** (Maps n'affiche que 9h–12h → « Fermé » l'après-midi),
+   catégories gestion locative + syndic, services, photos.
 2. **Avis Google réels** (Tony) — demander un avis à chaque client des 9 ventes
    de la galerie ; répondre en citant type de bien + quartier (modèles c2 dans
    `GEO-SUIVI.md`). Aucun faux avis, jamais.
@@ -92,48 +90,24 @@ le 07/12.
   occupe à lui seul « prix m2 Villeurbanne »** (une actualité par mois depuis
   2024). ⚠️ **Instrument** : WebSearch rend des résultats US, pas la SERP
   française — indicateur de corpus concurrent, jamais un rang.
-- **Contrôles d'usage du 07/12, tous au vert** (301 de l'article fusionné ;
-  `/vendre-meyzieu` 5 `Question` = 5 `<summary` ; `discord.gg` = 0 sur `/`).
 - **Sitemap** : 58 URL en production, **55 en local et c'est NORMAL** (3 annonces
   viennent de la base, non servies hors ligne). Ne pas rouvrir ce faux écart.
 
 **Au 2026-12-07 (lundi)** — synthèse du run principal + de la session de
 Yanis (voir entrée du jour).
 
-- **Sitemap** : 58 URL avant la session du 07/12 ; aucune page de l'éditeur hors
-  accueil. L'**accueil est servi par l'éditeur** (pas de `id="apropos"` dans le
-  HTML, section « Qui sommes-nous » absente) mais son `<title>` = `DEFAULT_TITLE`.
-- **Session Yanis du 07/12 (après le run principal)** : 8 commits, voir l'entrée
-  du jour. Sitemap passé à **58 URL** (−1 article redirigé, +`/vendre-meyzieu`).
-- **Performance accueil mobile (Lighthouse 13.7, mobile, production)** :
-  avant **78-80**, TBT 800-970 ms, 6,3 Mo ; après **76-91 (4 mesures, médiane
-  88)**, TBT 358-1 186 ms (médiane ~490), 0,68 Mo. LCP ~1,1-1,4 s, CLS 0.
-  ⚠️ Variance forte de la machine de mesure : comparer des médianes de 3+ runs.
-  Reste : l'hydratation React de l'accueil (~1,5 s de script sous 4× CPU).
 - **Core update de décembre 2026** : démarré le 24/11, toujours en cours au 07/12
   (J+13, tableau de bord d'état Google, colonne « Duration » = « Information »).
   **Ne rien conclure sur les positions tant qu'une durée n'est pas affichée.**
-- **Requêtes commerciales** (jamais le nom de marque) : site absent de la page 1
-  sur « vendre appartement Villeurbanne » (6ᵉ relevé, 04/12 ; SERP 100 %
-  transactionnelle : pap, laforet, orpi, guy-hoquet, capifrance…). Recrutement :
-  SERP imprenable (job boards), ne pas investir.
-- **Santé** : 46 URL indexables en 200 ; parité `FAQPage` / FAQ visible saine sur
-  les 46 ; robots.txt laisse passer tous les robots IA ; pare-feu Vercel : à
-  vérifier par « Live URL » dans Bing Webmaster Tools (GEO h1).
-- **GEO** : Markus cité 0/10 (11ᵉ run GEO). Aucune présence tierce trouvable
-  (ni Google Business, ni PagesJaunes, ni RealAdvisor, ni Leboncoin pro).
-- **Discord** : invitation `discord.gg/fSyn28G5U` morte (« Unknown Invite »,
-  code 10006, depuis ≥ 01/11) → **liens retirés le 07/12** (`07331a5`, accord de Yanis) ; source unique
-  `lib/discord.ts` (vide = rien d'affiché).
-  Si Tony fournit une invitation PERMANENTE : la remettre dans
-  `components/layout/site-footer.tsx` et `components/home/social.tsx`.
+- *(Sitemap, session Yanis, performance, requêtes, santé, GEO, Discord du 07/12 :
+  déplacés le 09/12 dans l'archive, section « État des lieux du 07/12 ».)*
 - **Gels de réécriture en cours** (règle interne des runs, en plus des 90 jours) :
   `capacite-emprunt-immobilier` → 22/12 ·
   `mandat-simple-ou-exclusif` → 20/12 · `charges-copropriete` → 18/12 ·
   `/estimation-immobiliere-lyon` → 15/12 · `cout-gestion-locative` → 13/12 ·
   `vendre-vite-lyon` → 11/12 · `vendre-appartement-lyon-etapes` → 09/12.
-- **Alternance des angles** : 08/12 = CONTENU (`capacite-emprunt-immobilier`) →
-  **le 09/12 doit être du NON-CONTENU** (maillage, balisage, technique).
+- **Alternance des angles** : 08/12 = CONTENU, 09/12 = NON-CONTENU (fiche Google
+  reliée) → le 10/12 peut être du CONTENU (priorités 1 et 2 d'abord).
   Veille du lundi faite le 07/12 → prochaine le 14/12.
 - **Pièges de contrôle à ne pas refaire** (les 3 plus coûteux) : compter avec
   `grep -o motif | wc -l` (le HTML est minifié, `grep -c` rend 1) ; suivre les
@@ -145,6 +119,12 @@ Yanis (voir entrée du jour).
 
 ## Chantiers faits (14 derniers jours)
 
+- **2026-12-09 (mercredi)** — NON-CONTENU, priorité 1. Client : rien (58 URL, accueil = `DEFAULT_TITLE`).
+  **Fiche Google reliée** : Place ID `ChIJcYtH5CbB9EcRn4uehth9ylI` / CID `5965719025330588575`
+  (réponse Maps : 17 avis, 87 Rue Edouard Vaillant, 9h–12h seulement) → `lib/google-business.ts`,
+  JSON-LD `sameAs` + `hasMap`, pied de page : adresse → fiche + bouton « Laisser un avis Google ».
+  Rien retiré. **NON fait** : `aggregateRating` (avis non affichés sur le site) ; bouton dans
+  l'accueil / `components/home/reviews.tsx` (page de Tony). Reste : horaires d'après-midi (Tony, lundi 14/12).
 - **2026-12-08 (mardi)** — CONTENU. **`capacite-emprunt-immobilier` : 285 →
   3 818 mots**, dernier article squelettique du corpus (2ᵉ = 2 070) et dernier
   sans `FAQPage`. **Angle** : lire les textes primaires que toute la SERP
@@ -163,8 +143,7 @@ Yanis (voir entrée du jour).
   partagé ; libellés raccourcis et une colonne retirée à la place ; (2) pas de
   remesure de `taxe-fonciere-vente-qui-paie` — 3 152 mots, FAQ et `HowTo` déjà
   là : **le backlog se trompait de candidat**.
-  ⛔ **Contrôle au prochain run** : `/blog/capacite-emprunt-immobilier` 200 avec
-  `Question` = 8 = `<summary`, `HowToStep` = 5, `dateModified` = `2026-12-08`.
+  ✅ Contrôlé le 09/12 en production : 200, `Question` 8 = `<summary` 8, `HowToStep` 5.
 - **2026-12-07 (session Yanis, après le run principal ; `bd5fdab` → `d6b4a30`)** —
   8 commits, tous servis en production (vérifié par `curl -sL`) :
   `bd5fdab` journal compacté (35 681 → < 400 lignes, archive intégrale) ·
@@ -181,9 +160,7 @@ Yanis (voir entrée du jour).
   recalculé, `lib/est-lyonnais.ts`, contrôle Villeurbanne identique).
   IndexNow pingé (14 URL, réponse 202). **Non fait (règle des 90 jours)** : H1 de
   `/vendre` et `/estimation`, titles Charpennes / Gratte-Ciel (dates en backlog n°7).
-  ⛔ **Ne pas refaire, ne pas défaire.** Contrôle d'usage au prochain run :
-  `/blog/gestion-locative-villeurbanne-deleguer-ou-non` → 301 ; `/vendre-meyzieu`
-  200 avec `"@type":"Question"` = 5 = `<summary` ; `discord.gg` = 0 sur `/`.
+  ⛔ **Ne pas refaire, ne pas défaire.** Contrôles d'usage verts le 08/12.
 - **2026-12-07 (run principal, `2729688`)** — NON-CONTENU. `/recrutement` reçoit son
   `BreadcrumbList` (seule route sur 21 sans) et sa ligne `llms.txt` ; 2 liens
   contextuels vers `/equipe` depuis `estimation-en-ligne-ou-agence` et
