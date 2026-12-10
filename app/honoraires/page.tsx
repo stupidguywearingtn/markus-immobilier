@@ -18,12 +18,12 @@ import { FaqBlock, type FaqItem } from "@/components/seo/faq-block";
 import { fmtDateFr, lastmodOf } from "@/lib/seo/lastmod";
 
 export const metadata: Metadata = {
-  title: "Nos honoraires — Barème complet",
+  title: "Frais d'agence à Villeurbanne : notre barème d'honoraires",
   description:
-    "Barème détaillé Transaction, Location et Gestion locative. Honoraires Markus Immobilier à Lyon et Villeurbanne, en toute transparence.",
+    "Frais d'agence Markus Immobilier à Villeurbanne : barème TTC de vente (à la charge du vendeur), de location et de gestion locative. Rien n'est dû sans vente.",
   alternates: { canonical: "/honoraires" },
   ...shareMeta({
-    title: "Nos honoraires — barème public complet",
+    title: "Frais d'agence à Villeurbanne : notre barème d'honoraires",
     description:
       "Vente, location, gestion locative : le barème détaillé de Markus Immobilier, affiché en toutes lettres, et qui paie quoi.",
     path: "/honoraires",
@@ -183,9 +183,9 @@ export default function HonorairesPage() {
       <JsonLd
         data={webPageLd({
           path: "/honoraires",
-          name: "Nos honoraires — Barème complet",
+          name: "Frais d'agence à Villeurbanne : notre barème d'honoraires",
           description:
-            "Barème détaillé Transaction, Location et Gestion locative de Markus Immobilier, à Lyon et Villeurbanne.",
+            "Frais d'agence de Markus Immobilier à Villeurbanne : barème TTC de vente (à la charge du vendeur), de location et de gestion locative.",
           dateModified: lastmodOf("/honoraires"),
         })}
       />
@@ -199,8 +199,8 @@ export default function HonorairesPage() {
       />
       <PageHero
         eyebrow="Transparence"
-        title={<>Nos <span className="grad-light">honoraires.</span></>}
-        lead="Barème complet, à jour, accessible. Transaction · Location · Gestion locative. Aucune zone grise."
+        title={<>Frais d&apos;agence : nos <span className="grad-light">honoraires.</span></>}
+        lead="À la vente, nos frais d'agence sont à la charge du vendeur : de 2 000 € à 9 000 € au forfait, puis de 6 % à 3 % du prix. Tout est TTC. Rien n'est dû si la vente ne se fait pas."
         illustration={
           <DrawOnScroll>
             <ContractIllust size={360} className="illust-on-dark" />

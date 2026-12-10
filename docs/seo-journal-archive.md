@@ -2,6 +2,17 @@
 
 > Entrées de plus de 30 jours déplacées depuis `SEO-JOURNAL.md` (règle : le journal dépasse 16 000 lignes). « État des lieux », « Techniques apprises » et « Erreurs commises et corrigées » restent dans le journal.
 
+## Chantiers faits — entrées sorties du journal le 2026-12-10
+
+- **2026-11-29 (`647a1e3`)** — CONTENU. `cout-gestion-locative` : sanction de
+  l'affichage des honoraires (L131-5 C. conso.), `FAQPage` ajoutée.
+- **2026-11-28 (`08c43c2`)** — NON-CONTENU. Un article sans lien entrant + un îlot
+  de trois pages qui ne se citaient qu'entre elles : maillés.
+- **2026-11-27 (`1c6dea4`)** — CONTENU. `vendre-vite-lyon` devient l'audit des délais
+  de vente publiés, source par source.
+- **2026-11-26 (`d5d1826`)** — GEO. `HowTo.name` balisé sur 13 articles mais écrit
+  sur 2 seulement : rendu visible partout.
+
 ## État des lieux du 07/12 (sorti du journal le 2026-12-09, remplacé par les relevés suivants)
 
 - **Sitemap** : 58 URL avant la session du 07/12 ; aucune page de l'éditeur hors

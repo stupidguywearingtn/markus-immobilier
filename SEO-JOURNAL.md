@@ -51,7 +51,8 @@ le 07/12.
    on ne touche pas. Textes prêts à coller pour Tony dans le document du 07/12.
 6. **Cannibalisation** — traitée le 07/12 (`9ce4c55`, voir entrée). À surveiller dans la
    Search Console (tâche hebdo du lundi) : `/gestion-locative`, `/faire-gerer`,
-   `/acheter`, `/estimation` ne doivent plus partager leurs requêtes.
+   `/acheter`, `/estimation` ne doivent plus partager leurs requêtes. « frais d'agence
+   Villeurbanne » → `/honoraires` depuis le 10/12 (title + H1).
 7. **Titles / H1 bloqués par la règle des 90 jours** (ne pas toucher avant) :
    `/vendre` H1 slogan « Vendre, et savoir ce qu'il reste. » → libre le
    **07/02/2027** ; `/estimation` H1 « Estimez votre bien en moins de 2 minutes. »
@@ -106,8 +107,8 @@ Yanis (voir entrée du jour).
   `mandat-simple-ou-exclusif` → 20/12 · `charges-copropriete` → 18/12 ·
   `/estimation-immobiliere-lyon` → 15/12 · `cout-gestion-locative` → 13/12 ·
   `vendre-vite-lyon` → 11/12 · `vendre-appartement-lyon-etapes` → 09/12.
-- **Alternance des angles** : 08/12 = CONTENU, 09/12 = NON-CONTENU (fiche Google
-  reliée) → le 10/12 peut être du CONTENU (priorités 1 et 2 d'abord).
+- **Alternance des angles** : 08/12 = CONTENU, 09/12 et 10/12 = NON-CONTENU (fiche
+  Google, `/honoraires`) → le 11/12 peut être du CONTENU (priorités 1 et 2 d'abord).
   Veille du lundi faite le 07/12 → prochaine le 14/12.
 - **Pièges de contrôle à ne pas refaire** (les 3 plus coûteux) : compter avec
   `grep -o motif | wc -l` (le HTML est minifié, `grep -c` rend 1) ; suivre les
@@ -119,6 +120,13 @@ Yanis (voir entrée du jour).
 
 ## Chantiers faits (14 derniers jours)
 
+- **2026-12-10 (jeudi)** — NON-CONTENU, priorité 2. Client : rien (58 URL, aucune page de l'éditeur, accueil = `DEFAULT_TITLE`).
+  **`/honoraires` prend « frais d'agence Villeurbanne »** (requête suivie, aucune page ne la portait) : title
+  « Nos honoraires — Barème complet » (31 car., sans requête) → « Frais d'agence à Villeurbanne : notre barème
+  d'honoraires » (57) ; H1 « Nos honoraires. » → « Frais d'agence : nos honoraires. » ; lead slogan (« Aucune zone
+  grise ») remplacé par une réponse directe tirée du barème (2 000–9 000 € au forfait, puis 6 → 3 %, rien sans vente) ;
+  description, `WebPage.name`, ligne `llms.txt`. Title et H1 inchangés depuis mai (règle 90 j OK). `lastmod` NON avancé :
+  la page l'affiche comme « barème mis à jour », ce serait faux. Annuaires : Markus toujours absent (Leboncoin 21409 = Decultieux).
 - **2026-12-09 (mercredi)** — NON-CONTENU, priorité 1. Client : rien (58 URL, accueil = `DEFAULT_TITLE`).
   **Fiche Google reliée** : Place ID `ChIJcYtH5CbB9EcRn4uehth9ylI` / CID `5965719025330588575`
   (réponse Maps : 17 avis, 87 Rue Edouard Vaillant, 9h–12h seulement) → `lib/google-business.ts`,
@@ -179,16 +187,8 @@ Yanis (voir entrée du jour).
   `HowTo` (3).
 - **2026-11-30 (`d47fc73`)** — NON-CONTENU. La page « agence immobilière
   Villeurbanne » ne recevait aucun lien du blog : liens posés.
-- **2026-11-29 (`647a1e3`)** — CONTENU. `cout-gestion-locative` : sanction de
-  l'affichage des honoraires (L131-5 C. conso.), `FAQPage` ajoutée.
-- **2026-11-28 (`08c43c2`)** — NON-CONTENU. Un article sans lien entrant + un îlot
-  de trois pages qui ne se citaient qu'entre elles : maillés.
-- **2026-11-27 (`1c6dea4`)** — CONTENU. `vendre-vite-lyon` devient l'audit des délais
-  de vente publiés, source par source.
-- **2026-11-26 (`d5d1826`)** — GEO. `HowTo.name` balisé sur 13 articles mais écrit
-  sur 2 seulement : rendu visible partout.
 
-Antérieur au 26/11 : `docs/seo-journal-archive.md`.
+Antérieur au 30/11 : `docs/seo-journal-archive.md`.
 
 ---
 
