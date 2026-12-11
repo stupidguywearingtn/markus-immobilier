@@ -19,7 +19,7 @@
 
 ---
 
-## TOP 10 BACKLOG (priorisé, mis à jour le 2026-12-07)
+## TOP 10 BACKLOG (priorisé, mis à jour le 2026-12-11)
 
 **Hors-site d'abord** (c'est là que Markus perd : 0/10 sur les questions posées aux
 IA, 11 runs GEO de suite — voir `GEO-SUIVI.md`). Ces actions viennent de Tony ou
@@ -108,7 +108,7 @@ Yanis (voir entrée du jour).
   `/estimation-immobiliere-lyon` → 15/12 · `cout-gestion-locative` → 13/12 ·
   `vendre-vite-lyon` → 11/12 · `vendre-appartement-lyon-etapes` → 09/12.
 - **Alternance des angles** : 08/12 = CONTENU, 09/12 et 10/12 = NON-CONTENU (fiche
-  Google, `/honoraires`) → le 11/12 peut être du CONTENU (priorités 1 et 2 d'abord).
+  Google, `/honoraires`), 11/12 = CONTENU (`/estimation-immobiliere-villeurbanne` au S1 2026) → le 12/12 = NON-CONTENU.
   Veille du lundi faite le 07/12 → prochaine le 14/12.
 - **Pièges de contrôle à ne pas refaire** (les 3 plus coûteux) : compter avec
   `grep -o motif | wc -l` (le HTML est minifié, `grep -c` rend 1) ; suivre les
@@ -120,6 +120,14 @@ Yanis (voir entrée du jour).
 
 ## Chantiers faits (14 derniers jours)
 
+- **2026-12-11 (vendredi)** — CONTENU, priorité 2. Client : rien (58 URL, aucune page de l'éditeur, accueil = `DEFAULT_TITLE`).
+  GEO-SUIVI du 10/12 : aucune page recommandée → rien à exécuter. **`/estimation-immobiliere-villeurbanne`** (requête suivie
+  « estimation Villeurbanne », 90 jours atteints ce jour) répondait « combien vaut un appartement aujourd'hui » avec 2025 seul
+  et laissait lire une reprise (+1,5 %), contre l'article prix qui publie −1,4 % au S1 2026 depuis le 06/11. Réponse directe,
+  lead, 3 réponses FAQ, description, `llms.txt` passés au S1 2026 (3 500 €/m², 940 ventes, T2 165 000 €, T3 222 550 €), chiffres
+  repris de l'article (DGFiP brut du 12/10). Repères par quartier gardés en 2025 (un semestre trop mince). Rien retiré.
+  `159f6c0`, servi en ligne, sitemap `lastmod` 11/12, IndexNow 200. **NON fait** : title/H1 (déjà conformes) ; aucune autre page
+  ne cite « +1,5 % » comme tendance (`grep` sur `app/`). Prochain run = NON-CONTENU ; `/equipe` H1 libre le 12/12.
 - **2026-12-10 (jeudi)** — NON-CONTENU, priorité 2. Client : rien (58 URL, aucune page de l'éditeur, accueil = `DEFAULT_TITLE`).
   **`/honoraires` prend « frais d'agence Villeurbanne »** (requête suivie, aucune page ne la portait) : title
   « Nos honoraires — Barème complet » (31 car., sans requête) → « Frais d'agence à Villeurbanne : notre barème
@@ -309,16 +317,7 @@ Antérieur au 30/11 : `docs/seo-journal-archive.md`.
 - 2026-09-21 — Méthode : le détecteur de collages du 18/09 a un angle mort, et la relecture humaine reste obligatoire
 - 2026-09-20 — Méthode : un commentaire de code n'est pas une mesure, et un audit ne vaut que par la liste des signaux qu'il regarde
 - 2026-09-18 — Méthode : un contenu publié n'est vérifié que dans le HTML **rendu**, jamais dans le source
-- 2026-09-17 — Méthode : auditer un site par ce qu'il déclare, et neutraliser sans supprimer
-- 2026-09-16 — Méthode : un lien interne se justifie par la phrase, pas par la cible
-- 2026-09-15 — Veille (rattrapage du lundi manqué) : deux résultats qui changent la stratégie, dont un contre nous
-- 2026-09-13 — Méthode : baliser une entité, et ne jamais baliser plus que ce qu'on voit
-- 2026-09-12 — Méthode : chercher la réponse qu'on possède déjà sans la publier
-- 2026-09-11 — Méthode : chiffrer ce que les concurrents se contentent d'affirmer
-- 2026-09-10 — Méthode : modifier un gabarit partagé et le prouver inoffensif
-- 2026-09-09 — Méthode : produire de la donnée neuve sans nouveau calcul
-- 2026-09-08 — Méthode : garantir la correspondance JSON-LD ↔ contenu visible
-- 2026-09-07 — Veille GEO (lundi)
+- 2026-09-07 → 09-17 — Méthodes de base (titre complet par date dans l'archive) : auditer par ce que le site déclare ; lien justifié par la phrase ; baliser une entité sans dépasser le visible ; publier la réponse qu'on possède déjà ; chiffrer ce que les concurrents affirment ; gabarit partagé prouvé inoffensif ; donnée neuve sans nouveau calcul ; JSON-LD = visible ; veille GEO du 07/09 et du 15/09.
 - Méthode réutilisable — recalculer un prix au m² local
 
 ---
