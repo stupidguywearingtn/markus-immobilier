@@ -39,7 +39,7 @@ export const PAGE_LASTMOD: Record<string, string> = {
   "/acheter": "2026-12-07",
   "/gestion-locative": "2026-12-07",
   "/estimation-immobiliere-lyon": "2026-12-01",
-  "/estimation-immobiliere-villeurbanne": "2026-09-12",
+  "/estimation-immobiliere-villeurbanne": "2026-12-11",
   "/agence-immobiliere-villeurbanne": "2026-12-07",
   "/agence-immobiliere-gratte-ciel": "2026-11-06",
   "/agence-immobiliere-charpennes": "2026-10-04",

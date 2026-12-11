@@ -28,9 +28,11 @@ import { lastmodOf } from "@/lib/seo/lastmod";
  *    l'estimer », les repères chiffrés par quartier appliqués à une estimation.
  *
  * ⚠️ Tous les chiffres viennent du calcul DVF publié dans l'article prix
- * (ventes 2025, extraction du 7 septembre 2026). Ne jamais en écrire un qui ne
- * vienne pas de là — et si on republie, tout recalculer (DVF est révisée
- * rétroactivement).
+ * (ventes 2025, extraction du 7 septembre 2026 ; premier semestre 2026, fichier
+ * brut DGFiP publié le 12/10/2026, extraction du 6 novembre 2026). Ne jamais en
+ * écrire un qui ne vienne pas de là — et si on republie, tout recalculer (DVF
+ * est révisée rétroactivement). Les repères PAR QUARTIER restent ceux de 2025 :
+ * un semestre est trop mince pour une médiane de quartier.
  */
 
 const UPDATED = lastmodOf("/estimation-immobiliere-villeurbanne");
@@ -38,7 +40,7 @@ const UPDATED = lastmodOf("/estimation-immobiliere-villeurbanne");
 export const metadata: Metadata = {
   title: "Estimation immobilière à Villeurbanne — gratuite en 2 min",
   description:
-    "Estimation immobilière gratuite à Villeurbanne, basée sur les ventes réelles (DVF) : médiane 3 567 €/m² en 2025, repères par quartier, valeur de vente, loyer et rendement en moins de 2 minutes.",
+    "Estimation immobilière gratuite à Villeurbanne, basée sur les ventes réelles (DVF) : 3 567 €/m² en 2025, 3 500 €/m² au 1er semestre 2026, repères par quartier, estimation en moins de 2 minutes.",
   alternates: { canonical: "/estimation-immobiliere-villeurbanne" },
   ...shareMeta({
     title: "Estimation immobilière à Villeurbanne — gratuite en 2 min",
@@ -68,7 +70,7 @@ const ETAPES = [
 const FAQ: FaqItem[] = [
   {
     q: "Combien vaut un appartement à Villeurbanne en 2026 ?",
-    a: "La médiane est de 3 567 €/m², calculée sur les 1 875 ventes d'appartements réellement signées à Villeurbanne en 2025 (base DVF, dernière année complète publiée). Selon le quartier, elle va de 2 738 €/m² à Cyprian – Les Brosses à 3 923 €/m² à Ferrandière – Maisons-Neuves.",
+    a: "Sur le premier semestre 2026, dernière période publiée, la médiane des appartements vendus à Villeurbanne est de 3 500 €/m², sur 940 ventes, en recul de 1,4 % sur un an. Sur l'année 2025, dernière année complète, elle était de 3 567 €/m² sur 1 875 ventes (base DVF). Selon le quartier, la médiane 2025 va de 2 738 €/m² à Cyprian – Les Brosses à 3 923 €/m² à Ferrandière – Maisons-Neuves.",
   },
   {
     q: "L'estimation en ligne de Markus Immobilier est-elle vraiment gratuite ?",
@@ -76,7 +78,7 @@ const FAQ: FaqItem[] = [
   },
   {
     q: "Combien vaut un T3 à Villeurbanne ?",
-    a: "Un T3 s'est vendu 226 250 € en médiane à Villeurbanne en 2025, pour une surface médiane de 65 m² (soit 3 494 €/m²), sur 578 ventes. Selon le quartier, un T3 de 65 m² se situe plutôt autour de 178 000 € à Cyprian – Les Brosses et de 255 000 € à Ferrandière – Maisons-Neuves.",
+    a: "Un T3 s'est vendu 226 250 € en médiane à Villeurbanne en 2025, pour une surface médiane de 65 m² (soit 3 494 €/m²), sur 578 ventes. Selon le quartier, un T3 de 65 m² se situe plutôt autour de 178 000 € à Cyprian – Les Brosses et de 255 000 € à Ferrandière – Maisons-Neuves. Au premier semestre 2026, la médiane T3 est de 222 550 € pour 64 m² (3 434 €/m²), sur 294 ventes.",
   },
   {
     q: "Sur quelles données repose l'estimation ?",
@@ -88,7 +90,7 @@ const FAQ: FaqItem[] = [
   },
   {
     q: "Faut-il faire estimer son bien avant de le mettre en vente à Villeurbanne ?",
-    a: "Oui, car le marché ne rattrape plus les erreurs de prix. Après trois années de baisse, la médiane est repartie de +1,5 % entre 2024 et 2025 et le nombre de ventes de +14 % : il y a des acheteurs, mais ils comparent. Un bien affiché au-dessus de sa valeur stagne, puis se vend en dessous après plusieurs baisses successives.",
+    a: "Oui, car le marché ne rattrape plus les erreurs de prix. Après trois années de baisse, la médiane est repartie de +1,5 % entre 2024 et 2025, puis a reculé de 1,4 % au premier semestre 2026 (3 500 €/m²). Le nombre de ventes, lui, progresse : +14 % en 2025, +4,7 % au premier semestre 2026. Il y a des acheteurs, mais ils comparent. Un bien affiché au-dessus de sa valeur stagne, puis se vend en dessous après plusieurs baisses successives.",
   },
 ];
 
@@ -210,7 +212,7 @@ export default function EstimationVilleurbannePage() {
             Estimation immobilière à <span className="grad-light">Villeurbanne.</span>
           </>
         }
-        lead="Combien vaut votre bien à Villeurbanne ? La médiane s'établit à 3 567 €/m² sur les ventes de 2025 — mais elle varie de 2 738 à 3 923 €/m² selon le quartier. Obtenez votre fourchette précise, gratuitement, en moins de 2 minutes."
+        lead="Combien vaut votre bien à Villeurbanne ? La médiane s'établit à 3 500 €/m² sur les ventes du premier semestre 2026 (3 567 €/m² sur 2025) — mais elle varie de 2 738 à 3 923 €/m² selon le quartier. Obtenez votre fourchette précise, gratuitement, en moins de 2 minutes."
         illustration={
           <DrawOnScroll>
             <KeysIllust size={340} className="illust-on-dark" />
@@ -225,14 +227,30 @@ export default function EstimationVilleurbannePage() {
             body: (
               <>
                 <p>
-                  Le prix médian d&apos;un appartement à Villeurbanne est de{" "}
-                  <strong>3 567 €/m²</strong>, calculé sur les{" "}
-                  <strong>1 875 ventes réellement signées en 2025</strong> (base
-                  DVF, dernière année complète publiée). Pour une maison, la
-                  médiane est de <strong>4 186 €/m²</strong>. Selon le quartier,
-                  la médiane appartement va de 2 738 à 3 923 €/m².
+                  Un appartement se vend aujourd&apos;hui à Villeurbanne autour
+                  de <strong>3 500 €/m²</strong> : c&apos;est la médiane des{" "}
+                  <strong>940 ventes du premier semestre 2026</strong>, dernière
+                  période publiée, en recul de <strong>1,4 %</strong> sur un an.
+                  Sur l&apos;année 2025 complète, la médiane était de{" "}
+                  <strong>3 567 €/m²</strong> sur{" "}
+                  <strong>1 875 ventes réellement signées</strong> (base DVF), et
+                  de <strong>4 186 €/m²</strong> pour une maison. Selon le
+                  quartier, la médiane appartement 2025 va de 2 738 à 3 923 €/m².
                 </p>
                 <RepereTable />
+                <p>
+                  Le recul de 2026 porte surtout sur les deux biens les plus
+                  vendus de la commune. Au premier semestre, un{" "}
+                  <strong>T2</strong> s&apos;est vendu <strong>165 000 €</strong>{" "}
+                  en médiane pour 46 m² (3 731 €/m², −1,4 % sur un an) et un{" "}
+                  <strong>T3</strong> <strong>222 550 €</strong> pour 64 m²
+                  (3 434 €/m², −0,8 %). Les repères par quartier ci-dessus restent
+                  ceux de l&apos;année 2025 : un semestre ne compte pas assez de
+                  ventes pour une médiane de quartier fiable. Source : fichier
+                  brut des valeurs foncières de la DGFiP, « Valeurs foncières 2026
+                  – Premier semestre », publié le 12 octobre 2026 sur
+                  data.gouv.fr ; calcul Markus Immobilier.
+                </p>
                 <p>
                   Ces repères servent à savoir si vous êtes dans le bon ordre de
                   grandeur, pas à fixer un prix : à l&apos;intérieur d&apos;un
@@ -382,10 +400,12 @@ export default function EstimationVilleurbannePage() {
                 en vente est devenu décisif, parce que le marché ne rattrape
                 plus les erreurs de prix. Après trois années de baisse, la
                 médiane villeurbannaise est
-                remontée de <strong>+1,5 % entre 2024 et 2025</strong>, et le
-                nombre de ventes de <strong>+14 %</strong> (1 875 contre 1 648) :
-                il y a des acheteurs, mais ils comparent bien mieux qu&apos;en
-                2021. Un bien affiché 10 % au-dessus de sa valeur ne trouve pas
+                remontée de <strong>+1,5 % entre 2024 et 2025</strong>, puis a
+                reculé de <strong>1,4 %</strong> au premier semestre 2026. Le
+                nombre de ventes, lui, continue de monter :{" "}
+                <strong>+14 %</strong> en 2025 (1 875 contre 1 648) et{" "}
+                <strong>+4,7 %</strong> au premier semestre 2026. Il y a des
+                acheteurs, mais ils comparent bien mieux qu&apos;en 2021. Un bien affiché 10 % au-dessus de sa valeur ne trouve pas
                 preneur en attendant que le marché monte — il stagne, puis se
                 vend en dessous de son prix réel après plusieurs baisses. Une
                 fois la fourchette connue, notre page{" "}
