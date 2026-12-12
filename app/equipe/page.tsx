@@ -38,8 +38,16 @@ export default async function EquipePage() {
       />
       <PageHero
         eyebrow="Les visages"
-        title={<>Notre <span className="grad-light">équipe.</span></>}
-        lead="Une équipe locale, joignable, qui partage la même exigence : votre projet, conduit avec sérieux."
+        subtitle="Notre équipe."
+        title={
+          <>
+            Vos conseillers immobiliers{" "}
+            <span className="grad-light">à Villeurbanne.</span>
+          </>
+        }
+        lead={`${listNames(team.map((m) => `${m.prenom} ${formatNom(m.nom)}`))} : ${
+          team.length > 1 ? "vos interlocuteurs directs" : "votre interlocuteur direct"
+        } chez Markus Immobilier, agence indépendante installée depuis 7 ans au 87 rue Édouard Vaillant, à Villeurbanne. Plus de 250 biens accompagnés.`}
         illustration={
           <DrawOnScroll>
             <BuildingIllust size={340} className="illust-on-dark" />
@@ -67,4 +75,17 @@ export default async function EquipePage() {
       </section>
     </>
   );
+}
+
+/** « PISTILLI » → « Pistilli » (les noms sont saisis en capitales dans /admin/equipe). */
+function formatNom(nom: string): string {
+  return nom
+    .toLowerCase()
+    .replace(/(^|[\s-])(\p{L})/gu, (_, sep: string, c: string) => sep + c.toUpperCase());
+}
+
+/** « Tony », « Tony et David », « Tony, David et Léa ». */
+function listNames(names: string[]): string {
+  if (names.length <= 1) return names[0] ?? "L'équipe";
+  return `${names.slice(0, -1).join(", ")} et ${names[names.length - 1]}`;
 }

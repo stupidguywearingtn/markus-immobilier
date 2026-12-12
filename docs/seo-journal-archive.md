@@ -2,6 +2,23 @@
 
 > Entrées de plus de 30 jours déplacées depuis `SEO-JOURNAL.md` (règle : le journal dépasse 16 000 lignes). « État des lieux », « Techniques apprises » et « Erreurs commises et corrigées » restent dans le journal.
 
+
+## Chantiers faits déplacés le 2026-12-12 (30/11 → 04/12)
+
+- **2026-12-04 (`b5c8300`)** — NON-CONTENU. `/faire-gerer` (2 liens blog, page argent
+  la plus pauvre) reçoit 2 liens contextuels de plus.
+- **2026-12-03 (`6c29e4b`)** — CONTENU ABANDONNÉ, documentation seule : le loyer de
+  référence publié (14,6 €/m²) est charges comprises, pas une médiane, et ne
+  correspond à aucun millésime. Notification envoyée. Voir backlog n°8.
+- **2026-12-02 (`15bad4a`)** — NON-CONTENU. 4 liens contextuels du blog vers
+  `/estimation-immobiliere-lyon` (seule page argent à zéro lien blog).
+- **2026-12-01 (`73da564`)** — CONTENU. `/estimation-immobiliere-lyon` : médianes DVF
+  par arrondissement + dispersion interne ; 1 557 → 2 651 mots, `FAQPage` (6),
+  `HowTo` (3).
+- **2026-11-30 (`d47fc73`)** — NON-CONTENU. La page « agence immobilière
+  Villeurbanne » ne recevait aucun lien du blog : liens posés.
+
+
 ## Chantiers faits — entrées sorties du journal le 2026-12-10
 
 - **2026-11-29 (`647a1e3`)** — CONTENU. `cout-gestion-locative` : sanction de

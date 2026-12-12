@@ -56,9 +56,10 @@ le 07/12.
 7. **Titles / H1 bloqués par la règle des 90 jours** (ne pas toucher avant) :
    `/vendre` H1 slogan « Vendre, et savoir ce qu'il reste. » → libre le
    **07/02/2027** ; `/estimation` H1 « Estimez votre bien en moins de 2 minutes. »
-   → libre le **13/12/2026** (cible : « Estimation immobilière en ligne gratuite ») ; `/agence-immobiliere-charpennes` title 70 car. → libre le
+   → libre le **13/12/2026** (cible : « Estimation immobilière en ligne gratuite » — prochain run NON-CONTENU
+   possible ; title déjà porteur, ne toucher qu'au H1 + sous-titre) ; `/agence-immobiliere-charpennes` title 70 car. → libre le
    **02/01/2027** ; `/agence-immobiliere-gratte-ciel` title 64 car. → libre le
-   **04/02/2027** ; `/equipe` H1 « Notre équipe. » → libre le **12/12/2026**.
+   **04/02/2027** ; `/equipe` H1 ✅ fait le 12/12.
 8. **Loyer de référence mal libellé** (chantier n°1 du site depuis le 03/12) —
    la carte des loyers est charges comprises, n'est pas une médiane, 14,6 ne
    correspond à aucun millésime. **Bloqué** : `lib/loyers.ts` alimente l'outil
@@ -120,6 +121,15 @@ Yanis (voir entrée du jour).
 
 ## Chantiers faits (14 derniers jours)
 
+- **2026-12-12 (samedi)** — NON-CONTENU, priorité 2. Client : rien (58 URL, aucune page de l'éditeur, accueil = `DEFAULT_TITLE`).
+  GEO-SUIVI du 10/12 : aucune page recommandée. **`/equipe` : H1 aligné sur son title** (90 jours atteints ce jour) :
+  H1 « Notre équipe. » → « Vos conseillers immobiliers à Villeurbanne. », « Notre équipe. » passe en `subtitle` (motif
+  `/recrutement`). Lead slogan (« Une équipe locale, joignable… », aucune information) **retiré** et remplacé par une
+  réponse directe construite depuis `getTeam()` (noms à jour si Tony modifie l'équipe) + chiffres validés (7 ans,
+  87 rue Édouard Vaillant, 250+ biens). JSON-LD `teamLd` inchangé. Ne vise pas « agence immobilière Villeurbanne »
+  (arbitrage du 07/12). 390 px : pas de défilement horizontal. **NON fait** : GEO-SUIVI signale que le NOM de la fiche
+  Google (« … - Agence immobilière à Villeurbanne ») enfreint le règlement Google (risque de suspension) → à mettre dans
+  l'email du lundi 14/12 avec les horaires d'après-midi, pas d'email séparé un samedi.
 - **2026-12-11 (vendredi)** — CONTENU, priorité 2. Client : rien (58 URL, aucune page de l'éditeur, accueil = `DEFAULT_TITLE`).
   GEO-SUIVI du 10/12 : aucune page recommandée → rien à exécuter. **`/estimation-immobiliere-villeurbanne`** (requête suivie
   « estimation Villeurbanne », 90 jours atteints ce jour) répondait « combien vaut un appartement aujourd'hui » avec 2025 seul
@@ -183,20 +193,7 @@ Yanis (voir entrée du jour).
   `ou-acheter-villeurbanne-quartiers`. Aucun `JobPosting` (pas de dates fournies).
 - **2026-12-06 (`748a889`)** — CONTENU. `mandat-simple-ou-exclusif` reçoit les
   médianes DVF par quartier (7 médianes + 7 `n`) et une FAQ de 7 questions.
-- **2026-12-04 (`b5c8300`)** — NON-CONTENU. `/faire-gerer` (2 liens blog, page argent
-  la plus pauvre) reçoit 2 liens contextuels de plus.
-- **2026-12-03 (`6c29e4b`)** — CONTENU ABANDONNÉ, documentation seule : le loyer de
-  référence publié (14,6 €/m²) est charges comprises, pas une médiane, et ne
-  correspond à aucun millésime. Notification envoyée. Voir backlog n°8.
-- **2026-12-02 (`15bad4a`)** — NON-CONTENU. 4 liens contextuels du blog vers
-  `/estimation-immobiliere-lyon` (seule page argent à zéro lien blog).
-- **2026-12-01 (`73da564`)** — CONTENU. `/estimation-immobiliere-lyon` : médianes DVF
-  par arrondissement + dispersion interne ; 1 557 → 2 651 mots, `FAQPage` (6),
-  `HowTo` (3).
-- **2026-11-30 (`d47fc73`)** — NON-CONTENU. La page « agence immobilière
-  Villeurbanne » ne recevait aucun lien du blog : liens posés.
-
-Antérieur au 30/11 : `docs/seo-journal-archive.md`.
+Antérieur au 06/12 : `docs/seo-journal-archive.md`.
 
 ---
 
