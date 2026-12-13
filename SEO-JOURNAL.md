@@ -19,7 +19,7 @@
 
 ---
 
-## TOP 10 BACKLOG (priorisé, mis à jour le 2026-12-11)
+## TOP 10 BACKLOG (priorisé, mis à jour le 2026-12-13)
 
 **Hors-site d'abord** (c'est là que Markus perd : 0/10 sur les questions posées aux
 IA, 11 runs GEO de suite — voir `GEO-SUIVI.md`). Ces actions viennent de Tony ou
@@ -55,9 +55,7 @@ le 07/12.
    Villeurbanne » → `/honoraires` depuis le 10/12 (title + H1).
 7. **Titles / H1 bloqués par la règle des 90 jours** (ne pas toucher avant) :
    `/vendre` H1 slogan « Vendre, et savoir ce qu'il reste. » → libre le
-   **07/02/2027** ; `/estimation` H1 « Estimez votre bien en moins de 2 minutes. »
-   → libre le **13/12/2026** (cible : « Estimation immobilière en ligne gratuite » — prochain run NON-CONTENU
-   possible ; title déjà porteur, ne toucher qu'au H1 + sous-titre) ; `/agence-immobiliere-charpennes` title 70 car. → libre le
+   **07/02/2027** ; `/estimation` H1 ✅ fait le 13/12 (prochaine retouche ≥ 13/03/2027) ; `/agence-immobiliere-charpennes` title 70 car. → libre le
    **02/01/2027** ; `/agence-immobiliere-gratte-ciel` title 64 car. → libre le
    **04/02/2027** ; `/equipe` H1 ✅ fait le 12/12.
 8. **Loyer de référence mal libellé** (chantier n°1 du site depuis le 03/12) —
@@ -109,7 +107,7 @@ Yanis (voir entrée du jour).
   `/estimation-immobiliere-lyon` → 15/12 · `cout-gestion-locative` → 13/12 ·
   `vendre-vite-lyon` → 11/12 · `vendre-appartement-lyon-etapes` → 09/12.
 - **Alternance des angles** : 08/12 = CONTENU, 09/12 et 10/12 = NON-CONTENU (fiche
-  Google, `/honoraires`), 11/12 = CONTENU (`/estimation-immobiliere-villeurbanne` au S1 2026) → le 12/12 = NON-CONTENU.
+  Google, `/honoraires`), 11/12 = CONTENU, 12/12 et 13/12 = NON-CONTENU (`/equipe`, `/estimation` H1) → le 14/12 = lundi (mesure + email).
   Veille du lundi faite le 07/12 → prochaine le 14/12.
 - **Pièges de contrôle à ne pas refaire** (les 3 plus coûteux) : compter avec
   `grep -o motif | wc -l` (le HTML est minifié, `grep -c` rend 1) ; suivre les
@@ -121,6 +119,13 @@ Yanis (voir entrée du jour).
 
 ## Chantiers faits (14 derniers jours)
 
+- **2026-12-13 (dimanche)** — NON-CONTENU, priorité 2. Client : rien (58 URL, aucune page de l'éditeur, accueil = `DEFAULT_TITLE`).
+  GEO-SUIVI du 10/12 : aucune page recommandée. **`/estimation` : H1 aligné sur son title** (90 jours atteints ce jour, arbitrage
+  29/10 « estimation en ligne gratuite » → `/estimation`) : H1 « Estimez votre bien en moins de 2 minutes. » → « Estimation
+  immobilière en ligne gratuite. » ; le slogan passe en `subtitle` (« Votre bien estimé en moins de 2 minutes. », motif `/equipe`).
+  Rien retiré, lead, title, JSON-LD et outil (formulaire, `lib/dvf.ts`, `lib/estimation.ts`) **intacts**. Aucune autre page n'a ce H1
+  (`/estimation-immobiliere-lyon` = « … à Lyon »). 390 px : pas de défilement horizontal. **NON fait** : email à Yanis (lundi 14/12 :
+  horaires d'après-midi + nom de la fiche Google + positions + archivage du journal et compactage des 2 index).
 - **2026-12-12 (samedi)** — NON-CONTENU, priorité 2. Client : rien (58 URL, aucune page de l'éditeur, accueil = `DEFAULT_TITLE`).
   GEO-SUIVI du 10/12 : aucune page recommandée. **`/equipe` : H1 aligné sur son title** (90 jours atteints ce jour) :
   H1 « Notre équipe. » → « Vos conseillers immobiliers à Villeurbanne. », « Notre équipe. » passe en `subtitle` (motif

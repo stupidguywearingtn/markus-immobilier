@@ -73,10 +73,11 @@ export default function EstimationPage() {
         eyebrow="★ Outil n°1"
         title={
           <>
-            Estimez votre bien en moins de{" "}
-            <span className="grad-light">2 minutes.</span>
+            Estimation immobilière en ligne{" "}
+            <span className="grad-light">gratuite.</span>
           </>
         }
+        subtitle="Votre bien estimé en moins de 2 minutes."
         lead={
           <>
             Un outil complet, sur-mesure, qui vous envoie un rapport PDF
