@@ -3,6 +3,188 @@
 > Entrées de plus de 30 jours déplacées depuis `SEO-JOURNAL.md` (règle : le journal dépasse 16 000 lignes). « État des lieux », « Techniques apprises » et « Erreurs commises et corrigées » restent dans le journal.
 
 
+## Index du journal avant compactage du 2026-12-14 (texte intégral, rien supprimé)
+
+### Techniques apprises (index — détail dans l'archive)
+
+*Nouvelle technique = une entrée courte ici (5 lignes max, source + date).*
+
+- 2026-12-08 — **Légifrance n'est plus muré : il répond à WebFetch quand `curl`
+  reçoit 403.** Six semaines de journal écrivent « Légifrance 403 » sur le seul
+  témoignage de `curl`. Idem pour les PDF de l'ACPR, que WebFetch dépose sur
+  disque (`pdftotext -layout` ensuite). Vraiment fermés : `economie.gouv.fr`,
+  `hcsf.fr`. **Essayer les DEUX outils avant de déclarer une source fermée.**
+- 2026-12-08 — **ACPR « Le financement de l'habitat » : la meilleure source de
+  chiffres de crédit, citée par personne.** Millésime 2025 = n° 183, PDF sous
+  `acpr.banque-france.fr/system/files/<AAAA-MM>/…`, tableau « Chiffres clés »
+  p. 3 (deux millésimes côte à côte : rien à recalculer), glossaire en annexe 2
+  pour les définitions exactes. Numéro suivant vers juillet.
+- 2026-11-28 — Compter les liens entrants ne détecte pas un îlot : c'est le degré entrant de chaque SOURCE qu'il faut regarder
+- 2026-11-24 — Trouver les paires de pages qui traitent le même moment sans se citer : grouper les H2 par FORMULE, pas par sujet
+- 2026-11-24 — Le sixième instrument fautif : un contrôle de rendu qui cherche une apostrophe ne trouve rien, parce que le HTML écrit `&#x27;`
+- 2026-11-24 — Comparer un corpus de production à un corpus local de taille différente : la vérification qui rend le delta honnête
+- 2026-11-20 — Reconstruire le graphe de liens internes en six lignes, et les deux colonnes qu'il faut lire ensemble
+- 2026-11-19 — Les trois seules formes de balisage que le rendu d'article comprend
+- 2026-11-19 — Un tableau n'est pas toujours le bon véhicule : le critère mobile et le critère LLM vont dans le même sens
+- 2026-11-19 — Mesurer la SERP avant d'écrire ne sert pas qu'à choisir le sujet : ici, cela a changé le titre
+- 2026-11-19 — Un contrôle qui ne peut pas échouer quand le changement est absent ne contrôle rien
+- 2026-11-17 — Méthode : mesurer un graphe de liens internes, et la seule découpe qui rend le chiffre lisible
+- 2026-11-16 — Veille du lundi : un core update tourne pendant qu'on mesure, et le tableau de bord de Google dit lequel n'est pas fini
+- 2026-11-16 — Deux chiffres officiels qui se contredisent sont souvent deux années du même tableau, et seul le texte primaire le montre
+- 2026-11-16 — Une FAQ officielle en PDF est la source la plus rentable du mois, et elle se trouve par le nom de fichier
+- 2026-11-15 — `npm run build` échoue par intermittence sur `next/font/google`, et le signe qui le distingue d'une vraie régression
+- 2026-11-15 — Donner à un hub de liste le balisage de ses propres fiches, sans jamais baliser un bien fictif
+- 2026-11-14 — Méthode : quand le chiffre de référence d'un sujet est insourçable, c'est le SUJET de la page, et c'est ce qui la rend citable
+- 2026-11-13 — Méthode : sourcer un chiffre de marché en remontant au texte qui encadre son AFFICHAGE, et non à une autorité qu'on lui prête
+- 2026-11-12 — Méthode : lire un renvoi de texte légal, et ne pas diagnostiquer la typographie sur un texte dé-balisé
+- 2026-11-11 — Savoir si un texte servi vient de l'éditeur ou du code, et prouver la parité d'un JSON-LD sur une page dynamique
+- 2026-11-10 — Lire une décision de justice quand Légifrance est fermé, et deux pièges de convention sur un décompte de jours
+- 2026-11-09 — VEILLE (lundi, elle avait une semaine de retard) : la fetchabilité par les agents d'IA devient un facteur mesurable, et une réponse de FAQ n'interprète PA…
+- 2026-11-08 — Le schéma qui a produit trois chantiers de suite : chercher l'affirmation que tout le monde publie et que le texte primaire dément
+- 2026-11-07 — La règle SWC qui mange un espace sur deux, et le détecteur qui la rattrape en dix secondes
+- 2026-11-06 — La recette DVF brute est reproductible : dix valeurs recalculées un autre jour par un autre code, zéro écart — et deux pièges opérationnels à connaître
+- 2026-11-04 — DVF est distribué sous DEUX formes, et interroger la plus pratique des deux fait conclure à tort que la donnée n'existe pas
+- 2026-11-03 — Quand deux sources sérieuses se contredisent, elles répondent presque toujours à deux questions différentes : la méthode qui le prouve
+- 2026-11-03 — BOFiP sert ses PDF à `curl` là où Légifrance rend 403, et chaque PDF se date lui-même
+- 2026-11-03 — Une fiche service-public à questionnaire n'annonce pas toujours son nombre de cas, et il faut alors compter les branches à la main
+- 2026-11-02 — Veille du lundi : le facteur de citation le mieux étayé est technique, et `llms.txt` ne mesure rien
+- 2026-11-01 — Une fiche service-public qui annonce « 3 cas de figure » n'en montre que deux à la lecture linéaire
+- 2026-11-01 — Un acte administratif daté vaut mieux qu'une page institutionnelle, et il dit ce que la page ne dit pas
+- 2026-11-01 — Une recherche qui ne trouve « rien de local » est un résultat, pas un échec
+- 2026-10-31 — Un lien mort ne se voit pas dans son code HTTP : il faut un détecteur à DEUX temps, et trois familles de faux verdicts à connaître avant de l'écrire
+- 2026-10-30 — Le « zéro occurrence » cesse d'être un hasard quand on le cherche par FAMILLE de mots : un balayage de 18 termes a trouvé le trou que six runs de backlog…
+- 2026-10-30 — Un candidat de backlog se CLÔT par la mesure de ce que le site publie déjà, pas par la mesure de la SERP — le candidat n°1 était vide côté SERP et saturé…
+- 2026-10-30 — Les « actualités » A… de service-public.gouv.fr sont une source citable que le corpus n'utilisait pas, et elles portent les textes de loi que les fiches r…
+- 2026-10-30 — Le détecteur « la fiche comprime-t-elle un calendrier ? » (27/10) a resservi sur une fiche vérifiée huit jours plus tôt, et le marqueur est une formulatio…
+- 2026-10-29 — L'absence de « Vérifié le » est le marqueur qu'un numéro de fiche désigne un ONGLET et non une fiche : un détecteur à deux signaux qui en a attrapé un sur 29
+- 2026-10-29 — Le piège du 27/10 a un SYMÉTRIQUE, et il est plus dangereux : la date de vérification bouge et c'est du CONTENU QUI A ÉTÉ RETIRÉ
+- 2026-10-29 — Trois constats d'outillage : Wayback inatteignable, Legifrance toujours 403, et une place vide se mesure aussi sur les réserves du moteur
+- 2026-10-28 — Une SERP peut être unanime ET fausse : c'est une place vide, et elle ne ressemble pas à un trou de contenu
+- 2026-10-28 — Deux pages officielles du même site peuvent citer des textes différents comme « le dernier en vigueur » : vérifier la RÉFÉRENCE, pas la date
+- 2026-10-28 — Une FAQ dont les réponses sont rendues en texte brut doit être écrite sans markdown : la parité devient structurelle
+- 2026-10-27 — La date « Vérifié le … » d'une fiche officielle NE BOUGE PAS quand la fiche annonce un changement futur : c'est l'encadré d'évolutions qu'il faut lire
+- 2026-10-27 — Deux instruments à corriger : grep sans la casse, et l'apex du domaine qui rend 308
+- 2026-10-27 — Croiser deux calendriers officiels produit un fait que personne ne publie, et c'est le meilleur matériau GEO disponible sans nouvelle donnée
+- 2026-10-26 — La recette de parité corrigée, la parité garantie par construction, le témoin de fraîcheur, et la veille du lundi (dépréciation FAQ confirmée chez Google)
+- 2026-10-24 — Le contrôle « quel TEXTE LOCAL fixe le prix de ce que la page vend ? », la préfecture comme source plus fraîche que la fiche officielle, et la métadonnée…
+- 2026-10-23 — Le contrôle « que la page ne dit PAS », la redirection de service-public.fr, et l'ANIL comme source d'histoire législative quand Légifrance est muré
+- 2026-10-22 — Le contrôle « la fiche officielle comprime-t-elle un calendrier ? », et comment établir la version d'un BOI quand BOFiP ne répond pas
+- 2026-10-21 — Le contrôle « une AUTRE de nos pages dit-elle déjà le contraire ? », et pourquoi il faut grepper la formule plutôt que la phrase
+- 2026-10-20 — Le contrôle « cette règle est-elle encore en vigueur ? », et l'ANIL comme substitut à Légifrance (403 dans ce conteneur)
+- 2026-10-19 — Relire la source que la page cite, trouver la version EN VIGUEUR d'un BOI, et la brochure DGFiP comme source de première main sur les changements de l'année
+- 2026-10-18 — Le push qui déploie vraiment, le balayage d'une valeur corrigée, et l'audit « llms.txt vs pages rendues »
+- 2026-10-17 — Trouver la dernière version d'un PDF officiel sans page d'index, lire le BOFiP quand Légifrance bloque, et le détecteur de « sommes écrites ailleurs »
+- 2026-10-16 — Pourquoi un détecteur de seuils rate la borne basse d'un intervalle écrit en mots, et la recette qui la rattrape
+- 2026-10-15 — Le registre des copropriétés s'interroge sans télécharger 409 Mo, et la jurisprudence récente est la matière la plus citable qu'on puisse publier
+- 2026-10-14 — Deux détecteurs de contradiction rejouables, et la règle « les médianes ne se multiplient pas »
+- 2026-10-13 — DVF publie la surface Carrez des ventes, et le site l'ignorait depuis cinq semaines
+- 2026-10-12 — VEILLE (lundi, elle avait une semaine de retard) : le découplage entre le classement Google et la citation par les IA est mesuré, et il valide la méthode…
+- 2026-10-11 — Outillage : la base DPE de l'ADEME est la première source de données locales nouvelle depuis DVF, et elle s'interroge en comptages purs
+- 2026-10-08 — Méthode interne : auditer les COMPARAISONS, parce que l'asymétrie des pourcentages est invisible à tous les contrôles de forme
+- 2026-10-07 — Outillage : Géorisques est fermé (6ᵉ domaine), une fiche service-public se trouve par sondage de `<title>`, et un domaine joignable peut avoir des chemins…
+- 2026-10-06 — Méthode interne (pas de la veille) : compter les liens ENTRANTS par page, pas la profondeur de clic
+- 2026-10-05 — Veille hebdomadaire : Google documente enfin le GEO, et il démolit trois « techniques » au passage
+- 2026-10-04 — Un nœud de texte JSX qui commence par une espace et se poursuit à la ligne suivante perd cette espace au rendu
+- 2026-10-02 — GEO : une SERP imprenable n'est pas une question fermée — lire ce que le résumé du moteur AVOUE ne pas savoir
+- 2026-10-02 — Méthode : ne jamais republier un chiffre déjà publié en le recalculant — le reprendre tel quel, et n'ajouter que l'opération qui ne peut pas diverger
+- 2026-10-01 — Méthode : la cannibalisation ne se cherche pas page par page, elle se calcule sur toutes les paires — et le coupable s'avoue souvent lui-même
+- 2026-09-30 — Méthode : un audit qui revient sain est un résultat, et le refuser coûte plus cher que de l'accepter
+- 2026-09-30 — Outillage : `service-public.fr` est la meilleure source de droit accessible depuis ce conteneur, et la liste des domaines fermés s'allonge
+- 2026-09-29 — Extraire un tableau d'un PDF officiel quand aucune bibliothèque PDF ne marche, et pourquoi c'est devenu la technique la plus rentable de ce journal
+- 2026-09-28 — Veille hebdomadaire (en retard de 7 jours) : Google publie noir sur blanc ce qui NE sert à rien pour ses réponses d'IA, et deux pratiques de ce journal so…
+- 2026-09-27 — Méthode : la meilleure façon de contrôler ses propres chiffres n'est pas de les recalculer, c'est de trouver qui les calcule autrement
+- 2026-09-27 — Méthode : télécharger la page d'un concurrent ne sert pas qu'à vérifier ce qu'il dit, ça sert à voir où il se contredit
+- 2026-09-24 — Outillage : sur ce conteneur, `curl` sans `--cacert` rend « HTTP 000 », ce qui ressemble à un site hors-ligne
+- 2026-09-24 — Méthode : une donnée recopiée à la main à trois endroits a déjà divergé, la seule question est laquelle est fausse
+- 2026-09-24 — Méthode : un candidat de backlog se remesure avant de s'exécuter, même quand c'est soi-même qui l'a inscrit la veille
+- 2026-09-23 — Méthode : le résumé du moteur attribue aux pages des chiffres qu'elles ne publient pas, et j'ai failli les citer
+- 2026-09-22 — L'instrument de mesure de ce journal ne sait pas faire de recherche exacte, et un protocole entier reposait dessus
+- 2026-09-22 — Méthode : un défaut de maillage ne se voit que dans l'agrégat, jamais page par page
+- 2026-09-21 — Veille hebdomadaire : la thèse « on peut être cité sans classer » n'est plus une hypothèse, elle est mesurée
+- 2026-09-21 — Méthode : le détecteur de collages du 18/09 a un angle mort, et la relecture humaine reste obligatoire
+- 2026-09-20 — Méthode : un commentaire de code n'est pas une mesure, et un audit ne vaut que par la liste des signaux qu'il regarde
+- 2026-09-18 — Méthode : un contenu publié n'est vérifié que dans le HTML **rendu**, jamais dans le source
+- 2026-09-07 → 09-17 — Méthodes de base (titre complet par date dans l'archive) : auditer par ce que le site déclare ; lien justifié par la phrase ; baliser une entité sans dépasser le visible ; publier la réponse qu'on possède déjà ; chiffrer ce que les concurrents affirment ; gabarit partagé prouvé inoffensif ; donnée neuve sans nouveau calcul ; JSON-LD = visible ; veille GEO du 07/09 et du 15/09.
+- Méthode réutilisable — recalculer un prix au m² local
+
+---
+
+### Erreurs commises et corrigées (index — détail dans l'archive)
+
+*Nouvelle erreur = une entrée courte ici (5 lignes max : erreur, contrôle qui l'attrape).*
+
+- 2026-12-08 — **« L'apport reste la norme et il progresse », écrit juste SOUS
+  mon propre tableau qui montrait la LTV passer de 77,7 % à 79,9 %** — donc
+  l'apport relatif en BAISSE. Aucun contrôle de forme ne voit ça. Le contrôle :
+  relire chaque phrase d'interprétation **contre le tableau qu'elle commente**,
+  dans le sens de la variation. Corrigé avant le commit.
+- 2026-12-08 — **Deux chiffres 2024 reconstitués à la main (183 316 €, 15,6 %)
+  alors que la source les publiait une page plus loin** ; le montant était faux
+  de 38 €. Le contrôle : avant de dériver une valeur d'un % de variation,
+  chercher le tableau de synthèse — un rapport annuel donne les deux millésimes.
+- 2026-11-27 — `git checkout <fichier>` pour défaire une insertion a effacé tout le chantier du jour, et deux insertions par programme avant lui étaient déjà tombées à côté
+- 2026-11-27 — La leçon du 19/11 sur les tableaux à 390 px s'est représentée une troisième fois, et aucun contrôle automatique ne l'a vue
+- 2026-11-25 — J'ai réécrit la leçon du 19/11 au lieu de l'appliquer : deux tableaux de prose, et je ne l'ai vu que sur la capture
+- 2026-11-25 — Cinq phrases que tous les contrôles de forme laissaient passer, et qui affirmaient plus que ce que je pouvais prouver
+- 2026-11-20 — « Hors header/footer » est le bon cadre pour juger un signal éditorial, et le mauvais pour conclure qu'une page est mal liée
+- 2026-11-19 — Le serveur local m'a servi une version périmée avec un `200` parfait, et `pkill` ne l'avait pas tué
+- 2026-11-19 — J'ai écrit en italique dans un rendu qui n'a pas d'italique, et les astérisques sont sorties à l'écran
+- 2026-11-17 — J'ai compté une page orpheline par `grep` alors qu'elle recevait 13 liens, et j'allais bâtir le chantier du jour sur ce comptage
+- 2026-11-16 — J'ai calculé un écart d'imposition entre deux régimes en appliquant le même taux de prélèvements sociaux aux deux, et c'est notre propre corpus qui m'a ar…
+- 2026-11-14 — J'ai écrit un lien interne vers un slug qui n'existe pas, et seul un contrôle automatique des slugs l'a arrêté avant publication
+- 2026-11-14 — J'ai commencé par écrire la prose de l'article dans un heredoc shell, exactement ce que la règle du 05/11 interdit
+- 2026-11-13 — J'ai mesuré une parité JSON-LD sur une page servie par l'ANCIEN build, et c'est `EADDRINUSE` qui me l'a appris
+- 2026-11-12 — J'ai écrit une « correction » de notre propre texte avant de l'avoir vérifiée, et c'est un balayage multiligne qui l'a arrêtée avant le commit
+- 2026-11-11 — La règle des 90 jours protégeait, sans le vouloir, deux chiffres faux : elle visait la composition de l'accueil, elle s'appliquait de fait à son code
+- 2026-11-10 — L'hypothèse que le backlog portait depuis deux jours était fausse, et l'article visé était déjà juste
+- 2026-11-10 — Première version du calcul publiée en jours inclusifs : elle ne reproduisait pas l'exemple officiel, et aurait publié 48,2 % au lieu de 47,9 %
+- 2026-11-10 — Premier jet du contenu français écrit SANS ACCENTS, et rien dans la chaîne de contrôle ne l'aurait vu
+- 2026-11-09 — Le backlog surestimait un défaut d'un facteur 3, et la cause est qu'il avait été écrit avant la méthode de mesure qui le corrige
+- 2026-11-08 — Une affirmation de performance sans source que NOUS servions, et une mesure du journal lue de travers depuis des semaines
+- 2026-11-07 — Trois erreurs du journal lui-même, dont deux qui ont servi de prémisse à des runs entiers
+- 2026-11-06 — Le backlog décrivait comme « la plus étoffée du site » une page qui était la 11ᵉ sur 30, et c'est ce qui a failli faire écrire un doublon
+- 2026-11-04 — Un compte annoncé qui contredisait sa propre énumération, et deux pourcentages mal arrondis : trois fois la même relecture qui sauve
+- 2026-11-03 — Le hook de fin de session reclame de pousser deux commits deja pousses, et il ne faut PAS lui obeir
+- 2026-11-03 — J'ai réécrit un premier jet de 35 000 caractères entièrement désaccentué, quatre jours après que ce journal ait documenté exactement cette erreur
+- 2026-11-03 — J'ai deviné trois identifiants Légifrance, et les trois ont rendu un article réel mais sans aucun rapport
+- 2026-11-02 — Huit entrées de ce journal affirment que `origin/main` retardait, et c'est ma commande de `fetch` qui échouait en silence
+- 2026-11-01 — J'ai écrit « deux cas » là où la fiche officielle annonce « 3 cas de figure », et seule la relecture du compte annoncé l'a rattrapé
+- 2026-10-30 — Mon détecteur de parité FAQ a crié au défaut sur `/vendre` à cause d'une espace fine insécable, et c'est le détecteur qui avait tort
+- 2026-10-30 — J'ai écrit un premier jet de 36 000 caractères SANS AUCUN ACCENT, et rien dans la chaîne de contrôle ne l'aurait vu
+- 2026-10-30 — Le journal n'est plus la seule mémoire du dépôt : une session interactive a modifié le ciblage et je ne l'ai su qu'en lisant `git log`
+- 2026-10-29 — La liste de fiches du backlog était incomplète d'un tiers parce qu'elle avait été bâtie sur les URL, et c'est une des fiches manquantes qui portait le déf…
+- 2026-10-29 — Trois défauts de ma propre plume, attrapés avant le push, dont une généralité locale que rien ne démontre (récidive du 27/10)
+- 2026-10-28 — J'ai refait l'erreur de grep du 27/10, le jour même où elle était consignée, et en cherchant exactement la même chose
+- 2026-10-27 — Un candidat du backlog était faux depuis sept jours à cause d'une majuscule, et j'ai refait exactement la même erreur ce matin
+- 2026-10-27 — J'ai failli écrire une généralité locale que rien ne démontre
+- 2026-10-26 — Ma recette de parité FAQ était aveugle depuis le 23/10, mon compteur de mots ignorait le bloc neuf, et sept fautes de ma propre plume attrapées avant le push
+- 2026-10-24 — J'ai relevé `origin/main` après le fetch, pas avant, et je me suis donc privé de la seule mesure que ce fetch servait à produire
+- 2026-10-23 — Deux inférences de ma propre plume, attrapées à la relecture adversariale avant le push, et un détecteur de mots collés qui remonte 20 faux positifs si on…
+- 2026-10-22 — Mon `grep` de vérification a matché mes propres corrections, et j'ai failli déclarer une contradiction entre deux formulations équivalentes
+- 2026-10-21 — J'ai écrit une contradiction interne à la page que je venais d'écrire, et j'ai mélangé deux compteurs de mots alors que le piège était consigné la veille
+- 2026-10-20 — J'ai failli publier l'exclusion exactement à l'envers, et c'est le § de la source qui m'a arrêté
+- 2026-10-19 — Mes deux fautes du jour sont dans le texte que J'AI écrit, et l'une violait une règle posée la veille
+- 2026-10-18 — Une correction juste a laissé un défaut derrière elle (7ᵉ famille), et un push techniquement réussi n'a rien déployé pendant 4 minutes
+- 2026-10-17 — Une correction d'arrondi a cassé un total écrit à la main dans `llms.txt` (6ᵉ famille de défaut invisible), et deux défauts de rédaction attrapés dans mon…
+- 2026-10-16 — Une page affirmait « toutes les copropriétés » là où la loi en exclut une partie, et le journal a failli publier une résolution qu'aucune source ne donne
+- 2026-10-15 — Une note de méthode de CE JOURNAL était fausse et rendait un détecteur aveugle ; et une page taisait un plafond légal, laissant croire au vendeur qu'il n'…
+- 2026-10-14 — La même phrase cumulait les deux familles de défaut déjà identifiées, et une surface médiane fausse a traversé deux pages voisines qui, elles, publiaient…
+- 2026-10-13 — Une page se contredisait elle-même sur un seuil de droit depuis neuf mois, et j'ai publié trois montants qu'un lecteur ne pouvait pas recalculer
+- 2026-10-12 — Six affirmations de droit fausses ou incomplètes vivaient en production depuis cinq mois sur une seule page ; et j'ai moi-même gonflé `<title>` et `metaDe…
+- 2026-10-11 — Un chiffre national jamais sourçable vivait en production depuis cinq mois, l'audit énergétique était annoncé à des propriétaires qui n'y sont pas soumis,…
+- 2026-10-08 — Deux erreurs de fait vivaient en production dans des phrases, pas dans des nombres ; et j'ai failli « corriger » un arrondi qui était déjà expliqué
+- 2026-10-07 — J'ai écrit un tableau entier avant de découvrir que le site le publiait déjà, et le journal m'avait prévenu
+- 2026-10-06 — « 1,93 points » : une faute d'accord qu'aucun contrôle structurel n'attrape
+- 2026-10-05 — `llms.txt` : une consigne du brief que Google déclare sans effet (et ce qu'il faut en faire exactement)
+- 2026-10-05 — Un article qui publie ses entrées ET son résultat doit être calculable sur ses chiffres affichés (défaut introduit et corrigé avant le push)
+- 2026-10-04 — L'audit des 53 pages du 01/10 ne pouvait pas voir la page 404, et le défaut qu'il corrigeait y était resté
+- 2026-10-01 — J'ai écrit « 53 pages, 53 `<h1>` uniques » le 30/09, et deux pages servaient le même
+- 2026-09-28 — J'ai conclu « la home ne sert pas cette image » sur un `grep` qui ne pouvait pas la trouver, et j'ai failli réduire le défaut de moitié
+- 2026-09-27 — Deux détecteurs mécaniques au vert, et le texte servi affichait encore des astérisques et des accents graves : le rendu des articles ne gère ni l'italique…
+- 2026-09-22 — J'ai publié cinq liens qui s'affichaient en markdown brut, et je ne l'ai vu qu'en relisant le HTML **rendu**
+- 2026-09-21 — J'ai corrompu 73 lignes du journal avec un script, en croyant n'en toucher que 20
+
+
 ## Chantiers faits déplacés le 2026-12-12 (30/11 → 04/12)
 
 - **2026-12-04 (`b5c8300`)** — NON-CONTENU. `/faire-gerer` (2 liens blog, page argent
