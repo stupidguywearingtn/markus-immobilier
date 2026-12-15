@@ -3,12 +3,14 @@ import { LogoFull } from "@/components/ui/logo";
 import { DISCORD_INVITE } from "@/lib/discord";
 import { GOOGLE_BUSINESS_URL, GOOGLE_REVIEW_URL } from "@/lib/google-business";
 
+// Libellés = arbitrage du 07/12/2026 : « gestion locative Villeurbanne » appartient à
+// /gestion-locative, « tarifs » et « syndic » à /faire-gerer (cannibalisation Search Console).
 const SERVICES = [
   { href: "/vendre", label: "Vendre" },
   { href: "/acheter", label: "Acheter" },
   { href: "/annonces", label: "Nos annonces" },
-  { href: "/gestion-locative", label: "Gestion locative" },
-  { href: "/faire-gerer", label: "Faire gérer mon bien" },
+  { href: "/gestion-locative", label: "Gestion locative à Villeurbanne" },
+  { href: "/faire-gerer", label: "Tarifs de gestion et syndic" },
   { href: "/estimation", label: "Estimation" },
   { href: "/estimation-immobiliere-villeurbanne", label: "Estimation à Villeurbanne" },
   { href: "/estimation-immobiliere-lyon", label: "Estimation à Lyon" },

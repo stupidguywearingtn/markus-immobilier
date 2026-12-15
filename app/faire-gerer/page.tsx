@@ -453,7 +453,7 @@ export default function FaireGererPage() {
                     trois décisions qui restent au propriétaire — est décrit sur
                     la page{" "}
                     <Link href="/gestion-locative" className={A}>
-                      gestion locative
+                      gestion locative à Villeurbanne
                     </Link>
                     .
                   </p>

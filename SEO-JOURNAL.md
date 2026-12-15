@@ -19,7 +19,7 @@
 
 ---
 
-## TOP 10 BACKLOG (priorisé, mis à jour le 2026-12-14)
+## TOP 10 BACKLOG (priorisé, mis à jour le 2026-12-15)
 
 **Hors-site d'abord** (c'est là que Markus perd : 0/10 sur les questions posées aux
 IA, 11 runs GEO de suite — voir `GEO-SUIVI.md`). Ces actions viennent de Tony ou
@@ -51,7 +51,10 @@ le 07/12.
 5. **Accueil servi par l'éditeur SANS « Qui sommes-nous »** depuis le 30/10
    (perte des chiffres validés 7 ans / 250+ / 40 M€ / 300+). Page de Tony :
    on ne touche pas. Textes prêts à coller pour Tony dans le document du 07/12.
-6. **Cannibalisation** — traitée le 07/12 (`9ce4c55`, voir entrée). À surveiller dans la
+6. **Cannibalisation** — traitée le 07/12 (`9ce4c55`, voir entrée), textes des liens internes alignés le 15/12.
+   Search Console 15/11 → 12/12 : « gestion locative » = `/faire-gerer` 106 impr. pos. 38,6 vs `/gestion-locative` 92 impr.
+   pos. 74,1 (23 jours sur 28 AVANT le correctif). **Juger le lundi 11/01** (28 jours pleins) : si `/faire-gerer` passe toujours
+   devant, proposer la fusion à Yanis (c'est lui qui décide : arbitrage du 07/12). À surveiller dans la
    Search Console (tâche hebdo du lundi) : `/gestion-locative`, `/faire-gerer`,
    `/acheter`, `/estimation` ne doivent plus partager leurs requêtes. « frais d'agence
    Villeurbanne » → `/honoraires` depuis le 10/12 (title + H1).
@@ -109,8 +112,8 @@ Yanis (voir entrée du jour).
   `/estimation-immobiliere-lyon` → 15/12 · `cout-gestion-locative` → 13/12 ·
   `vendre-vite-lyon` → 11/12 · `vendre-appartement-lyon-etapes` → 09/12.
 - **Alternance des angles** : 08/12 = CONTENU, 09/12 et 10/12 = NON-CONTENU (fiche
-  Google, `/honoraires`), 11/12 = CONTENU, 12/12 et 13/12 = NON-CONTENU (`/equipe`, `/estimation` H1), 14/12 = lundi (mesure + email) → le 15/12 = CONTENU
-  possible (gel `/estimation-immobiliere-lyon` levé le 15/12). Une nouvelle page possible cette semaine, aucune recommandée.
+  Google, `/honoraires`), 11/12 = CONTENU, 12/12 et 13/12 = NON-CONTENU (`/equipe`, `/estimation` H1), 14/12 = lundi (mesure + email), 15/12 = NON-CONTENU (liens internes) → le 16/12 = CONTENU
+  possible. Une nouvelle page possible cette semaine, aucune recommandée.
 - **Positions** : historique dans `docs/positions.csv` depuis le 14/12 (une ligne par requête et par lundi).
 - **Pièges de contrôle à ne pas refaire** (les 3 plus coûteux) : compter avec
   `grep -o motif | wc -l` (le HTML est minifié, `grep -c` rend 1) ; suivre les
@@ -122,6 +125,15 @@ Yanis (voir entrée du jour).
 
 ## Chantiers faits (14 derniers jours)
 
+- **2026-12-15 (mardi)** — NON-CONTENU, priorité 2. Client : rien (58 URL, aucune page de l'éditeur, accueil = `DEFAULT_TITLE`).
+  GEO-SUIVI du 14/12 : aucune page recommandée. **Relevés réels du 14/12 repris des emails** dans `docs/positions.csv` :
+  google.fr = Cusset 3e (2e le 07/12, toujours cité dans l'Aperçu IA), Charpennes 10e, 8 autres >10 ; Search Console = 53 clics
+  (58), position 23,3 (18,1). **Liens internes « gestion locative »** : 1 seul des 11 liens d'articles vers `/gestion-locative`
+  contenait « à Villeurbanne ». Pied de page : « Gestion locative à Villeurbanne » et « Tarifs de gestion et syndic » (ex-« Faire gérer
+  mon bien ») ; même texte depuis `/faire-gerer`, Charpennes et 3 articles. Rien retiré d'autre, titles/H1 intacts.
+  **Déploiement Vercel du 14/12 09h31 (`a6e375f`, journal GEO) échoué** : `next/font/google` (intermittent, connu depuis le 15/11),
+  aucun effet sur le site ; le push du jour relance. **NON fait** : fusion `/gestion-locative` + `/faire-gerer` demandée par le relevé
+  (contredit l'arbitrage du 07/12, données trop jeunes) ; `/estimation-immobiliere-lyon` (pos. 45 → 56, modifiée le 01/12 : 90 jours).
 - **2026-12-14 (lundi)** — NON-CONTENU, priorité 1 (mesure + email + archivage). Client : rien (58 URL, aucune page de l'éditeur,
   accueil = `DEFAULT_TITLE`). GEO-SUIVI du 10/12 : aucune page recommandée. **Positions** : `docs/positions.csv` créé — référence
   google.fr du 07/12 (Cusset 2e, Charpennes 10e, « agence immobilière villeurbanne » >20, le reste >10) + WebSearch du jour (US,

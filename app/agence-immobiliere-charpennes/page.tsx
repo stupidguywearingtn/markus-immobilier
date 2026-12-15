@@ -232,7 +232,7 @@ export default function CharpennesPage() {
                   sont à quelques minutes, et la frontière avec Lyon 6 est à pied.
                   Pour confier la suite, tout est sur notre page{" "}
                   <Link href="/gestion-locative" className={A}>
-                    gestion locative
+                    gestion locative à Villeurbanne
                   </Link>{" "}
                   et le dossier se lance depuis{" "}
                   <Link href="/faire-gerer" className={A}>
