@@ -17,6 +17,8 @@
  * 07/09). Si les médianes sont un jour recalculées, les trois articles — plus le
  * tableau REPERES de /estimation-immobiliere-villeurbanne — doivent être mis à
  * jour ensemble, sinon le site se contredit d'une page à l'autre.
+ * Depuis le 16/12/2026, « ou-acheter-villeurbanne-quartiers » reprend aussi tel
+ * quel le tableau S1 2026 par quartier de « investir-locatif-lyon ».
  *
  * Depuis le 16/09/2026, trois articles de plus CITENT (sans les recalculer) des
  * chiffres issus de ces mêmes médianes, et doivent donc suivre le même sort :
@@ -1571,12 +1573,12 @@ export const ARTICLES: Article[] = [
     slug: "ou-acheter-villeurbanne-quartiers",
     title: "Où acheter à Villeurbanne : quel quartier pour quel budget",
     metaDescription:
-      "Quel quartier de Villeurbanne choisir pour acheter en 2026 ? Ce que 200 000, 250 000 et 300 000 € achètent vraiment quartier par quartier (ventes 2025, DVF).",
+      "Quel quartier de Villeurbanne choisir pour acheter en 2026 ? Ce que 200 000, 250 000 et 300 000 € achètent quartier par quartier, et où les prix baissent.",
     h1: "Où acheter à Villeurbanne ? Le bon quartier selon votre budget",
     excerpt:
       "Avec 250 000 €, vous achetez 65 m² à Gratte-Ciel et 91 m² à Cyprian – Les Brosses. Ce que chaque budget permet vraiment, quartier par quartier, d'après les 1 875 ventes signées en 2025.",
     date: "2026-06-02",
-    updated: "2026-09-09",
+    updated: "2026-12-16",
     internalHref: "/acheter",
     internalLabel: "Trouver le bon bien avec notre équipe",
     blocks: [
@@ -1602,10 +1604,31 @@ export const ARTICLES: Article[] = [
         source:
           "Calcul Markus Immobilier : budget ÷ prix médian au m² du quartier. Médianes établies sur les ventes d'appartements DVF 2025 (data.gouv.fr / Etalab) rattachées aux contours officiels des quartiers de la Métropole de Lyon, extraction du 7 septembre 2026. Surfaces hors frais d'acquisition.",
       },
-      { type: "p", text: "Deux précautions d'usage. D'abord, ces surfaces sont **hors frais d'acquisition** : dans l'ancien, comptez 7 à 8 % du prix en plus, soit 18 000 à 20 000 € sur un achat à 250 000 €. Ensuite, un prix médian de quartier reste un **point de départ** : à surface égale, l'étage, l'ascenseur, l'extérieur et le DPE font varier le prix réel de 15 à 20 % à l'intérieur d'un même secteur." },
+      { type: "p", text: "Deux précautions d'usage. D'abord, ces surfaces sont **hors frais d'acquisition** : dans l'ancien, comptez 7 à 8 % du prix en plus, soit 18 000 à 20 000 € sur un achat à 250 000 €. Ensuite, un prix médian de quartier reste un **point de départ** : à surface égale, l'étage, l'ascenseur, l'extérieur et le DPE changent le prix. Sur la commune, la moitié des ventes de 2025 s'est conclue [entre 2 954 et 4 173 €/m²](/blog/estimation-en-ligne-ou-agence)." },
+
+      { type: "h2", text: "Dans quels quartiers de Villeurbanne les prix baissent-ils en 2026 ?" },
+      { type: "p", text: "**Cinq quartiers sur sept ont reculé au premier semestre 2026, et Buers – Croix-Luizet est celui où l'acheteur gagne le plus : 3 041 €/m², soit −8,8 % en un an.** Avec 250 000 €, on y achète 82 m² au lieu de 75 un an plus tôt. Sur toute la commune, la médiane passe de 3 551 à 3 500 €/m² (−1,4 %). Charpennes – Tonkin, lui, remonte de 1,6 %." },
+      {
+        type: "table",
+        caption:
+          "Prix médian des appartements au premier semestre 2026 et surface achetée avec 250 000 €",
+        headers: ["Quartier", "€/m² S1 2026", "Sur un an", "250 000 €", "Ventes"],
+        rows: [
+          ["Ferrandière – Maisons-Neuves", "3 966 €", "−0,8 %", "63 m²", "102"],
+          ["Gratte-Ciel – Dedieu – Charmettes", "3 805 €", "−1,0 %", "66 m²", "320"],
+          ["Charpennes – Tonkin", "3 440 €", "+1,6 %", "73 m²", "104"],
+          ["Perralière – Grandclément", "3 312 €", "−0,2 %", "75 m²", "149"],
+          ["Cusset – Bonnevay", "3 136 €", "−1,3 %", "80 m²", "89"],
+          ["Buers – Croix-Luizet", "3 041 €", "−8,8 %", "82 m²", "144"],
+          ["Cyprian – Les Brosses", "2 491 €", "+0,4 %", "100 m²", "19"],
+        ],
+        source:
+          "Calcul Markus Immobilier, extraction du 4 novembre 2026 : fichier brut des valeurs foncières de la DGFiP, premier semestre 2026 (publié le 12 octobre 2026), comparé au même semestre de 2025. Surface = budget ÷ médiane, hors frais d'acquisition. Saint-Jean non publié : 10 ventes.",
+      },
+      { type: "p", text: "Deux réserves avant de vous précipiter à Buers. Les ventes y sont passées de 89 à 144 d'un semestre à l'autre : des biens différents ont changé de mains, ce qui explique une partie de la baisse. Et **un semestre n'est pas une tendance** : c'est pourquoi les autres tableaux de cette page restent sur l'année 2025 complète. La méthode est détaillée dans [notre relevé du premier semestre 2026](/blog/investir-locatif-lyon)." },
 
       { type: "h2", text: "Quels sont les quartiers les moins chers de Villeurbanne ?" },
-      { type: "p", text: "**Cyprian – Les Brosses est le quartier le plus abordable de Villeurbanne, à 2 738 €/m²**, soit 23 % sous le prix médian de la commune (3 567 €/m²). Viennent ensuite **Cusset – Bonnevay** (3 171 €/m², −11 %) et **Buers – Croix-Luizet** (3 271 €/m², −8 %). À l'autre bout, Ferrandière – Maisons-Neuves et Gratte-Ciel se paient 8 à 10 % au-dessus de la médiane communale." },
+      { type: "p", text: "**Cyprian – Les Brosses est le quartier le plus abordable de Villeurbanne, à 2 738 €/m²**, soit 23 % sous le prix médian de la commune (3 567 €/m²). Viennent ensuite, sur l'année 2025, **Cusset – Bonnevay** (3 171 €/m², −11 %) et **Buers – Croix-Luizet** (3 271 €/m², −8 %) ; sur le premier semestre 2026, Buers est passé sous Cusset. À l'autre bout, Ferrandière – Maisons-Neuves et Gratte-Ciel se paient 8 à 10 % au-dessus de la médiane communale." },
       {
         type: "table",
         caption:
@@ -1627,7 +1650,7 @@ export const ARTICLES: Article[] = [
 
       { type: "h2", text: "Quel quartier de Villeurbanne choisir pour un investissement locatif ?" },
       { type: "p", text: "À l'échelle de la commune, le rendement brut d'un appartement à Villeurbanne tourne autour de **4,9 %** : un loyer médian de 14,6 €/m² hors charges rapporté à un prix médian de 3 567 €/m². Mécaniquement, plus le prix d'achat est bas, plus le rendement affiché monte — mais le rendement brut ne dit rien de la vacance locative, des charges, de la taxe foncière ni des travaux." },
-      { type: "p", text: "**Nous ne publions volontairement pas de rendement par quartier.** Le seul loyer de référence public disponible est communal : l'appliquer tel quel à chaque quartier reviendrait à inventer des rendements. Ce qui est vérifiable, en revanche, c'est la demande étudiante : **Charpennes – Tonkin et Buers – Croix-Luizet bordent le campus de la Doua** (Université Lyon 1, INSA), ce qui soutient durablement la location de petites surfaces dans ces deux secteurs." },
+      { type: "p", text: "**Un rendement par quartier ne se calcule qu'à loyer identique partout** : le seul loyer de référence public est communal. Les écarts obtenus sont donc des écarts de prix d'achat, pas de loyer ; [le calcul et ses limites](/blog/rentabilite-locative-lyon) sont publiés à part. Ce qui est vérifiable, c'est la demande étudiante : **Charpennes – Tonkin et Buers – Croix-Luizet bordent le campus de la Doua** (Université Lyon 1, INSA), ce qui soutient durablement la location de petites surfaces dans ces deux secteurs." },
       { type: "p", text: "Rappel utile pour calibrer un projet locatif : à Villeurbanne, en 2025, un **studio ou T1 s'est vendu 115 000 € en médiane** (30 m²) et un **T2 170 000 €** (45 m²). Ce sont les typologies les plus chères au mètre carré à l'achat — 4 000 €/m² pour un T1 contre 2 967 €/m² pour un T5 — précisément parce que la demande locative les tire." },
 
       { type: "h2", text: "Dans quel quartier un appartement se revend-il le plus facilement ?" },
@@ -1636,8 +1659,8 @@ export const ARTICLES: Article[] = [
       { type: "p", text: "Si la revente à horizon 5 ans fait partie de votre projet, un quartier liquide est un vrai filet de sécurité — c'est un critère au moins aussi important que les 300 €/m² d'écart entre deux secteurs voisins." },
 
       { type: "h2", text: "Quels quartiers ont le mieux résisté à la baisse des prix depuis 2022 ?" },
-      { type: "p", text: "**Ferrandière – Maisons-Neuves est le seul quartier de Villeurbanne quasiment revenu à son niveau de 2022 (−2,0 %)**, quand Charpennes – Tonkin reste **13,2 % en dessous**. Sur l'ensemble de la commune, la médiane a reculé de 10,4 % depuis 2022, avant de remonter de 1,5 % entre 2024 et 2025." },
-      { type: "p", text: "Autrement dit, la correction de 2022-2024 n'a pas frappé partout de la même façon, et la reprise amorcée en 2025 non plus. Six des sept quartiers analysés remontent entre 2024 et 2025 ; seul Charpennes – Tonkin recule encore légèrement (−1,3 %)." },
+      { type: "p", text: "**Ferrandière – Maisons-Neuves est le seul quartier de Villeurbanne quasiment revenu à son niveau de 2022 (−2,0 %)**, quand Charpennes – Tonkin reste **13,2 % en dessous**. Sur l'ensemble de la commune, la médiane a reculé de 10,4 % depuis 2022, avant de remonter de 1,5 % entre 2024 et 2025. Cette remontée ne s'est pas confirmée au premier semestre 2026 (−1,4 % sur un an)." },
+      { type: "p", text: "Autrement dit, la correction de 2022-2024 n'a pas frappé partout de la même façon. Entre 2024 et 2025, six des sept quartiers analysés remontent et seul Charpennes – Tonkin recule (−1,3 %). Au premier semestre 2026, c'est presque l'inverse : cinq reculent, et Charpennes – Tonkin repart." },
       { type: "p", text: "Ces écarts disent d'où vient chaque quartier — **ils ne disent pas où il va**. Nous ne publions pas de prévision de prix : personne ne peut en produire une honnêtement à l'échelle d'un quartier." },
 
       { type: "h2", text: "Comment choisir son quartier à Villeurbanne, concrètement ?" },
@@ -1653,7 +1676,7 @@ export const ARTICLES: Article[] = [
       { type: "h2", text: "Que ne disent pas ces chiffres ?" },
       { type: "p", text: "Ces médianes décrivent des ventes passées, pas votre futur achat. Trois limites doivent être posées clairement, parce qu'elles conditionnent l'usage que vous pouvez en faire." },
       { type: "ul", items: [
-        "**Le décalage de publication.** La base DVF paraît avec du retard : 2025 est la dernière année complète disponible en septembre 2026. Les chiffres décrivent donc le marché tel qu'il s'est conclu, pas tel qu'il se négocie ce mois-ci.",
+        "**Le décalage de publication.** La base DVF paraît avec du retard : 2025 est la dernière année complète, et le premier semestre 2026 n'est disponible que depuis le 12 octobre 2026. Les chiffres décrivent donc le marché tel qu'il s'est conclu, pas tel qu'il se négocie ce mois-ci.",
         "**L'absence de qualité du bien.** DVF enregistre un prix, une surface et une adresse — ni l'étage, ni l'exposition, ni l'état, ni le DPE. Or ces critères expliquent l'essentiel des écarts entre deux appartements d'un même immeuble.",
         "**L'écart intra-quartier.** Il est presque toujours supérieur à l'écart entre quartiers. Choisir le bon secteur vous fait gagner un cadrage ; choisir le bon bien dans ce secteur vous fait gagner beaucoup plus.",
       ] },
@@ -1666,6 +1689,10 @@ export const ARTICLES: Article[] = [
       {
         q: "Quel est le quartier le moins cher de Villeurbanne ?",
         a: "Cyprian – Les Brosses, avec un prix médian de 2 738 €/m² sur les ventes d'appartements de 2025, soit 23 % de moins que la médiane communale (3 567 €/m²). Suivent Cusset – Bonnevay (3 171 €/m²) et Buers – Croix-Luizet (3 271 €/m²).",
+      },
+      {
+        q: "Dans quel quartier de Villeurbanne les prix baissent-ils en 2026 ?",
+        a: "À Buers – Croix-Luizet surtout : 3 041 €/m² au premier semestre 2026 contre 3 333 €/m² un an plus tôt, soit −8,8 %, en partie parce que les biens vendus ne sont pas les mêmes (144 ventes contre 89). Cusset – Bonnevay (−1,3 %), Gratte-Ciel (−1,0 %), Ferrandière – Maisons-Neuves (−0,8 %) et Perralière – Grandclément (−0,2 %) reculent légèrement. Charpennes – Tonkin (+1,6 %) et Cyprian – Les Brosses (+0,4 %) progressent.",
       },
       {
         q: "Quelle surface achète-t-on avec 250 000 € à Villeurbanne ?",
@@ -1681,7 +1708,7 @@ export const ARTICLES: Article[] = [
       },
       {
         q: "D'où viennent ces prix par quartier de Villeurbanne ?",
-        a: "De la base DVF (demandes de valeurs foncières) publiée par l'État sur data.gouv.fr, qui recense le prix réel de chaque vente enregistrée par les notaires. Markus Immobilier calcule les médianes 2025 en écartant les ventes de lots multiples et les valeurs aberrantes, puis rattache chaque vente à son quartier via les contours officiels de la Métropole de Lyon. Extraction du 7 septembre 2026.",
+        a: "De la base DVF (demandes de valeurs foncières) publiée par l'État sur data.gouv.fr, qui recense le prix réel de chaque vente enregistrée par les notaires. Markus Immobilier calcule les médianes 2025 en écartant les ventes de lots multiples et les valeurs aberrantes, puis rattache chaque vente à son quartier via les contours officiels de la Métropole de Lyon. Extraction du 7 septembre 2026. Les médianes du premier semestre 2026 viennent du fichier brut de la DGFiP publié le 12 octobre 2026 (extraction du 4 novembre 2026).",
       },
     ],
   },

@@ -19,7 +19,7 @@
 
 ---
 
-## TOP 10 BACKLOG (priorisé, mis à jour le 2026-12-15)
+## TOP 10 BACKLOG (priorisé, mis à jour le 2026-12-16)
 
 **Hors-site d'abord** (c'est là que Markus perd : 0/10 sur les questions posées aux
 IA, 11 runs GEO de suite — voir `GEO-SUIVI.md`). Ces actions viennent de Tony ou
@@ -68,7 +68,8 @@ le 07/12.
    correspond à aucun millésime. **Bloqué** : `lib/loyers.ts` alimente l'outil
    d'estimation (interdit). Notification envoyée le 03/12, sans réponse. Ne pas
    patcher un chiffre isolé.
-9. **Pages minces** — `/equipe`, `/contact`, `/estimation` (~424 mots hors outil
+9. **Title trop long et libre** : `/blog/estimation-en-ligne-ou-agence` (81 car., 90 jours atteints le 10/12 ; ne pas viser
+   « estimation en ligne gratuite », réservée à `/estimation`). **Pages minces** — `/equipe`, `/contact`, `/estimation` (~424 mots hors outil
    — ⚠️ ne toucher qu'au bloc d'affichage du résultat). ✅ `capacite-emprunt-immobilier`
    **fait le 08/12** : **plus aucun article sans `FAQPage`**, et le blocage
    « texte primaire HCSF » est levé (Légifrance répond à WebFetch).
@@ -112,8 +113,8 @@ Yanis (voir entrée du jour).
   `/estimation-immobiliere-lyon` → 15/12 · `cout-gestion-locative` → 13/12 ·
   `vendre-vite-lyon` → 11/12 · `vendre-appartement-lyon-etapes` → 09/12.
 - **Alternance des angles** : 08/12 = CONTENU, 09/12 et 10/12 = NON-CONTENU (fiche
-  Google, `/honoraires`), 11/12 = CONTENU, 12/12 et 13/12 = NON-CONTENU (`/equipe`, `/estimation` H1), 14/12 = lundi (mesure + email), 15/12 = NON-CONTENU (liens internes) → le 16/12 = CONTENU
-  possible. Une nouvelle page possible cette semaine, aucune recommandée.
+  Google, `/honoraires`), 11/12 = CONTENU, 12/12 et 13/12 = NON-CONTENU (`/equipe`, `/estimation` H1), 14/12 = lundi (mesure + email), 15/12 = NON-CONTENU (liens internes), 16/12 = CONTENU → le 17/12 = NON-CONTENU.
+  Une nouvelle page possible cette semaine, aucune recommandée.
 - **Positions** : historique dans `docs/positions.csv` depuis le 14/12 (une ligne par requête et par lundi).
 - **Pièges de contrôle à ne pas refaire** (les 3 plus coûteux) : compter avec
   `grep -o motif | wc -l` (le HTML est minifié, `grep -c` rend 1) ; suivre les
@@ -125,6 +126,14 @@ Yanis (voir entrée du jour).
 
 ## Chantiers faits (14 derniers jours)
 
+- **2026-12-16 (mercredi)** — CONTENU, priorité 3. Client : rien (58 URL toutes en 200, aucune page de l'éditeur, accueil =
+  `DEFAULT_TITLE`). GEO-SUIVI du 14/12 : aucune page recommandée. Priorité 2 contrôlée d'abord : les liens vers
+  `/agence-immobiliere-villeurbanne` portent déjà le bon texte sur toutes les pages (pied de page), rien à faire.
+  **`/blog/ou-acheter-villeurbanne-quartiers`** (libre depuis le 08/12) parlait encore de « reprise amorcée en 2025 » et se
+  contredisait (« pas de rendement par quartier » / FAQ qui en donne). Ajout : H2 + tableau « où les prix baissent en 2026 »
+  (7 médianes S1 2026 reprises telles quelles de `investir-locatif-lyon`, surface pour 250 000 €), 1 question FAQ, meta description.
+  Retiré : phrase « reprise », « 15 à 20 % » sans source (→ dispersion DVF publiée), refus de rendement (→ lien vers le calcul).
+  Title, H1, tableaux 2025 intacts. **NON fait** : loyer 14,6 (backlog n°8, bloqué) ; `estimation-en-ligne-ou-agence` (un chantier par jour).
 - **2026-12-15 (mardi)** — NON-CONTENU, priorité 2. Client : rien (58 URL, aucune page de l'éditeur, accueil = `DEFAULT_TITLE`).
   GEO-SUIVI du 14/12 : aucune page recommandée. **Relevés réels du 14/12 repris des emails** dans `docs/positions.csv` :
   google.fr = Cusset 3e (2e le 07/12, toujours cité dans l'Aperçu IA), Charpennes 10e, 8 autres >10 ; Search Console = 53 clics
