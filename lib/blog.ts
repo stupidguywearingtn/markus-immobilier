@@ -1714,8 +1714,7 @@ export const ARTICLES: Article[] = [
   },
   {
     slug: "estimation-en-ligne-ou-agence",
-    title:
-      "Estimation en ligne ou agence : laquelle est fiable ? (mesuré sur 1 875 ventes)",
+    title: "Estimation en ligne ou agence : laquelle est fiable ?",
     metaDescription:
       "Une estimation en ligne suffit-elle ? Sur les 1 875 ventes d'appartements de 2025 à Villeurbanne, le prix au m² du quartier tombe à moins de 10 % du prix réel dans 36 % des cas.",
     h1: "Estimation en ligne ou par une agence : laquelle est vraiment fiable ?",

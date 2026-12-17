@@ -19,7 +19,7 @@
 
 ---
 
-## TOP 10 BACKLOG (priorisé, mis à jour le 2026-12-16)
+## TOP 10 BACKLOG (priorisé, mis à jour le 2026-12-17)
 
 **Hors-site d'abord** (c'est là que Markus perd : 0/10 sur les questions posées aux
 IA, 11 runs GEO de suite — voir `GEO-SUIVI.md`). Ces actions viennent de Tony ou
@@ -68,8 +68,8 @@ le 07/12.
    correspond à aucun millésime. **Bloqué** : `lib/loyers.ts` alimente l'outil
    d'estimation (interdit). Notification envoyée le 03/12, sans réponse. Ne pas
    patcher un chiffre isolé.
-9. **Title trop long et libre** : `/blog/estimation-en-ligne-ou-agence` (81 car., 90 jours atteints le 10/12 ; ne pas viser
-   « estimation en ligne gratuite », réservée à `/estimation`). **Pages minces** — `/equipe`, `/contact`, `/estimation` (~424 mots hors outil
+9. **Title trop long** : `/blog/estimation-en-ligne-ou-agence` ✅ fait le 17/12 (79 → 53 car., prochaine retouche ≥ 17/03/2027) ;
+   les autres titles d'articles > 60 car. sont sous 90 jours, vérifier l'âge avant d'agir. **Pages minces** — `/equipe`, `/contact`, `/estimation` (~424 mots hors outil
    — ⚠️ ne toucher qu'au bloc d'affichage du résultat). ✅ `capacite-emprunt-immobilier`
    **fait le 08/12** : **plus aucun article sans `FAQPage`**, et le blocage
    « texte primaire HCSF » est levé (Légifrance répond à WebFetch).
@@ -113,7 +113,7 @@ Yanis (voir entrée du jour).
   `/estimation-immobiliere-lyon` → 15/12 · `cout-gestion-locative` → 13/12 ·
   `vendre-vite-lyon` → 11/12 · `vendre-appartement-lyon-etapes` → 09/12.
 - **Alternance des angles** : 08/12 = CONTENU, 09/12 et 10/12 = NON-CONTENU (fiche
-  Google, `/honoraires`), 11/12 = CONTENU, 12/12 et 13/12 = NON-CONTENU (`/equipe`, `/estimation` H1), 14/12 = lundi (mesure + email), 15/12 = NON-CONTENU (liens internes), 16/12 = CONTENU → le 17/12 = NON-CONTENU.
+  Google, `/honoraires`), 11/12 = CONTENU, 12/12 et 13/12 = NON-CONTENU (`/equipe`, `/estimation` H1), 14/12 = lundi (mesure + email), 15/12 = NON-CONTENU (liens internes), 16/12 = CONTENU, 17/12 = NON-CONTENU (title d'article) → le 18/12 = CONTENU ou rien.
   Une nouvelle page possible cette semaine, aucune recommandée.
 - **Positions** : historique dans `docs/positions.csv` depuis le 14/12 (une ligne par requête et par lundi).
 - **Pièges de contrôle à ne pas refaire** (les 3 plus coûteux) : compter avec
@@ -126,6 +126,14 @@ Yanis (voir entrée du jour).
 
 ## Chantiers faits (14 derniers jours)
 
+- **2026-12-17 (jeudi)** — NON-CONTENU, priorité 2. Client : rien (58 URL toutes en 200, aucune page de l'éditeur, accueil =
+  `DEFAULT_TITLE`, aucun noindex). GEO-SUIVI du 14/12 : aucune page recommandée. Titles et H1 des 58 URL relevés en ligne.
+  **`/blog/estimation-en-ligne-ou-agence`** (libre depuis le 10/12) : title « Estimation en ligne ou agence : laquelle est fiable ?
+  (mesuré sur 1 875 ventes) » (79 car.) → « Estimation en ligne ou agence : laquelle est fiable ? » (53). Retiré du title : la parenthèse,
+  au-delà de la limite de 60 ; le chiffre reste dans la meta description, l'intro et la FAQ. Clôt l'option 3 laissée ouverte dans
+  l'archive le 10/11. H1, texte, tableaux intacts ; date « mis à jour » NON avancée (le contenu n'a pas changé).
+  **NON fait** : autres titles d'articles > 60 car. (modifiés il y a moins de 90 jours) ; pas d'email (rien de nouveau, celui de
+  lundi couvre les actions de Tony). Reste : horaires de l'après-midi et nom de la fiche Google, avis, Bing.
 - **2026-12-16 (mercredi)** — CONTENU, priorité 3. Client : rien (58 URL toutes en 200, aucune page de l'éditeur, accueil =
   `DEFAULT_TITLE`). GEO-SUIVI du 14/12 : aucune page recommandée. Priorité 2 contrôlée d'abord : les liens vers
   `/agence-immobiliere-villeurbanne` portent déjà le bon texte sur toutes les pages (pied de page), rien à faire.
