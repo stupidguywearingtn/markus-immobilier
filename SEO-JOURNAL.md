@@ -19,7 +19,7 @@
 
 ---
 
-## TOP 10 BACKLOG (priorisé, mis à jour le 2026-12-17)
+## TOP 10 BACKLOG (priorisé, mis à jour le 2026-12-19)
 
 **Hors-site d'abord** (c'est là que Markus perd : 0/10 sur les questions posées aux
 IA, 11 runs GEO de suite — voir `GEO-SUIVI.md`). Ces actions viennent de Tony ou
@@ -57,7 +57,8 @@ le 07/12.
    devant, proposer la fusion à Yanis (c'est lui qui décide : arbitrage du 07/12). À surveiller dans la
    Search Console (tâche hebdo du lundi) : `/gestion-locative`, `/faire-gerer`,
    `/acheter`, `/estimation` ne doivent plus partager leurs requêtes. « frais d'agence
-   Villeurbanne » → `/honoraires` depuis le 10/12 (title + H1).
+   Villeurbanne » → `/honoraires` depuis le 10/12 (title + H1) ; lien depuis `/agence-immobiliere-villeurbanne` aligné le 19/12
+   (barème > 500 000 € corrigé sur cette page le même jour).
 7. **Titles / H1 bloqués par la règle des 90 jours** (ne pas toucher avant) :
    `/vendre` H1 slogan « Vendre, et savoir ce qu'il reste. » → libre le
    **07/02/2027** ; `/estimation` H1 ✅ fait le 13/12 (prochaine retouche ≥ 13/03/2027) ; `/agence-immobiliere-charpennes` title 70 car. → libre le
@@ -113,7 +114,7 @@ Yanis (voir entrée du jour).
   `/estimation-immobiliere-lyon` → 15/12 · `cout-gestion-locative` → 13/12 ·
   `vendre-vite-lyon` → 11/12 · `vendre-appartement-lyon-etapes` → 09/12.
 - **Alternance des angles** : 08/12 = CONTENU, 09/12 et 10/12 = NON-CONTENU (fiche
-  Google, `/honoraires`), 11/12 = CONTENU, 12/12 et 13/12 = NON-CONTENU (`/equipe`, `/estimation` H1), 14/12 = lundi (mesure + email), 15/12 = NON-CONTENU (liens internes), 16/12 = CONTENU, 17/12 = NON-CONTENU (title d'article) → le 18/12 = CONTENU ou rien.
+  Google, `/honoraires`), 11/12 = CONTENU, 12/12 et 13/12 = NON-CONTENU (`/equipe`, `/estimation` H1), 14/12 = lundi (mesure + email), 15/12 = NON-CONTENU (liens internes), 16/12 = CONTENU, 17/12 = NON-CONTENU (title d'article) → le 18/12 = pas de run, 19/12 = NON-CONTENU (erreur factuelle) → le 20/12 = CONTENU ou rien.
   Une nouvelle page possible cette semaine, aucune recommandée.
 - **Positions** : historique dans `docs/positions.csv` depuis le 14/12 (une ligne par requête et par lundi).
 - **Pièges de contrôle à ne pas refaire** (les 3 plus coûteux) : compter avec
@@ -126,6 +127,13 @@ Yanis (voir entrée du jour).
 
 ## Chantiers faits (14 derniers jours)
 
+- **2026-12-19 (samedi)** — NON-CONTENU, priorité 2 (erreur factuelle). Client : rien (58 URL, aucune page de l'éditeur, accueil =
+  `DEFAULT_TITLE`). Pas de run le 18/12. GEO-SUIVI du 17/12 : aucune page recommandée ; constat « q4 (combien coûte une agence) cite
+  `/agence-immobiliere-villeurbanne`, pas `/honoraires` ». Contrôle de cette page : elle publiait **« 4 % au-delà de 500 000 € »**, faux
+  d'après le barème de `/honoraires` (4 % jusqu'à 700 000 €, 3,5 % jusqu'à 1 M€, 3 % au-delà) → corrigé (exception 90 jours : erreur
+  factuelle sur la page que les IA citent). Lien « notre page honoraires » → « notre page des frais d'agence à Villeurbanne » (aiguille la
+  requête vers `/honoraires`, arbitrage du 10/12). Rien retiré ; title, H1, FAQ, JSON-LD intacts ; `UPDATED` non avancé.
+  **NON fait** : contenu (rien de libre et utile) ; email (samedi, rien de nouveau). Reste : fiche Google (horaires, nom), avis, Bing, PagesJaunes à revendiquer.
 - **2026-12-17 (jeudi)** — NON-CONTENU, priorité 2. Client : rien (58 URL toutes en 200, aucune page de l'éditeur, accueil =
   `DEFAULT_TITLE`, aucun noindex). GEO-SUIVI du 14/12 : aucune page recommandée. Titles et H1 des 58 URL relevés en ligne.
   **`/blog/estimation-en-ligne-ou-agence`** (libre depuis le 10/12) : title « Estimation en ligne ou agence : laquelle est fiable ?

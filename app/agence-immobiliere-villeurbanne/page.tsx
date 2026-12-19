@@ -125,7 +125,8 @@ export default function AgenceVilleurbannePage() {
                   forfaitaires pour un bien vendu entre 50 001 et 170 000 €,{" "}
                   <strong>6 %</strong> entre 170 001 et 300 000 €, puis{" "}
                   <strong>5 %</strong>{" "}
-                  entre 300 001 et 500 000 € et 4 % au-delà de 500 000 €. Sur le
+                  entre 300 001 et 500 000 €, 4 % jusqu&apos;à 700 000 €,
+                  3,5 % jusqu&apos;à 1 000 000 € et 3 % au-delà. Sur le
                   prix médian d&apos;un appartement villeurbannais en 2025 —{" "}
                   <strong>195 000 €</strong>{" "}
                   d&apos;après les ventes enregistrées chez le notaire — cela
@@ -146,7 +147,7 @@ export default function AgenceVilleurbannePage() {
                   Le barème complet, y compris la location et la gestion, est
                   publié sur{" "}
                   <Link href="/honoraires" className={A}>
-                    notre page honoraires
+                    notre page des frais d&apos;agence à Villeurbanne
                   </Link>{" "}
                   et téléchargeable en PDF. C&apos;est volontaire : un vendeur
                   doit pouvoir comparer le coût d&apos;une agence avant de
