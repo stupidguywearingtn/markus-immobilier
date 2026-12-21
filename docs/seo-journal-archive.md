@@ -3,6 +3,15 @@
 > Entrées de plus de 30 jours déplacées depuis `SEO-JOURNAL.md` (règle : le journal dépasse 16 000 lignes). « État des lieux », « Techniques apprises » et « Erreurs commises et corrigées » restent dans le journal.
 
 
+## Chantiers faits déplacés le 2026-12-21 (06/12 → 07/12, run principal)
+
+- **2026-12-07 (run principal, `2729688`)** — NON-CONTENU. `/recrutement` reçoit son
+  `BreadcrumbList` (seule route sur 21 sans) et sa ligne `llms.txt` ; 2 liens
+  contextuels vers `/equipe` depuis `estimation-en-ligne-ou-agence` et
+  `ou-acheter-villeurbanne-quartiers`. Aucun `JobPosting` (pas de dates fournies).
+- **2026-12-06 (`748a889`)** — CONTENU. `mandat-simple-ou-exclusif` reçoit les
+  médianes DVF par quartier (7 médianes + 7 `n`) et une FAQ de 7 questions.
+
 ## Index du journal avant compactage du 2026-12-14 (texte intégral, rien supprimé)
 
 ### Techniques apprises (index — détail dans l'archive)

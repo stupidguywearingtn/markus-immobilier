@@ -14,12 +14,11 @@
 > = 10 lignes max. Quand « Chantiers faits » dépasse 14 jours, déplacer les
 > entrées les plus anciennes en tête de `docs/seo-journal-archive.md`.
 > Pas de « 2e déclenchement » journalisé : une ligne dans l'entrée du jour suffit.
-> ⚠️ Les DEUX INDEX du bas gonflent de 2 à 4 lignes par jour : les compacter par
-> thème à l'archivage du lundi 14/12 (sinon le fichier repasse au-dessus de 400).
+> Mesure du lundi : WebSearch en mode « extended » (le mode « standard » ne contient pas le site).
 
 ---
 
-## TOP 10 BACKLOG (priorisé, mis à jour le 2026-12-19)
+## TOP 10 BACKLOG (priorisé, mis à jour le 2026-12-21)
 
 **Hors-site d'abord** (c'est là que Markus perd : 0/10 sur les questions posées aux
 IA, 11 runs GEO de suite — voir `GEO-SUIVI.md`). Ces actions viennent de Tony ou
@@ -32,19 +31,19 @@ le 07/12.
    en pied de page, `lib/google-business.ts`). Reste côté Tony : **horaires de
    l'après-midi lun–ven 14h–19h** (Maps n'affiche que 9h–12h → « Fermé » l'après-midi),
    **nom à ramener à « Markus Immobilier »** (règlement Google), catégories gestion locative
-   + syndic, services, photos. Demandé à Tony via Yanis le 14/12 (email du lundi).
+   + syndic, services, photos. Demandé le 14/12, redemandé le 21/12 (nom toujours long ce jour-là).
 2. **Avis Google réels** (Tony) — demander un avis à chaque client des 9 ventes
    de la galerie ; répondre en citant type de bien + quartier (modèles c2 dans
    `GEO-SUIVI.md`). Aucun faux avis, jamais.
-3. **Bing** (Yanis) — Bing Webmaster Tools : importer depuis Google Search
-   Console OU coller le code `msvalidate.01` dans la variable Vercel
-   `BING_SITE_VERIFICATION` (emplacement codé le 07/12, `218a6de`, vide). Puis Bing Places
-   (import depuis la fiche Google — demandé à Tony le 14/12). Au 14/12, même la requête de marque
-   ne sort pas le site dans le moteur de l'outil (proche Bing). **IndexNow est en place** (clé `e5df73433b0070e7fd2cd864572922db`,
+3. **Bing** (Yanis) — ✅ Bing Webmaster Tools vérifié (email Microsoft du 20/12). Reste : contrôler que le
+   sitemap `https://www.markusimmobilier.fr/sitemap.xml` y est envoyé, puis Bing Places
+   (import depuis la fiche Google — demandé à Tony le 14/12, à faire APRÈS la correction du nom,
+   sinon le nom long est recopié). **IndexNow est en place** (clé `e5df73433b0070e7fd2cd864572922db`,
    fichier `public/<clé>.txt`, commande dans `lib/indexnow.ts`) : après chaque
    déploiement, pinger les SEULES URL modifiées (réponse 200/202 = reçu).
 4. **Annuaires qui sortent dans les réponses IA** (Tony) — PagesJaunes (alimente
-   Mappy), Leboncoin boutique pro (Decultieux sort sur 6/10 questions), RealAdvisor
+   Mappy ; la page au SIRET existe, vide : à revendiquer, demandé le 21/12), Leboncoin boutique pro
+   (0/10 en recherche « extended », GEO-SUIVI du 17/12 : moins urgent), RealAdvisor
    (vitrine + ventes déclarées), Bien'ici vitrine, Meilleurs Agents, Apple
    Business, OpenStreetMap, LinkedIn page entreprise. Détail : `GEO-SUIVI.md`
    § Micro-actions.
@@ -114,7 +113,7 @@ Yanis (voir entrée du jour).
   `/estimation-immobiliere-lyon` → 15/12 · `cout-gestion-locative` → 13/12 ·
   `vendre-vite-lyon` → 11/12 · `vendre-appartement-lyon-etapes` → 09/12.
 - **Alternance des angles** : 08/12 = CONTENU, 09/12 et 10/12 = NON-CONTENU (fiche
-  Google, `/honoraires`), 11/12 = CONTENU, 12/12 et 13/12 = NON-CONTENU (`/equipe`, `/estimation` H1), 14/12 = lundi (mesure + email), 15/12 = NON-CONTENU (liens internes), 16/12 = CONTENU, 17/12 = NON-CONTENU (title d'article) → le 18/12 = pas de run, 19/12 = NON-CONTENU (erreur factuelle) → le 20/12 = CONTENU ou rien.
+  Google, `/honoraires`), 11/12 = CONTENU, 12/12 et 13/12 = NON-CONTENU (`/equipe`, `/estimation` H1), 14/12 = lundi (mesure + email), 15/12 = NON-CONTENU (liens internes), 16/12 = CONTENU, 17/12 = NON-CONTENU (title d'article) → le 18/12 = pas de run, 19/12 = NON-CONTENU (erreur factuelle) → le 20/12 = pas de run, 21/12 = lundi (mesure + email) → le 22/12 = CONTENU ou rien.
   Une nouvelle page possible cette semaine, aucune recommandée.
 - **Positions** : historique dans `docs/positions.csv` depuis le 14/12 (une ligne par requête et par lundi).
 - **Pièges de contrôle à ne pas refaire** (les 3 plus coûteux) : compter avec
@@ -127,6 +126,15 @@ Yanis (voir entrée du jour).
 
 ## Chantiers faits (14 derniers jours)
 
+- **2026-12-21 (lundi)** — NON-CONTENU, priorité 1 (mesure + email + archivage). Client : rien (58 URL toutes en 200, aucun noindex, aucune
+  page de l'éditeur, accueil = `DEFAULT_TITLE`). Pas de run le 20/12. GEO-SUIVI du 17/12 : aucune page recommandée.
+  **Positions** (`docs/positions.csv`, WebSearch « extended », PAS google.fr) : `/gestion-locative` 3e sur « gestion locative villeurbanne »,
+  `/estimation-immobiliere-villeurbanne` 5e sur « estimation immobilière villeurbanne », absent des 13 autres. Pas un progrès prouvé : le 14/12
+  était en « standard ». Relevés google.fr et Search Console du jour pas encore arrivés (07h) → à reprendre des emails au prochain run.
+  **Hors-site** : fiche Google toujours au nom long, 17 avis (classement tiers, relevé affiché du 21/12) ; PagesJaunes toujours vide (copie
+  du 17/12) ; OSM et boutique Leboncoin : rien ; **Bing Webmaster vérifié** (email Microsoft du 20/12). **Email « 3 actions pour Tony »** :
+  fiche Google (nom, après-midi, horaires des fêtes), 5 avis, PagesJaunes. Archivé : entrées du 06/12 et du 07/12 (run principal).
+  **NON fait** : aucun code (rien de cassé) ; Charpennes à renforcer selon le relevé du 14/12 (modifiée < 90 jours, title libre le 02/01).
 - **2026-12-19 (samedi)** — NON-CONTENU, priorité 2 (erreur factuelle). Client : rien (58 URL, aucune page de l'éditeur, accueil =
   `DEFAULT_TITLE`). Pas de run le 18/12. GEO-SUIVI du 17/12 : aucune page recommandée ; constat « q4 (combien coûte une agence) cite
   `/agence-immobiliere-villeurbanne`, pas `/honoraires` ». Contrôle de cette page : elle publiait **« 4 % au-delà de 500 000 € »**, faux
@@ -241,13 +249,7 @@ Yanis (voir entrée du jour).
   IndexNow pingé (14 URL, réponse 202). **Non fait (règle des 90 jours)** : H1 de
   `/vendre` et `/estimation`, titles Charpennes / Gratte-Ciel (dates en backlog n°7).
   ⛔ **Ne pas refaire, ne pas défaire.** Contrôles d'usage verts le 08/12.
-- **2026-12-07 (run principal, `2729688`)** — NON-CONTENU. `/recrutement` reçoit son
-  `BreadcrumbList` (seule route sur 21 sans) et sa ligne `llms.txt` ; 2 liens
-  contextuels vers `/equipe` depuis `estimation-en-ligne-ou-agence` et
-  `ou-acheter-villeurbanne-quartiers`. Aucun `JobPosting` (pas de dates fournies).
-- **2026-12-06 (`748a889`)** — CONTENU. `mandat-simple-ou-exclusif` reçoit les
-  médianes DVF par quartier (7 médianes + 7 `n`) et une FAQ de 7 questions.
-Antérieur au 06/12 : `docs/seo-journal-archive.md`.
+Antérieur (dont run principal du 07/12) : `docs/seo-journal-archive.md`.
 
 ---
 
