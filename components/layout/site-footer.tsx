@@ -16,8 +16,14 @@ const SERVICES = [
   { href: "/estimation-immobiliere-lyon", label: "Estimation à Lyon" },
 ];
 
+// 22/12/2026 : les 3 pages quartier n'avaient aucun lien depuis l'accueil ni le pied de page.
+// Relevé google.fr du 21/12 : sur « agence immobilière cusset villeurbanne », Google classe
+// l'ACCUEIL (8e, 3e le 14/12) derrière des pages de quartier concurrentes ; Charpennes sort du top 10.
 const AGENCE = [
   { href: "/agence-immobiliere-villeurbanne", label: "Agence immobilière à Villeurbanne" },
+  { href: "/agence-immobiliere-cusset", label: "Agence à Cusset" },
+  { href: "/agence-immobiliere-charpennes", label: "Agence aux Charpennes" },
+  { href: "/agence-immobiliere-gratte-ciel", label: "Agence à Gratte-Ciel" },
   { href: "/equipe", label: "Notre équipe" },
   { href: "/blog", label: "Blog" },
   { href: "/honoraires", label: "Nos honoraires" },

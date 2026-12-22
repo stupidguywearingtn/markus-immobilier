@@ -18,7 +18,7 @@
 
 ---
 
-## TOP 10 BACKLOG (priorisé, mis à jour le 2026-12-21)
+## TOP 10 BACKLOG (priorisé, mis à jour le 2026-12-22)
 
 **Hors-site d'abord** (c'est là que Markus perd : 0/10 sur les questions posées aux
 IA, 11 runs GEO de suite — voir `GEO-SUIVI.md`). Ces actions viennent de Tony ou
@@ -62,7 +62,10 @@ le 07/12.
    `/vendre` H1 slogan « Vendre, et savoir ce qu'il reste. » → libre le
    **07/02/2027** ; `/estimation` H1 ✅ fait le 13/12 (prochaine retouche ≥ 13/03/2027) ; `/agence-immobiliere-charpennes` title 70 car. → libre le
    **02/01/2027** ; `/agence-immobiliere-gratte-ciel` title 64 car. → libre le
-   **04/02/2027** ; `/equipe` H1 ✅ fait le 12/12.
+   **04/02/2027** ; `/equipe` H1 ✅ fait le 12/12 ; `/blog/faire-offre-achat` title 91 car. (178 impr., pos. 8,
+   0 clic au 21/12 : meilleure occasion de clics du site) → libre le **21/02/2027** ; `/agence-immobiliere-cusset`
+   (lastmod 08/10) libre le **06/01/2027** : l'accueil lui prend « cusset » (google.fr 8e le 21/12) — liens de
+   pied de page ajoutés le 22/12, juger le 04/01 avant de toucher la page.
 8. **Loyer de référence mal libellé** (chantier n°1 du site depuis le 03/12) —
    la carte des loyers est charges comprises, n'est pas une médiane, 14,6 ne
    correspond à aucun millésime. **Bloqué** : `lib/loyers.ts` alimente l'outil
@@ -126,6 +129,15 @@ Yanis (voir entrée du jour).
 
 ## Chantiers faits (14 derniers jours)
 
+- **2026-12-22 (mardi)** — NON-CONTENU, priorité 2 (maillage des pages commerciales ; préféré au contenu prévu, la hiérarchie passe avant
+  l'alternance). Client : rien (58 URL en 200, aucun noindex, aucune page de l'éditeur, accueil = `DEFAULT_TITLE`). GEO-SUIVI du 21/12 : aucune page.
+  **Relevés réels du 21/12 repris des emails** dans `docs/positions.csv` : google.fr Cusset 3e → **8e (Google classe l'ACCUEIL, pas
+  `/agence-immobiliere-cusset`)**, Charpennes 10e → >10, le reste >10 ; Search Console 40 clics (63), 1 655 impr. (+57 %), pos. 24,6 (16,3).
+  **Pied de page** : les 3 pages quartier (Cusset, Charpennes, Gratte-Ciel) n'avaient AUCUN lien depuis l'accueil ni le pied de page →
+  3 liens ajoutés dans « L'agence ». Rien retiré, aucune page touchée (règle des 90 jours intacte). 390 px OK.
+  **NON fait** : title de `/blog/faire-offre-achat` (91 car., 178 impr. pos. 8, 0 clic) — page refondue le 23/11, libre le **21/02/2027** ;
+  fusion `/faire-gerer` → `/gestion-locative` proposée par le relevé (décision de Yanis, jugée le 11/01) ; article « préavis » sorti des
+  impressions depuis le 05/12 : 200, canonique propre, dans le sitemap → rien de technique côté site (inspection d'URL = Yanis).
 - **2026-12-21 (lundi)** — NON-CONTENU, priorité 1 (mesure + email + archivage). Client : rien (58 URL toutes en 200, aucun noindex, aucune
   page de l'éditeur, accueil = `DEFAULT_TITLE`). Pas de run le 20/12. GEO-SUIVI du 17/12 : aucune page recommandée.
   **Positions** (`docs/positions.csv`, WebSearch « extended », PAS google.fr) : `/gestion-locative` 3e sur « gestion locative villeurbanne »,
