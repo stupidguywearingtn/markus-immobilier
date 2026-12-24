@@ -6,6 +6,7 @@ import { PageHero } from "@/components/layout/page-hero";
 import { ContactForm } from "@/components/forms/contact-form";
 import { MapPinDrop } from "@/components/illustrations/map-pin-drop";
 import { JsonLd } from "@/components/seo/json-ld";
+import { GOOGLE_BUSINESS_URL, GOOGLE_REVIEW_URL } from "@/lib/google-business";
 
 export const metadata: Metadata = {
   title: "Contact et horaires — 87 rue Édouard Vaillant, Villeurbanne",
@@ -107,8 +108,14 @@ export default function ContactPage() {
                 </div>
               </div>
 
-              {/* Carte compacte avec MapPin animé */}
-              <div className="relative min-h-[240px] rounded-[20px] overflow-hidden bg-gradient-to-br from-[#dfe2dd] via-[#c9cec6] to-[#b9bfb4]">
+              {/* Carte compacte avec MapPin animé — ouvre la fiche Google (itinéraire, avis) */}
+              <a
+                href={GOOGLE_BUSINESS_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                data-umami-event="clic_fiche_google_contact"
+                aria-label="Voir l'agence sur Google Maps : itinéraire, horaires et avis"
+                className="group block relative min-h-[240px] rounded-[20px] overflow-hidden no-underline transition hover:-translate-y-0.5 hover:shadow-lg bg-gradient-to-br from-[#dfe2dd] via-[#c9cec6] to-[#b9bfb4]">
                 <div
                   className="absolute inset-0 opacity-[0.10]"
                   style={{
@@ -121,10 +128,24 @@ export default function ContactPage() {
                 <div className="absolute inset-0 grid place-items-center">
                   <MapPinDrop size={140} />
                 </div>
-                <div className="absolute bottom-3 left-1/2 -translate-x-1/2 text-[9px] tracking-[0.18em] uppercase font-semibold text-[#5d6560]/65 whitespace-nowrap">
-                  Carte Google Maps à venir
+                <div className="absolute bottom-3 left-1/2 -translate-x-1/2 text-[11px] tracking-[0.14em] uppercase font-semibold text-anthracite whitespace-nowrap group-hover:underline">
+                  Itinéraire sur Google Maps
                 </div>
-              </div>
+              </a>
+
+              {/* Avis Google — même lien que le pied de page (lib/google-business.ts) */}
+              <a
+                href={GOOGLE_REVIEW_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                data-umami-event="clic_laisser_avis"
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-[6px] border border-sauge text-anthracite text-[12px] font-semibold uppercase tracking-[0.06em] no-underline transition hover:bg-sauge hover:text-blanc hover:-translate-y-0.5"
+              >
+                <svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor" aria-hidden="true">
+                  <path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z" />
+                </svg>
+                Client de l&apos;agence ? Laisser un avis Google
+              </a>
             </div>
           </Reveal>
         </div>

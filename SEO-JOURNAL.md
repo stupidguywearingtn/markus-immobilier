@@ -18,7 +18,7 @@
 
 ---
 
-## TOP 10 BACKLOG (priorisé, mis à jour le 2026-12-22)
+## TOP 10 BACKLOG (priorisé, mis à jour le 2026-12-24)
 
 **Hors-site d'abord** (c'est là que Markus perd : 0/10 sur les questions posées aux
 IA, 11 runs GEO de suite — voir `GEO-SUIVI.md`). Ces actions viennent de Tony ou
@@ -32,6 +32,8 @@ le 07/12.
    l'après-midi lun–ven 14h–19h** (Maps n'affiche que 9h–12h → « Fermé » l'après-midi),
    **nom à ramener à « Markus Immobilier »** (règlement Google), catégories gestion locative
    + syndic, services, photos. Demandé le 14/12, redemandé le 21/12 (nom toujours long ce jour-là).
+   24/12 : les annuaires RECOPIENT la fiche (agence.contact : nom long, 9h–12h seulement, « Fermé ») → l'erreur se propage.
+   `/contact` relie aussi la fiche depuis le 24/12 (carte cliquable + bouton d'avis).
 2. **Avis Google réels** (Tony) — demander un avis à chaque client des 9 ventes
    de la galerie ; répondre en citant type de bien + quartier (modèles c2 dans
    `GEO-SUIVI.md`). Aucun faux avis, jamais.
@@ -129,6 +131,14 @@ Yanis (voir entrée du jour).
 
 ## Chantiers faits (14 derniers jours)
 
+- **2026-12-24 (jeudi)** — NON-CONTENU, priorité 1 (relais de la fiche Google). Client : rien (58 URL en 200, aucun noindex, aucune page de
+  l'éditeur, accueil = `DEFAULT_TITLE`). GEO-SUIVI du 21/12 : aucune page. Audit léger : 72 liens internes en 200, canoniques, 1 H1/page, JSON-LD valides.
+  **Hors-site** : `agence.contact` (sort sur « Markus Immobilier Villeurbanne avis horaires ») recopie la fiche Google : nom long, lun–sam
+  9h–12h seulement, « Fermé » l'après-midi, 17 avis → l'oubli des horaires de l'après-midi se propage aux annuaires. `agenceimmobilieredefrance.fr` liste Markus.
+  **`/contact`** : la carte affichait « Carte Google Maps à venir » → carte cliquable « Itinéraire sur Google Maps » (fiche, `lib/google-business.ts`)
+  + bouton « Laisser un avis Google ». Retiré : la seule mention « à venir ». Title, H1, horaires, formulaire intacts. 390 px OK.
+  Exception 90 jours assumée : le 07/12 n'a touché que le title, et c'est un défaut visible, pas une réécriture.
+  **NON fait** : email (jeudi, rien de nouveau pour Tony au-delà de lundi) ; title Charpennes (libre le 02/01) ; Cusset (juger le 04/01).
 - **2026-12-22 (mardi)** — NON-CONTENU, priorité 2 (maillage des pages commerciales ; préféré au contenu prévu, la hiérarchie passe avant
   l'alternance). Client : rien (58 URL en 200, aucun noindex, aucune page de l'éditeur, accueil = `DEFAULT_TITLE`). GEO-SUIVI du 21/12 : aucune page.
   **Relevés réels du 21/12 repris des emails** dans `docs/positions.csv` : google.fr Cusset 3e → **8e (Google classe l'ACCUEIL, pas
