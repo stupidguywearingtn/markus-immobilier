@@ -18,7 +18,7 @@
 
 ---
 
-## TOP 10 BACKLOG (priorisé, mis à jour le 2026-12-24)
+## TOP 10 BACKLOG (priorisé, mis à jour le 2026-12-28 — rien de neuf : actions Tony du 21/12 redemandées le 28/12)
 
 **Hors-site d'abord** (c'est là que Markus perd : 0/10 sur les questions posées aux
 IA, 11 runs GEO de suite — voir `GEO-SUIVI.md`). Ces actions viennent de Tony ou
@@ -131,6 +131,14 @@ Yanis (voir entrée du jour).
 
 ## Chantiers faits (14 derniers jours)
 
+- **2026-12-28 (lundi)** — NON-CONTENU, priorité 1 (mesure + email + archivage). Client : rien (58 URL en 200, aucun noindex, aucune page de
+  l'éditeur, accueil = `DEFAULT_TITLE`). Aucun commit depuis le 24/12 hors journal GEO. GEO-SUIVI du 24/12 : aucune page recommandée.
+  **Positions** (`docs/positions.csv`, WebSearch « extended », PAS google.fr, comparable au 21/12) : `/gestion-locative` 4e (3e), `/estimation-immobiliere-villeurbanne`
+  5e (=), absent des 13 autres. Relevé google.fr / Search Console du jour pas encore arrivé (07h) → à reprendre des emails au prochain run.
+  **Hors-site** : agence.contact recopie toujours le nom long et 17 avis → les 3 actions du 21/12 ne sont pas faites ; OSM (Nominatim) : 0 ;
+  PagesJaunes 403 depuis le cloud ; email Bing Places du 26/12 = inscription sans entreprise ajoutée (Markus ou Magnum : non dit). Site : `sameAs`, bouton d'avis OK.
+  **Email « 3 actions pour Tony »** : mêmes 3 actions raccourcies (après-midi + Nouvel An + nom, 5 avis, PagesJaunes). Archivé : 07/12 (session Yanis) → 13/12.
+  **NON fait** : aucun code (rien de cassé ; Charpennes libre le 02/01, Cusset à juger le 04/01) ; pas de nouvelle page.
 - **2026-12-24 (jeudi)** — NON-CONTENU, priorité 1 (relais de la fiche Google). Client : rien (58 URL en 200, aucun noindex, aucune page de
   l'éditeur, accueil = `DEFAULT_TITLE`). GEO-SUIVI du 21/12 : aucune page. Audit léger : 72 liens internes en 200, canoniques, 1 H1/page, JSON-LD valides.
   **Hors-site** : `agence.contact` (sort sur « Markus Immobilier Villeurbanne avis horaires ») recopie la fiche Google : nom long, lun–sam
@@ -198,80 +206,7 @@ Yanis (voir entrée du jour).
   (400 → 254 lignes), texte daté intégral dans l'archive. Site contrôlé : 200 partout, `sameAs`, bouton d'avis, horaires JSON-LD complets.
   **NON fait** : aucune modification du code (rien de cassé, rien de libre sous 90 jours) ; pas de nouvelle page (aucune recommandée).
 
-- **2026-12-13 (dimanche)** — NON-CONTENU, priorité 2. Client : rien (58 URL, aucune page de l'éditeur, accueil = `DEFAULT_TITLE`).
-  GEO-SUIVI du 10/12 : aucune page recommandée. **`/estimation` : H1 aligné sur son title** (90 jours atteints ce jour, arbitrage
-  29/10 « estimation en ligne gratuite » → `/estimation`) : H1 « Estimez votre bien en moins de 2 minutes. » → « Estimation
-  immobilière en ligne gratuite. » ; le slogan passe en `subtitle` (« Votre bien estimé en moins de 2 minutes. », motif `/equipe`).
-  Rien retiré, lead, title, JSON-LD et outil (formulaire, `lib/dvf.ts`, `lib/estimation.ts`) **intacts**. Aucune autre page n'a ce H1
-  (`/estimation-immobiliere-lyon` = « … à Lyon »). 390 px : pas de défilement horizontal. **NON fait** : email à Yanis (lundi 14/12 :
-  horaires d'après-midi + nom de la fiche Google + positions + archivage du journal et compactage des 2 index).
-- **2026-12-12 (samedi)** — NON-CONTENU, priorité 2. Client : rien (58 URL, aucune page de l'éditeur, accueil = `DEFAULT_TITLE`).
-  GEO-SUIVI du 10/12 : aucune page recommandée. **`/equipe` : H1 aligné sur son title** (90 jours atteints ce jour) :
-  H1 « Notre équipe. » → « Vos conseillers immobiliers à Villeurbanne. », « Notre équipe. » passe en `subtitle` (motif
-  `/recrutement`). Lead slogan (« Une équipe locale, joignable… », aucune information) **retiré** et remplacé par une
-  réponse directe construite depuis `getTeam()` (noms à jour si Tony modifie l'équipe) + chiffres validés (7 ans,
-  87 rue Édouard Vaillant, 250+ biens). JSON-LD `teamLd` inchangé. Ne vise pas « agence immobilière Villeurbanne »
-  (arbitrage du 07/12). 390 px : pas de défilement horizontal. **NON fait** : GEO-SUIVI signale que le NOM de la fiche
-  Google (« … - Agence immobilière à Villeurbanne ») enfreint le règlement Google (risque de suspension) → à mettre dans
-  l'email du lundi 14/12 avec les horaires d'après-midi, pas d'email séparé un samedi.
-- **2026-12-11 (vendredi)** — CONTENU, priorité 2. Client : rien (58 URL, aucune page de l'éditeur, accueil = `DEFAULT_TITLE`).
-  GEO-SUIVI du 10/12 : aucune page recommandée → rien à exécuter. **`/estimation-immobiliere-villeurbanne`** (requête suivie
-  « estimation Villeurbanne », 90 jours atteints ce jour) répondait « combien vaut un appartement aujourd'hui » avec 2025 seul
-  et laissait lire une reprise (+1,5 %), contre l'article prix qui publie −1,4 % au S1 2026 depuis le 06/11. Réponse directe,
-  lead, 3 réponses FAQ, description, `llms.txt` passés au S1 2026 (3 500 €/m², 940 ventes, T2 165 000 €, T3 222 550 €), chiffres
-  repris de l'article (DGFiP brut du 12/10). Repères par quartier gardés en 2025 (un semestre trop mince). Rien retiré.
-  `159f6c0`, servi en ligne, sitemap `lastmod` 11/12, IndexNow 200. **NON fait** : title/H1 (déjà conformes) ; aucune autre page
-  ne cite « +1,5 % » comme tendance (`grep` sur `app/`). Prochain run = NON-CONTENU ; `/equipe` H1 libre le 12/12.
-- **2026-12-10 (jeudi)** — NON-CONTENU, priorité 2. Client : rien (58 URL, aucune page de l'éditeur, accueil = `DEFAULT_TITLE`).
-  **`/honoraires` prend « frais d'agence Villeurbanne »** (requête suivie, aucune page ne la portait) : title
-  « Nos honoraires — Barème complet » (31 car., sans requête) → « Frais d'agence à Villeurbanne : notre barème
-  d'honoraires » (57) ; H1 « Nos honoraires. » → « Frais d'agence : nos honoraires. » ; lead slogan (« Aucune zone
-  grise ») remplacé par une réponse directe tirée du barème (2 000–9 000 € au forfait, puis 6 → 3 %, rien sans vente) ;
-  description, `WebPage.name`, ligne `llms.txt`. Title et H1 inchangés depuis mai (règle 90 j OK). `lastmod` NON avancé :
-  la page l'affiche comme « barème mis à jour », ce serait faux. Annuaires : Markus toujours absent (Leboncoin 21409 = Decultieux).
-- **2026-12-09 (mercredi)** — NON-CONTENU, priorité 1. Client : rien (58 URL, accueil = `DEFAULT_TITLE`).
-  **Fiche Google reliée** : Place ID `ChIJcYtH5CbB9EcRn4uehth9ylI` / CID `5965719025330588575`
-  (réponse Maps : 17 avis, 87 Rue Edouard Vaillant, 9h–12h seulement) → `lib/google-business.ts`,
-  JSON-LD `sameAs` + `hasMap`, pied de page : adresse → fiche + bouton « Laisser un avis Google ».
-  Rien retiré. **NON fait** : `aggregateRating` (avis non affichés sur le site) ; bouton dans
-  l'accueil / `components/home/reviews.tsx` (page de Tony). Reste : horaires d'après-midi (Tony, lundi 14/12).
-- **2026-12-08 (mardi)** — CONTENU. **`capacite-emprunt-immobilier` : 285 →
-  3 818 mots**, dernier article squelettique du corpus (2ᵉ = 2 070) et dernier
-  sans `FAQPage`. **Angle** : lire les textes primaires que toute la SERP
-  paraphrase sans les ouvrir. Faits qu'aucun concurrent ne publie : les 35 %
-  s'imposent à la PRODUCTION de la banque, pas à l'emprunteur (marge 20 %/
-  trimestre) et **16,2 % des prêts de 2025 dépassaient 35 %** ; dénominateur =
-  revenu net **avant impôt**, numérateur = charge **maximale sur toute la période
-  d'amortissement** ; les 27 ans exigent travaux ≥ 25 % du coût total ET
-  amortissement ≤ 25 ans ; **crédits relais HORS CHAMP** (art. 3) ; quota hors
-  résidence principale = 6 %, utilisé à 3,2 % seulement. Sources : Légifrance
-  (D-HCSF-2021-7, D-HCSF-2023-2) + ACPR n° 183 (15/07/2026). Ajouts : `HowTo` (5),
-  `FAQPage` (8), 2 tableaux, 7 liens internes ; title et H1 **inchangés**
-  (prudence 90 jours), `excerpt` réécrit donc `llms.txt` suit seul.
-  **NON fait** : (1) le gabarit `min-w-[480px]` des tableaux n'est PAS touché —
-  tous les tableaux du site scrollent à 390 px, c'est un chantier de gabarit
-  partagé ; libellés raccourcis et une colonne retirée à la place ; (2) pas de
-  remesure de `taxe-fonciere-vente-qui-paie` — 3 152 mots, FAQ et `HowTo` déjà
-  là : **le backlog se trompait de candidat**.
-  ✅ Contrôlé le 09/12 en production : 200, `Question` 8 = `<summary` 8, `HowToStep` 5.
-- **2026-12-07 (session Yanis, après le run principal ; `bd5fdab` → `d6b4a30`)** —
-  8 commits, tous servis en production (vérifié par `curl -sL`) :
-  `bd5fdab` journal compacté (35 681 → < 400 lignes, archive intégrale) ·
-  `9ce4c55` cannibalisation (article déléguer-ou-non fusionné dans
-  `/gestion-locative` + 301 ; H2 coût retiré de `/agence-immobiliere-villeurbanne` ;
-  `cout-gestion-locative` → angle barème ; `/acheter` ↔ calendrier séparés) ·
-  `ccd2d0a` titles ≤ 60 car. + H1 avec requête (`/gestion-locative`,
-  `/faire-gerer`, `/acheter`, `/contact`, `/equipe` title, `/recrutement` H1 ;
-  prop `subtitle` sur `PageHero`/`SeoLanding`) · `07331a5` Discord retiré ·
-  `31a0a35` + `faf850d` perf accueil (affiche WebP, vidéo au 1er geste, Lenis
-  différé, séquence estimation chargée à l'approche, formulaire de contact en
-  import dynamique, pas de prefetch sur les 4 boutons du hero) · `218a6de`
-  IndexNow + emplacement `msvalidate.01` · `d6b4a30` `/vendre-meyzieu` (DVF 2025
-  recalculé, `lib/est-lyonnais.ts`, contrôle Villeurbanne identique).
-  IndexNow pingé (14 URL, réponse 202). **Non fait (règle des 90 jours)** : H1 de
-  `/vendre` et `/estimation`, titles Charpennes / Gratte-Ciel (dates en backlog n°7).
-  ⛔ **Ne pas refaire, ne pas défaire.** Contrôles d'usage verts le 08/12.
-Antérieur (dont run principal du 07/12) : `docs/seo-journal-archive.md`.
+Antérieur (dont 07/12 → 13/12, archivés le 28/12) : `docs/seo-journal-archive.md`.
 
 ---
 
