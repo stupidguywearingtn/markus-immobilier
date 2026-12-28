@@ -9,6 +9,46 @@ Légende des résultats : 🟢 Markus cité · 🟠 présent via un annuaire · 
 
 ---
 
+## 2026-12-28 (lundi) — 17e run
+
+**Fait marquant : STABLE pour la 3e fois (1 🟢 / 2 🟠 / 7 🔴). Petit plus : sur la voisine de q4, le site monte **3e** (4e le 24/12). top-agence-immobiliere.fr (relevé Google du **28/12**) : toujours **17 avis** et le **nom long** → les actions Tony du 21/12 ne sont toujours pas faites (l'email SEO de ce matin les redemande : pas répétées ici). Seuil confirmé : le 10e du classement a **35 avis**.**
+
+### Questions d'évaluation (extended)
+
+| # | Question | Résultat | Top 5 (type de source) | vs 24/12 | Formulation voisine |
+|---|---|---|---|---|---|
+| 1 | quelle agence immobilière choisir à Villeurbanne | 🟠 | PagesJaunes, meilleureagenceimmo, immodupeuple, **top-agence-immobiliere (Markus 17e/35)**, guidenationalimmobilier ; rankingimmo, polyrent, buuyers, lebienimmobilier | top-agence 5e → 4e | — |
+| 2 | meilleure agence immobilière Villeurbanne avis | 🟠 | PagesJaunes (Flachet), PagesJaunes, Guy Hoquet Zola, **top-agence-immobiliere (17e/35)**, avis-immobilier ; polyrent, buuyers | identique | — |
+| 3 | agence pour vendre mon appartement à Villeurbanne | 🔴 | Nestenn, homki, Nestenn, Orpi Cité Immo, Nestenn ; Guy Hoquet, Aquila | identique | — |
+| 4 | combien coûte une agence immobilière à Villeurbanne | 🟢 | homki, imop, imkiz, **markusimmobilier.fr/agence-immobiliere-villeurbanne (4e)**, Salengro ; polyrent, plusse | identique | « frais… pourcentage honoraires » : 🟢 **3e** (4e le 24/12) ; agenceimmobilieredefrance 7e |
+| 5 | agence gestion locative Villeurbanne | 🔴 | Ginet, oqoro, imodirect, Murani, geremonbien ; Aquila, plusse, Manda | identique | « … tarif agence locale appartement » : 🟢 **6e et 7e** (5e-6e le 24/12 ; BailFacile et Foncia ×2 entrent) |
+| 6 | agence immobilière Gratte-Ciel | 🔴 | Human ×2, PagesJaunes (métro Gratte-Ciel), Orpi Cité Immo, Foncia ; Era ×2, Mappy, Superimmo | identique | — |
+| 7 | agence immobilière indépendante Lyon Est | 🔴 | Immobilière de l'Est ×4 (Logic-Immo, SeLoger, Immo Matin, groupenationalimmobilier), EB Associés ; Maison Conte, le-guide-immo | ≈ identique | « … Est lyonnais Villeurbanne Bron Décines Meyzieu » : 🔴 (Square Habitat ×2, AVendreALouer, govart, Solenne Legros) |
+| 8 | estimation immobilière gratuite Lyon | 🔴 | imkiz, Mouton, Rochat, Toanimmo, EB Associés | ≈ identique | — |
+| 9 | agence immobilière Meyzieu | 🔴 | Square Habitat ×2, Orpi Majolane, Nestenn, Guy Hoquet ; Mappy, Lion Rose, Blaow ×2 | ≈ identique | — |
+| 10 | vendre maison Décines | 🔴 | Logic-Immo, Orpi, Nestenn, PAP, lesiteimmo (annonces) | ≈ identique | — |
+
+Rappel : recherches web de l'outil, **pas** des réponses de ChatGPT.
+
+### Vérifié en profondeur ce run
+- **c1 / a1** (top-agence-immobiliere.fr, page lue, « relevés sur Google le 28 décembre 2026 ») : 17e/35, 5,0, **17 avis**, nom long. Rangs 10 à 16 : 35, 154, 29, 104, 22, 165, 155 avis → **35 avis = 10e** (cohérent avec l'estimation du 17/12).
+- **a4 / a3 Bing** (boîte mail lue) : aucun chiffre AI Performance pour Markus ; un email Bing Places du 26/12 = inscription de compte sans fiche ajoutée (même jour que la connexion Bing de Yanis ; Markus ou Magnum : non dit). Rappel : importer seulement **après** le nom corrigé (a1).
+- **b9 Cylex** : page Villeurbanne lue : 92 agences, **0 « Markus » en page 1** (20 sur 92) ; lien d'ajout trouvé : cylex-locale.fr/register-company (gratuité non affichée). Reste manquant probable.
+- **b12 Bottin** : page non lisible ce run (robots.txt du site injoignable) → inchangé (manquant au 07/12).
+- **f1 LinkedIn** : titre indexé toujours « Tony Pistilli - Villeurbanne » (sans agence). Nouveau : une page **« Agence Markus »** (linkedin.com/company/agencemarkus) sort sur la recherche, illisible d'ici → à vérifier par Yanis : page de l'agence ou homonyme ? (le design-system indique linkedin.com/company/markusimmobilier).
+- **g2 YouTube** : une vidéo « Maison contemporaine - Villeurbanne » sort sur la recherche, chaîne non lisible (limite de l'outil, 2 essais) → à vérifier.
+- **h1** : robots.txt du code = `Allow: /` pour tous (inchangé depuis le 07/12). Test depuis ce poste : page « Vercel Security Checkpoint » (403) pour ChatGPT-User, PerplexityBot, Google-Extended, bingbot et navigateur ; 200 pour OAI-SearchBot, GPTBot, ClaudeBot. Même cas que du 26/11 au 17/12 (IP de ce poste filtrée, variable), pas une preuve de blocage ; les 2 robots de recherche d'OpenAI qui comptent passent. **Confirmation par « Live URL » Bing (a4) à faire.**
+- Leboncoin boutique 37528 (sort sur Bottin/Cylex) = Confiance Immobilier, pas Markus.
+
+### Veille du lundi
+- **SearchAtlas « How LLMs Rank Local Businesses »** (6 IA, 27/10 → 03/12/2025, 104 855 citations, rapporté par referencement-internet-web.com le 14/10/2026) : le score de la fiche Google est le signal le mieux corrélé au rang dans la réponse (corrélation faible, +0,16) ; qualité des avis et réponses aux avis légèrement positives ; **rang dans le pack Maps : neutre à négatif**. → conforte a1/c1/c2, rien à changer.
+- **Citations.press (3 850 requêtes, 06-08/2026, pays non dit, vendeur du service)** : annuaires sectoriels = 41 % des citations ; taux sur requêtes de catégorie : Perplexity 47 %, AI Overviews 39 %, AI Mode 36 %, ChatGPT 22 %. Non répliqué → indice seulement. Rien ne contredit la boussole.
+
+### Recommandation site
+Aucune nouvelle page : les 10 questions ont une page. Rien à créer.
+
+---
+
 ## 2026-12-24 (jeudi) — 16e run
 
 **Fait marquant : STABLE (1 🟢 / 2 🟠 / 7 🔴), 2e comparaison extended contre extended. Côté Tony, rien n'a bougé : top-agence-immobiliere.fr (relevé Google affiché du **24/12**) montre toujours **17 avis** et le **nom long** → les 3 actions du 21/12 ne sont pas faites. Rappel d'instabilité : la formulation voisine de q7, 3e le 21/12, ne sort plus (preuve qu'un seul test ne vaut rien, cf. Tacticweb).**
@@ -181,87 +221,11 @@ Aucune nouvelle page : les 10 questions ont chacune une page (q9 = `/vendre-meyz
 
 ---
 
-## 2026-12-10 (jeudi) — 12e run
+## 2026-12-07 → 2026-12-10 (runs 11-12, résumés le 28/12)
 
-**Fait marquant : la fiche Google de Markus existe et est désormais reliée au site (tâche SEO, 09/12 : 17 avis, Place ID `ChIJcYtH5CbB9EcRn4uehth9ylI`). Deux problèmes dessus : (1) son nom relevé est « Markus Immobilier - Agence immobilière à Villeurbanne » — le règlement Google interdit d'ajouter service ou lieu au nom (« could result in the suspension of your Business Profile ») ; (2) horaires 9h–12h seulement, sans les après-midi sur RDV. La fiche Google existant, Bing Places (a3) et Apple Business (a5) peuvent maintenant être créés par import. Page `/vendre-meyzieu` en ligne depuis le 07/12 → la recommandation site posée le 02/11 est faite. Markus : 0/10 (12e run).**
-
-### Questions d'évaluation
-
-| # | Question | Résultat | Top 5 (type de source) | vs 07/12 |
-|---|---|---|---|---|
-| 1 | quelle agence immobilière choisir à Villeurbanne | 🔴 | Immodvisor Villeurbanne (annuaire d'avis), **Leboncoin Decultieux**, Orpi Saint-Jean, Orpi Gratte-Ciel, Orpi Charpennes ; Square Habitat, Bottin.fr, RealAdvisor plus bas | ≈ identique |
-| 2 | meilleure agence immobilière Villeurbanne avis | 🔴 | Immodvisor Villeurbanne, **Leboncoin Decultieux**, Immodvisor Guy Hoquet Zola, RealAdvisor (hors Villeurbanne), **Custplace Decultieux** | identique |
-| 3 | agence pour vendre mon appartement à Villeurbanne | 🔴 | Orpi Tolstoï, Orpi Cusset, Orpi Château-Gaillard, Orpi Villeurbanne, Orpi République ; Leboncoin Decultieux 6e | identique (Orpi ×14) |
-| 4 | combien coûte une agence immobilière à Villeurbanne | 🔴 | calcunet, Orpi Gratte-Ciel, Orpi Croix-Luizet, Orpi Tête d'Or, Orpi Cusset ; barème Orpi, Leboncoin Decultieux, MySweetImmo, Empruntis, Manda plus bas | identique — `/honoraires` (retitré « frais d'agence Villeurbanne » le 10/12) pas encore visible |
-| 5 | agence gestion locative Villeurbanne | 🔴 | Foncia, Orpi Cetrim, BailFacile, Manda, acceslibre (Loximmo) ; Laforêt, Square Habitat, Leboncoin Decultieux plus bas | identique |
-| 6 | agence immobilière Gratte-Ciel | 🔴 | **Leboncoin Decultieux (1re)**, Human Gratte-Ciel, Orpi ×3 ; FNAIM (annonces) plus bas | identique |
-| 7 | agence immobilière indépendante Lyon Est | 🔴 | Leboncoin boutique 4222279 (1re), Mappy (Homicca), Bien'ici vitrine « Immo Facile », Square Habitat ×2 ; RealAdvisor, efficity, PagesJaunes Lyon 2e plus bas | identique |
-| 8 | estimation immobilière gratuite Lyon | 🔴 | Orpi ×2, Capifrance, Square Habitat, Capifrance ; Manda, Laforêt plus bas | identique |
-| 9 | agence immobilière Meyzieu | 🔴 | Foncia, Orpi Nord-Ouest, Orpi Nord-Est, Square Habitat ×2 ; acceslibre, FNAIM ×2, RealAdvisor Pro Deal + Blaow, Immodvisor ×2, lesiteimmo, Mappy plus bas | identique — `/vendre-meyzieu` (3 jours) pas encore visible |
-| 10 | vendre maison Décines | 🔴 | Orpi (annonces) ×3, Nestenn, Bien'ici (annonce) ; Guy Hoquet ×6, lesiteimmo (« vendu »), Paruvendu, lesclefsdechezmoi plus bas | Nestenn monte |
-
-Rappel : recherches web de l'outil, **pas** des réponses de ChatGPT (non interrogeable d'ici). Core update de décembre toujours en cours : ne rien conclure.
-
-### Vérifié en profondeur ce run
-- **a1 fiche Google (NOUVEAU, d'après la tâche SEO du 09/12, non relu d'ici — Maps illisible)** : fiche existante, 17 avis, 87 Rue Edouard Vaillant, nom « Markus Immobilier - Agence immobilière à Villeurbanne », horaires 9h–12h. Règlement Google (support.google.com/business/answer/3038177, lu le 10/12) : le nom doit être le « real-world name » ; « Location information » et « Service or product information » interdits ; « could result in the suspension ». → Tony renomme en « Markus Immobilier » (sauf si l'enseigne de la vitrine porte exactement le nom long). Les mots « agence immobilière » et « Villeurbanne » passent par la catégorie et l'adresse, pas par le nom. Statut a1 : **existe — à corriger**.
-- **a2** : fait ✅ par la tâche SEO (09/12, `sameAs` + `hasMap` + bouton « Laisser un avis Google » dans le pied de page).
-- **i2 cohérence** : 1re fiche externe trouvée → 2 écarts : nom (cf. a1) et horaires (fiche 9h–12h ; site « Lun–Sam 9h–12h · Lun–Ven 14h–19h sur RDV »). Le journal SEO prévoit les après-midi avec Tony le 14/12 : on ne doublonne pas.
-- **b13 Immovrai** : page d'inscription relue : « 100 % gratuit », « sans engagement », « vérifiée avant publication » ; obligatoires = nom, adresse, email, mot de passe ; optionnels = SIRET, tél, site, description, logo, photo. Aucune option payante affichée. Statut : manquant, **prêt à faire** (Yanis, 2 min).
-- **f1 LinkedIn** : recherche dédiée → aucun profil Tony / David / page Markus indexé (seulement d'autres agents). Toujours à vérifier à la main.
-- **a6 Facebook** : page non lisible d'ici (autorisation non accordée). Inchangé.
-- **e1 Le Progrès** : aucune adresse de rédaction Villeurbanne trouvée par le moteur. Inchangé.
-- **h1** : identique — `robots.txt` OK ; 403 `challenge` variable pour tous sauf ClaudeBot (3/3 en 200) ; IP de ce poste filtrée (cf. 03/12). Seul « Live URL » Bing tranche.
-- Sitemap : 58 URL, dont `/vendre-meyzieu` (nouvelle, prix DVF 2025 Meyzieu + ventes de l'Est lyonnais) ; `/honoraires` retitrée.
-- **NOUVEAU b14 Jinka Free** : diffusion gratuite des annonces d'agence sur Jinka (4 M d'utilisateurs revendiqués ; 2 contacts vente/mois en gratuit), annoncée le 03/11 (MySweetImmo 29/11, reprise de communiqué). Pas de lien démontré avec les IA → priorité basse, à voir avec b3/b4.
-- **Vu, non retenu** : unemplacement.com (80 pros à Villeurbanne, page lue : pas de Markus) — l'entrée est « Demander une démo » (offre pro), sort sur une recherche LinkedIn seulement. Pas d'action.
-
-### Ce qui a changé
-Côté Markus : la fiche Google est trouvée et reliée (a1, a2), ce qui débloque a3 (Bing Places) et a5 (Apple Business) par import. Côté site : `/vendre-meyzieu` et `/honoraires` retitrée — pas encore visibles dans les recherches. Côté sources : figé ; Decultieux (Leboncoin) toujours sur 6/10.
-
-### Recommandation site
-La page Meyzieu recommandée depuis le 02/11 est faite (`/vendre-meyzieu`, 07/12). Les 10 questions ont maintenant chacune une page qui y répond (q7 : `/agence-immobiliere-villeurbanne` + `/vendre-meyzieu`). Décines n'a qu'une vente : **pas de page Décines** (page satellite). **Aucune nouvelle page recommandée ce run** — laisser `/vendre-meyzieu` et `/honoraires` vivre 3-4 semaines avant de juger.
-
----
-
-## 2026-12-07 (lundi) — 11e run
-
-**Fait marquant : Markus 0/10 (11e run), classement figé. Nouveau : la chaîne YouTube @markusimmobilier existe mais n'a qu'1 vidéo (« Estimer votre bien en moins de 2 minutes », 6 vues, il y a 2 mois) → g2 passe de « à vérifier » à « à nourrir ». SeLoger (03/12) confirme publiquement la boussole : une IA trie les données des sites de confiance, donc une agence présente sur les portails (vitrine + annonces détaillées + avis) est plus visible. Rappel mensuel Bing AI Performance envoyé.**
-
-### Questions d'évaluation
-
-| # | Question | Résultat | Top 5 (type de source) | vs 03/12 |
-|---|---|---|---|---|
-| 1 | quelle agence immobilière choisir à Villeurbanne | 🔴 | Immodvisor Villeurbanne (annuaire d'avis), **Leboncoin Decultieux**, Orpi Saint-Jean, Orpi Gratte-Ciel, Square Habitat ; Bottin.fr, RealAdvisor plus bas | identique |
-| 2 | meilleure agence immobilière Villeurbanne avis | 🔴 | Immodvisor Villeurbanne, **Leboncoin Decultieux**, Immodvisor Guy Hoquet Zola, RealAdvisor (hors Villeurbanne), **Custplace Decultieux** | identique |
-| 3 | agence pour vendre mon appartement à Villeurbanne | 🔴 | Orpi Tolstoï, Orpi Cusset, Orpi Château-Gaillard, Orpi République, **Leboncoin Decultieux** ; Orpi ×9, RealAdvisor plus bas | Laforêt sort, Orpi occupe tout |
-| 4 | combien coûte une agence immobilière à Villeurbanne | 🔴 | calcunet, Orpi Gratte-Ciel, Orpi Croix-Luizet, Orpi Tête d'Or, Orpi Cusset ; barème Orpi, Leboncoin Decultieux 8e, **MySweetImmo (média, 03/12)**, Empruntis, Manda plus bas | MySweetImmo entre |
-| 5 | agence gestion locative Villeurbanne | 🔴 | Foncia, Orpi Cetrim, BailFacile, Manda, acceslibre (Loximmo) ; Laforêt, Leboncoin Decultieux plus bas | acceslibre monte 5e |
-| 6 | agence immobilière Gratte-Ciel | 🔴 | **Leboncoin Decultieux (1re)**, Human Gratte-Ciel, Orpi ×3 ; FNAIM (annonces) plus bas | identique |
-| 7 | agence immobilière indépendante Lyon Est | 🔴 | Leboncoin boutique 4222279 (1re), Mappy (Homicca), Bien'ici vitrine « Immo Facile », Square Habitat ×2 ; RealAdvisor, efficity, PagesJaunes Lyon 2e plus bas | identique |
-| 8 | estimation immobilière gratuite Lyon | 🔴 | Orpi ×2, Capifrance, Square Habitat, Capifrance ; Manda, Laforêt plus bas | Laforêt recule, Capifrance/Square entrent |
-| 9 | agence immobilière Meyzieu | 🔴 | Foncia, Orpi Nord-Ouest, Orpi Nord-Est, Square Habitat ×2 ; acceslibre, FNAIM ×2, RealAdvisor Pro Deal + Blaow, Immodvisor ×2, lesiteimmo, Mappy plus bas | identique |
-| 10 | vendre maison Décines | 🔴 | Orpi (annonces) ×3, Guy Hoquet ×2 ; Bien'ici (annonce), Nestenn, lesiteimmo (« vendu ») plus bas | identique |
-
-Rappel : recherches web de l'outil, **pas** des réponses de ChatGPT (non interrogeable d'ici). Core update Google de décembre toujours en cours (J+13, journal SEO) : ne rien conclure.
-
-### Vérifié en profondeur ce run
-- **g2 YouTube** : chaîne lue (`youtube.com/@markusimmobilier`, ID UCL4mSWOFRDt60-nK2ucY0XA). Description générale (« conseils… marché immobilier… région lyonnaise ») sans Villeurbanne ni adresse. **1 seule vidéo** : « Estimer votre bien en moins de 2 minutes, c'est possible. » — 6 vues, il y a 2 mois. Aucune vidéo de bien vendu ou de quartier. Statut : à nourrir (Tony tourne, Yanis titre).
-- **a7 PagesJaunes** : recherche dédiée → seules des fiches Mappy d'autres agences (Aquila, Pietrapolis, Orpi Cité Immo) et 2 fiches PagesJaunes Lyon ; **aucune fiche Markus**. Manquant (probable).
-- **b12 Bottin.fr** : page Villeurbanne relue : 87 agences, 0 « Markus », 0 « Vaillant ». ⚠️ Le bouton « Ajouter un établissement » mène à **bottin.gdn** (autre domaine) : Yanis vérifie que c'est bien le formulaire officiel avant de saisir quoi que ce soit, et ne prend aucune option payante.
-- **b13 Immovrai** : page d'inscription non lue ce run (accès non accordé à temps). Statut inchangé (manquant probable).
-- **h1** : identique au 03/12 — `robots.txt` OK (`Allow: /`) ; 403 `challenge` pour tout sauf ClaudeBot, **et vercel.com nous renvoie aussi 403** → IP de ce poste filtrée. Seul « Live URL » dans Bing Webmaster Tools tranche.
-- **a4 rappel mensuel** : aller voir Bing Webmaster Tools → « AI Performance » (citations Copilot). Aucun chiffre transmis par Yanis à ce jour.
-- Sitemap : 58 URL, toujours aucune page Meyzieu/Décines/Bron/Jonage/Vaulx.
-
-### Veille du lundi
-- **SeLoger, RENT 2026** (MySweetImmo, A. Artinian, 03/12/2026 — interview, média du secteur) : Steve Mayenobe (resp. SEO/GEO produit SeLoger) : « une IA sans data, c'est comme une voiture sans essence » ; les IA trient les données des **sites de confiance** → plus une agence est présente sur un portail, plus elle est visible. 3 conseils : descriptions d'annonces détaillées (pas une liste d'équipements), **profil d'agence pertinent**, **avis**. SeLoger : 10 personnes sur le GEO ; 2/3 des utilisateurs passent encore d'abord par un portail. Pas de chiffre de citations IA. Biais : SeLoger vend ces vitrines. → conforte b3/b4 ; ne contredit pas la boussole.
-- Aucune étude chiffrée plus récente que BrightLocal (09/2026) et Semrush (11/2026) trouvée.
-
-### Ce qui a changé
-Côté Markus : rien dans les résultats. Côté sources : Orpi occupe encore plus q3 ; un article MySweetImmo (frais d'agence, 03/12) entre en q4. Côté actions : chaîne YouTube trouvée mais quasi vide.
-
-### Recommandation site (inchangée)
-Page **« Vendre à Meyzieu : nos ventes réelles »** — absente du sitemap (58 URL vérifiées le 07/12).
+- Markus 0/10 aux deux runs (index standard, non comparable à l'extended). Decultieux (Leboncoin) sur 6/10, Orpi occupe q3. Core update de décembre en cours.
+- 10/12 : fiche Google trouvée et reliée au site par la tâche SEO (17 avis, Place ID `ChIJcYtH5CbB9EcRn4uehth9ylI`) ; nom long contraire au règlement Google (support.google.com/business/answer/3038177) ; horaires 9h–12h seulement → a1, i2. Débloque a3 et a5. b13 Immovrai lu (gratuit). b14 Jinka Free découvert. `/vendre-meyzieu` publiée (07/12) : la recommandation site du 02/11 est faite ; pas de page Décines (1 seule vente).
+- 07/12 : g2 chaîne YouTube = 1 vidéo (6 vues) ; b12 Bottin : 87 agences, 0 Markus, bouton d'ajout vers bottin.gdn (à vérifier avant saisie). Veille : SeLoger (RENT, MySweetImmo 03/12) — les IA trient les données des sites de confiance : annonces détaillées + profil d'agence + avis.
 
 ---
 
@@ -321,10 +285,10 @@ Page **« Vendre à Meyzieu : nos ventes réelles »** — absente du sitemap (5
 
 | Code | Action | Statut | Qui | Preuve / lien | Dernière vérif |
 |---|---|---|---|---|---|
-| a1 | Google Business Profile : **renommer en « Markus Immobilier »** (nom actuel relevé le 09/12 : « Markus Immobilier - Agence immobilière à Villeurbanne » = lieu + service dans le nom, interdit, risque de suspension) ; puis **4+ catégories** (« Agence immobilière » + « Gestion locative » + « Syndic de copropriété » + « Estimation immobilière » si proposée — Local Falcon 26/11 : recommandée 43,5 % avec 4+ catégories vs 27,1 % avec une), services, zone (Villeurbanne, Lyon 3/6, Meyzieu, Décines, Bron, Jonage, Vaulx), photos récentes, posts | **existe — à corriger** (17 avis, horaires 9h–12h seulement) — 17/12 : nom long toujours affiché et recopié par les annuaires (top-agence-immobiliere.fr, agence.contact) — 21/12 : inchangé, nom long aussi recopié par ibazar.fr ; redemandé à Tony le 21/12 (tâche SEO) — 24/12 : toujours le nom long (relevé du 24/12) | Tony (5 min) | https://www.google.com/maps?cid=5965719025330588575 ; règle : https://support.google.com/business/answer/3038177 ; nom + horaires envoyés à Tony par la tâche SEO le 14/12, pas de confirmation | 24/12 |
+| a1 | Google Business Profile : **renommer en « Markus Immobilier »** (nom actuel relevé le 09/12 : « Markus Immobilier - Agence immobilière à Villeurbanne » = lieu + service dans le nom, interdit, risque de suspension) ; puis **4+ catégories** (« Agence immobilière » + « Gestion locative » + « Syndic de copropriété » + « Estimation immobilière » si proposée — Local Falcon 26/11 : recommandée 43,5 % avec 4+ catégories vs 27,1 % avec une), services, zone (Villeurbanne, Lyon 3/6, Meyzieu, Décines, Bron, Jonage, Vaulx), photos récentes, posts | **existe — à corriger** (17 avis, horaires 9h–12h seulement) — 17/12 : nom long toujours affiché et recopié par les annuaires (top-agence-immobiliere.fr, agence.contact) — 21/12 : inchangé, nom long aussi recopié par ibazar.fr ; redemandé à Tony le 21/12 (tâche SEO) — 24/12 : toujours le nom long (relevé du 24/12) — 28/12 : idem (relevé du 28/12), redemandé par l'email SEO du 28/12 | Tony (5 min) | https://www.google.com/maps?cid=5965719025330588575 ; règle : https://support.google.com/business/answer/3038177 ; nom + horaires envoyés à Tony par la tâche SEO le 14/12, pas de confirmation | 28/12 |
 | a2 | Lien de la fiche Google dans le `sameAs` du site + bouton « Laisser un avis » | **fait ✅** (tâche SEO, 09/12 : `sameAs` + `hasMap` + bouton dans le pied de page) | — | `lib/google-business.ts` | 10/12 |
-| a3 | Bing Places : importer depuis la fiche Google (vérif. instantanée) — alimente ChatGPT + Copilot | **débloqué** (la fiche Google existe) — à faire **après** la correction du nom (a1), sinon le mauvais nom est copié | Yanis ou Tony (10 min) | https://www.bing.com/forbusiness | 10/12 |
-| a4 | Bing Webmaster Tools : rapport « AI Performance » (citations Copilot + requêtes) ; « Live URL » sur l'accueil (h1) ; vérifier que la version **www** est suivie | **site vérifié le 20/12 ✅** (propriété sans www) ; chiffres à transmettre — **action n°2** — 24/12 : rien reçu | Yanis (5 min) | https://www.bing.com/webmasters — prochain rappel 04/01 | 24/12 |
+| a3 | Bing Places : importer depuis la fiche Google (vérif. instantanée) — alimente ChatGPT + Copilot | **débloqué** (la fiche Google existe) — à faire **après** la correction du nom (a1), sinon le mauvais nom est copié — 26/12 : compte Bing Places ouvert par Yanis (email), aucune fiche ajoutée : **attendre a1** | Yanis ou Tony (10 min) | https://www.bing.com/forbusiness | 28/12 |
+| a4 | Bing Webmaster Tools : rapport « AI Performance » (citations Copilot + requêtes) ; « Live URL » sur l'accueil (h1) ; vérifier que la version **www** est suivie | **site vérifié le 20/12 ✅** (propriété sans www) ; chiffres à transmettre — 24/12 et 28/12 : rien reçu ; 28/12 : faire aussi « Live URL » (h1) | Yanis (5 min) | https://www.bing.com/webmasters — prochain rappel 04/01 | 28/12 |
 | a5 | **Apple Business** (remplace Business Connect depuis 03/2026, gratuit) : revendiquer la fiche Plans / Siri | à faire (Plans non lisible d'ici) — après a1 | Tony (15 min) | https://business.apple.com — annonce : https://www.apple.com/fr/newsroom/2026/03/introducing-apple-business/ | 10/12 |
 | a6 | Page Facebook complète (adresse, tél, horaires, catégorie, site) | à vérifier (non lisible d'ici : renvoi vers la connexion, 24/12) | Tony | facebook.com/profile.php?id=61566295948630 | 24/12 |
 | a7 | PagesJaunes : **revendiquer la page qui existe déjà** (« C'est votre établissement ? ») puis ajouter tél, site, horaires, description, photos (gratuit, refuser les options payantes) — alimente aussi Mappy | **existe au SIRET mais vide** (ni tél, ni site, ni horaires) — PagesJaunes sort en tête de q1 et q2 et en q6, q9 (extended) — 21/12 : seule une copie du 17/12 est lisible, redemandé à Tony — 24/12 : 403 d'ici, à vérifier | Tony (10 min) | https://www.pagesjaunes.fr/siret/10372305200017 ; étude US : https://www.localfalcon.com/research/the-state-of-local-ai-search-report | 24/12 |
@@ -339,22 +303,22 @@ Page **« Vendre à Meyzieu : nos ventes réelles »** — absente du sitemap (5
 | b6 | **acceslibre.beta.gouv.fr** — fiche accessibilité (gratuit, open data État, sort en q5/q9) | manquant (30/11 : 0 agence) — 24/12 : liste chargée en JavaScript, non relisible d'ici | Tony (10 min, sur place) | https://acceslibre.beta.gouv.fr/contrib/start/ | 24/12 |
 | b7 | FNAIM : fiche agence (sort en q9) — adhésion payante | non adhérent visible ; décision de Tony, priorité basse | Tony | ex. https://www.fnaim.fr/agence-immobiliere/905458/43-villeurbanne-aquila.htm | 12/11 |
 | b8 | RealAdvisor : créer la « vitrine » agence + y déclarer les ventes (classement = proximité + ventes 24 mois) — sort en q1, q2, q7, q9 (index standard ; 0/10 en extended) — priorité moyenne | manquant confirmé (24/12 : 0 « Markus », 0 « Vaillant » sur la page Villeurbanne) | Tony (20 min) | https://realadvisor.fr/fr/agences-immobilieres/69100-villeurbanne | 24/12 |
-| c1 | Avis Google : passer de 17 à **35 avis réels** (vrais clients, sans contrepartie) → ~10e sur top-agence-immobiliere.fr (estimation) ; puis une 2e plateforme (PagesJaunes via a7) | **17 avis, 5,0** (17/12, inchangé depuis le 09/12) ; date du dernier à vérifier ; 0 plateforme tierce — **action n°1** ; 21/12 : toujours 17 ; ibazar : 0 des 9 agences sous 79 avis citée par ChatGPT, 10 des 20 à 79+ (indice fragile) ; **24/12 : toujours 17** (relevé du 24/12) | Tony | https://search.google.com/local/writereview?placeid=ChIJcYtH5CbB9EcRn4uehth9ylI ; https://top-agence-immobiliere.fr/agence-immobiliere/villeurbanne | 24/12 |
+| c1 | Avis Google : passer de 17 à **35 avis réels** (vrais clients, sans contrepartie) → ~10e sur top-agence-immobiliere.fr (estimation) ; puis une 2e plateforme (PagesJaunes via a7) | **17 avis, 5,0** (17/12, inchangé depuis le 09/12) ; date du dernier à vérifier ; 0 plateforme tierce — **action n°1** ; 21/12 : toujours 17 ; ibazar : 0 des 9 agences sous 79 avis citée par ChatGPT, 10 des 20 à 79+ (indice fragile) ; **24/12 et 28/12 : toujours 17** ; 28/12 : le 10e du classement a **35 avis** (seuil confirmé) | Tony | https://search.google.com/local/writereview?placeid=ChIJcYtH5CbB9EcRn4uehth9ylI ; https://top-agence-immobiliere.fr/agence-immobiliere/villeurbanne | 28/12 |
 | c2 | Réponses aux avis citant type de bien + quartier | à vérifier — 3 modèles prêts (run 09/11) | Tony | — | 09/11 |
 | d1 | Classements tiers « meilleures agences Villeurbanne » (sortent en q1/q2) | **corrigé : au moins 6 existent** ; Markus 17e/35 sur top-agence-immobiliere.fr ; absent de meilleureagenceimmo, polyrent, rankingimmo, buuyers, PagesJaunes p.1 ; 21/12 : listé aussi sur ibazar.fr (stand payant : non) ; absent d'immoguru, immoguide, guidenationalimmobilier | Yanis | tableau du run 17/12 | 21/12 |
 | e1 | Pitch presse (médianes DVF par quartier) : cible n°1 Le Progrès éd. Villeurbanne, n°2 Lyon Entreprises | pitch rédigé (run 09/11), à envoyer — adresse rédaction toujours introuvable par le moteur (10/12) | Tony (envoi) / Yanis (trouver l'adresse sur leprogres.fr) | — | 10/12 |
-| f1 | LinkedIn Tony + David : titre « … — Markus Immobilier, agence immobilière à Villeurbanne », même description, lien site | Tony **trouvé** (titre indexé sans nom d'agence) ; David non trouvé — **action n°5** (demandé le 21/12) | Tony (5 min) | https://www.linkedin.com/in/tony-pistilli-a8a83015b/ | 17/12 |
+| f1 | LinkedIn Tony + David : titre « … — Markus Immobilier, agence immobilière à Villeurbanne », même description, lien site | Tony **trouvé** (titre indexé sans nom d'agence, inchangé le 28/12) ; David non trouvé ; 28/12 : page « Agence Markus » (linkedin.com/company/agencemarkus) repérée, illisible : agence ou homonyme ? — demandé à Tony le 28/12 (WhatsApp prêt) | Tony (5 min) / Yanis (vérifier la page) | https://www.linkedin.com/in/tony-pistilli-a8a83015b/ ; https://fr.linkedin.com/company/agencemarkus | 28/12 |
 | g1 | Forums (Reddit r/Lyon, r/vosfinances) : commentaire utile sous vrai nom | non mesurable d'ici (Reddit non indexé par l'outil) → recherche manuelle | Yanis (10 min) | reddit.com/r/Lyon | 09/11 |
-| h1 | robots.txt laisse passer les robots IA **+ pare-feu Vercel ne les bloque pas** | **OK ✅ le 24/12** : 8 user-agents sur 8 en 200 ; à recontrôler à chaque run ; confirmation finale par « Live URL » Bing (a4) | Yanis | https://www.bing.com/webmasters | 24/12 |
+| h1 | robots.txt laisse passer les robots IA **+ pare-feu Vercel ne les bloque pas** | robots.txt OK ✅ (28/12) ; pare-feu : 28/12 = 3 sur 8 en 200 (OAI-SearchBot, GPTBot, ClaudeBot), 5 en « Security Checkpoint » depuis ce poste (IP filtrée, comme fin nov.) → **« Live URL » Bing à faire** (a4) | Yanis | https://www.bing.com/webmasters | 28/12 |
 | i1 | Cohérence NAP + horaires sur le site | fait ✅ | — | accueil : tél ×9, email ×9, horaires conformes | 02/11 |
 | i2 | Cohérence NAP sur chaque fiche externe | **2 écarts sur la fiche Google** : nom (cf. a1) et horaires (fiche 9h–12h ; site + après-midi 14h–19h sur RDV — prévu par la tâche SEO avec Tony le 14/12) ; adresse OK | Tony | fiche Google | 10/12 |
-| b9 | Cylex (cylex-locale.fr) : fiche gratuite — annuaire généraliste (Foncia, CC Immo, Iméance y sont pour Villeurbanne) | manquant (aucune fiche Markus en recherche ; page illisible d'ici) | Yanis (10 min) | https://www.cylex-locale.fr/villeurbanne/agence-immobili%c3%a8re/ | 16/11 |
+| b9 | Cylex (cylex-locale.fr) : fiche gratuite — annuaire généraliste (Foncia, CC Immo, Iméance y sont pour Villeurbanne) | manquant probable (28/12 : 92 agences, 0 Markus en page 1) — lien d'ajout : cylex-locale.fr/register-company (refuser toute option payante) | Yanis (10 min) | https://www.cylex-locale.fr/register-company | 28/12 |
 | b10 | Zimo (moteur d'annonces ; pages « professionnel » créées depuis les flux d'annonces) | manquant — se règle via la diffusion des annonces (lié à b3), priorité basse | Tony | https://www.zimo.fr/professionnels/villeurbanne-69100 | 16/11 |
 | b11 | Omny = recherche de logement **dans ChatGPT** ; seule source connue : iad (09/2026). Demander à Omny si une agence indépendante peut brancher ses annonces | à faire (mail) | Yanis (10 min) | https://www.mysweetimmo.com/2026/09/29/immobilier-iad-connecte-ses-annonces-a-chatgpt-avec-omny/ | 19/11 |
-| b12 | Bottin.fr : fiche gratuite (page Villeurbanne = 87 établissements, sort en q1) — ne pas prendre d'option payante | manquant confirmé (07/12 : 0 « Markus », 0 « Vaillant ») — ⚠️ le bouton d'ajout mène à bottin.gdn : vérifier que c'est le formulaire officiel avant de saisir | Yanis (10 min) | https://www.bottin.fr/annuaire/agence-immobiliere-a-villeurbanne-69266.htm | 07/12 |
+| b12 | Bottin.fr : fiche gratuite (page Villeurbanne = 87 établissements, sort en q1) — ne pas prendre d'option payante | manquant confirmé (07/12 : 0 « Markus », 0 « Vaillant » ; 28/12 : page illisible) — ⚠️ le bouton d'ajout mène à bottin.gdn : vérifier que c'est le formulaire officiel avant de saisir | Yanis (10 min) | https://www.bottin.fr/annuaire/agence-immobiliere-a-villeurbanne-69266.htm | 07/12 |
 | b13 | **Immovrai** : carte d'agences, inscription « 100 % gratuit », « sans engagement », vérifiée avant publication (nom, adresse, email, mot de passe ; SIRET/tél/site/description/logo/photo en option) ; Immovrai sort sur « prix m² Villeurbanne » avec des ventes DVF | manquant — prêt à faire, priorité basse (bloque GPTBot/ClaudeBot/Google-Extended dans son robots.txt) | Yanis (2 min) | https://www.immovrai.com/agence/inscription | 17/12 |
 | c3 | Custplace (plateforme d'avis) | 03/12 : la fiche Custplace de Decultieux sort 5e en q2 → priorité moyenne (après b4/b8) | Tony | https://fr.custplace.com/decultieux-immobilier-agence-immobiliere-a-villeurbanne-197830 | 03/12 |
-| g2 | YouTube : vidéos de biens vendus / quartiers avec titre + description locaux (« Vendu : T3 à Meyzieu en 5 semaines ») + description de chaîne avec Villeurbanne, adresse, tél, site — YouTube = 45 % des citations sociales dans AI Overviews (Semrush 23/11, US) | **à nourrir** : description de chaîne **faite ✅** (14/12 : Villeurbanne, adresse, tél, site, email) ; toujours **1 seule vidéo** | Tony (tournage) / Yanis (titres) | https://www.youtube.com/@markusimmobilier | 14/12 |
+| g2 | YouTube : vidéos de biens vendus / quartiers avec titre + description locaux (« Vendu : T3 à Meyzieu en 5 semaines ») + description de chaîne avec Villeurbanne, adresse, tél, site — YouTube = 45 % des citations sociales dans AI Overviews (Semrush 23/11, US) | **à nourrir** : description de chaîne **faite ✅** (14/12 : Villeurbanne, adresse, tél, site, email) ; toujours **1 seule vidéo** (14/12) ; 28/12 : une vidéo « Maison contemporaine - Villeurbanne » sort en recherche, chaîne non lue → à vérifier | Tony (tournage) / Yanis (titres) | https://www.youtube.com/@markusimmobilier ; https://www.youtube.com/watch?v=pKstEdLhksk | 28/12 |
 | d2 | **Polyrent** : revendiquer / ajouter la fiche (gratuit) — sort en q1, q2, q4 | manquant (24/12 : 0 « Markus ») — **action n°4** | Yanis (5 min, email de l'agence) | https://polyrent.app/register?role=agency | 24/12 |
 | d3 | **RankingImmo** : ajout gratuit — sort en q1 | manquant (24/12 : 0 « Markus » ; sort 4e en q1) — **action n°4** | Yanis (5 min) | https://rankingimmo.fr/fr-fr/account/signup/ | 24/12 |
 | d4 | Immolytics : compléter la fiche Sirene (SIRET, email pro, site) ; ne pas « réserver la commune » | listé, à compléter, priorité basse | Yanis (5 min) | https://www.immolytics.fr/agences-immobilieres/villeurbanne-69100 | 17/12 |
@@ -363,4 +327,4 @@ Page **« Vendre à Meyzieu : nos ventes réelles »** — absente du sitemap (5
 | d5 | agenceimmobilieredefrance.fr : fiche Sirene (nom, adresse, SIRET ; ni tél ni site) ; pas de revendication, seulement un retrait ; les demandes du formulaire vont au site, pas à l'agence | vu, **pas d'action** (ne pas demander le retrait : c'est une mention de plus) — dépend de i3 | — | https://agenceimmobilieredefrance.fr/villeurbanne/markus-immobilier/ | 24/12 |
 | d6 | avis-immobilier.fr Villeurbanne (sort en q2) | manquant (0 « Markus », 24/12), priorité basse | Tony | http://www.avis-immobilier.fr/avis-clients-villeurbanne-69100 | 24/12 |
 
-**Prochain lot (lundi 28/12)** : 10 questions en extended + voisines q4/q5/q7 à l'identique ; h1 ; veille du lundi ; a4 (chiffres Bing ?) ; c1/a1 via top-agence (relevé du jour) ; b9 Cylex ; b12 Bottin ; f1 LinkedIn ; g2 YouTube (nouvelles vidéos ?).
+**Prochain lot (jeudi 31/12)** : 10 questions en extended + voisines q4/q5/q7 à l'identique ; h1 ; c1/a1 via top-agence ; a6 Facebook ; a7 PagesJaunes ; d2 Polyrent / d3 RankingImmo (faits ?) ; a9 OSM ; b12 Bottin (relire).
