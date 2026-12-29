@@ -6,6 +6,7 @@ import { toast } from "sonner";
 import { Loader2, Plus, Pencil, Trash2, Eye, EyeOff } from "lucide-react";
 import { supabase } from "@/lib/supabase/client";
 import { eur } from "@/lib/listings";
+import { importStaticListingsOnce } from "@/lib/listings-import";
 
 type Row = {
   id: string;
@@ -23,6 +24,17 @@ export default function AdminAnnoncesPage() {
   const [busy, setBusy] = useState<string | null>(null);
 
   const load = useCallback(async () => {
+    // 1re ouverture : les biens historiques (codés en dur) passent en base
+    // pour devenir modifiables ici comme les autres.
+    try {
+      const n = await importStaticListingsOnce(supabase);
+      if (n > 0)
+        toast.success(
+          `${n} annonce${n > 1 ? "s" : ""} existante${n > 1 ? "s" : ""} ajoutée${n > 1 ? "s" : ""} au back-office — modifiable${n > 1 ? "s" : ""} dès maintenant`,
+        );
+    } catch (e: unknown) {
+      console.error("[admin/annonces] import des biens historiques :", e);
+    }
     const { data, error } = await supabase
       .from("listings")
       .select("id, slug, titre, type, transaction, prix, status, updated_at")

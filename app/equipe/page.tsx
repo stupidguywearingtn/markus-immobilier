@@ -47,7 +47,7 @@ export default async function EquipePage() {
         }
         lead={`${listNames(team.map((m) => `${m.prenom} ${formatNom(m.nom)}`))} : ${
           team.length > 1 ? "vos interlocuteurs directs" : "votre interlocuteur direct"
-        } chez Markus Immobilier, agence indépendante installée depuis 7 ans au 87 rue Édouard Vaillant, à Villeurbanne. Plus de 250 biens accompagnés.`}
+        } chez Markus Immobilier, agence indépendante au 87 rue Édouard Vaillant, à Villeurbanne. Tony est dans l'immobilier depuis 2019.`}
         illustration={
           <DrawOnScroll>
             <BuildingIllust size={340} className="illust-on-dark" />

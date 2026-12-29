@@ -7,16 +7,28 @@ import {
   type DpeLettre,
 } from "@/lib/listings";
 import { serverSupabase } from "@/lib/supabase/server";
+import { SITE_ID } from "@/lib/backoffice/config";
+import {
+  IMPORT_FLAG_SECTION,
+  IMPORT_FLAG_FIELD,
+} from "@/lib/listings-import-flag";
 
 /**
- * Fusion des annonces : source statique (`lib/listings.ts`, biens historiques)
- * + annonces publiées créées depuis le back-office Supabase.
+ * Annonces du site : la base Supabase (back-office) est la SOURCE DE VÉRITÉ.
  *
- * Les biens statiques sont PRIORITAIRES en cas de collision de slug.
- * Ne jette jamais : si Supabase est absent/HS -> uniquement les statiques.
+ * Les biens historiques de `lib/listings.ts` ont été importés dans la base
+ * (automatique à l'ouverture de /admin/annonces) pour que Tony puisse les
+ * modifier, dépublier ou supprimer comme les autres. Depuis :
+ *   - une ligne en base avec le même slug qu'un bien statique ÉCRASE les champs
+ *     éditables (titre, prix, photos…) ; les champs riches que le formulaire ne
+ *     gère pas (composition, avant/après, mention de prix…) restent repris du
+ *     fichier statique ;
+ *   - un bien statique dépublié ou supprimé dans le back-office disparaît du site.
+ * Filet de sécurité : si Supabase est injoignable, ou tant que l'import n'a pas
+ * eu lieu, les biens statiques s'affichent comme avant.
  */
 
-type DbPhoto = { url: string; alt: string };
+type DbPhoto = { url: string; alt: string; isProjection?: boolean };
 
 type DbListingRow = {
   id: string;
@@ -50,7 +62,11 @@ const DB_COLS =
 function rowToListing(r: DbListingRow): Listing {
   const photos = (Array.isArray(r.photos) ? r.photos : [])
     .filter((p) => p && typeof p.url === "string" && p.url)
-    .map((p) => ({ src: p.url, alt: p.alt || `${r.titre} — ${r.ville}` }));
+    .map((p) => ({
+      src: p.url,
+      alt: p.alt || `${r.titre} — ${r.ville}`,
+      ...(p.isProjection ? { isProjection: true } : {}),
+    }));
 
   return {
     id: r.id,
@@ -87,22 +103,59 @@ function rowToListing(r: DbListingRow): Listing {
   };
 }
 
-export async function getPublishedDbListings(): Promise<Listing[]> {
+/**
+ * Fusionne une annonce de la base avec le bien statique de même slug :
+ * la base gagne sur tout ce que Tony édite, le statique fournit le reste.
+ */
+function mergeWithStatic(db: Listing): Listing {
+  const statik = LISTINGS.find((l) => l.slug === db.slug);
+  if (!statik) return db;
+  // Le SEO rédigé à la main cite le titre et le prix : on ne le garde que
+  // tant que Tony n'a modifié ni l'un ni l'autre (sinon il serait faux).
+  const seoIntact = db.titre === statik.titre && db.prix === statik.prix;
+  return {
+    ...statik,
+    ...db,
+    id: statik.id,
+    statut: statik.statut,
+    publishedAt: statik.publishedAt,
+    seo: seoIntact ? statik.seo : db.seo,
+    // Détail loyer HC + charges : faux dès que le loyer change.
+    ...(db.prix !== statik.prix
+      ? { loyerHorsCharges: undefined, chargesMensuelles: undefined }
+      : {}),
+  };
+}
+
+type DbRead = { listings: Listing[]; ok: boolean; imported: boolean };
+
+async function readDb(): Promise<DbRead> {
   // ISR court : une annonce publiée apparaît sous ~10 s, sans rendre les pages
   // dynamiques (l'accueil, les fiches et le sitemap restent générés statiquement).
   const supabase = serverSupabase(10);
-  if (!supabase) return [];
+  if (!supabase) return { listings: [], ok: false, imported: false };
   try {
-    const { data, error } = await supabase
-      .from("listings")
-      .select(DB_COLS)
-      .eq("status", "published");
-    if (error) {
-      console.error("[listings-all] erreur lecture listings :", error.message);
-      return [];
+    const [res, flag] = await Promise.all([
+      supabase.from("listings").select(DB_COLS).eq("status", "published"),
+      supabase
+        .from("site_content_fields")
+        .select("content_value")
+        .eq("site_id", SITE_ID)
+        .eq("section_key", IMPORT_FLAG_SECTION)
+        .eq("field_key", IMPORT_FLAG_FIELD)
+        .maybeSingle(),
+    ]);
+    if (res.error) {
+      console.error("[listings-all] erreur lecture listings :", res.error.message);
+      return { listings: [], ok: false, imported: false };
     }
-    if (!data) return [];
-    return (data as DbListingRow[]).map(rowToListing);
+    return {
+      listings: ((res.data ?? []) as DbListingRow[])
+        .map(rowToListing)
+        .map(mergeWithStatic),
+      ok: true,
+      imported: !flag.error && !!flag.data,
+    };
   } catch (e) {
     // Next signale « route dynamique » via une erreur de contrôle interne :
     // il faut la laisser remonter, pas la traiter comme un échec de lecture.
@@ -118,25 +171,34 @@ export async function getPublishedDbListings(): Promise<Listing[]> {
       "[listings-all] exception lecture listings :",
       e instanceof Error ? e.message : e,
     );
-    return [];
+    return { listings: [], ok: false, imported: false };
   }
 }
 
-/** Toutes les annonces (statiques + base publiée), dédoublonnées par slug. */
+export async function getPublishedDbListings(): Promise<Listing[]> {
+  return (await readDb()).listings;
+}
+
+/** Toutes les annonces publiées, dédoublonnées par slug. */
 export async function getAllListings(): Promise<Listing[]> {
-  const db = await getPublishedDbListings();
+  const { listings, ok, imported } = await readDb();
   const bySlug = new Map<string, Listing>();
-  for (const l of LISTINGS) bySlug.set(l.slug, l); // statiques prioritaires
-  for (const l of db) if (!bySlug.has(l.slug)) bySlug.set(l.slug, l);
+  for (const l of listings) bySlug.set(l.slug, l);
+  // Statiques seulement en secours (base HS) ou avant l'import.
+  if (!ok || !imported) {
+    for (const l of LISTINGS) if (!bySlug.has(l.slug)) bySlug.set(l.slug, l);
+  }
   return [...bySlug.values()];
 }
 
-/** Annonces disponibles : mises en avant d'abord, puis plus récentes d'abord. */
+/** Annonces en vitrine (disponibles, puis sous compromis) : mises en avant d'abord, puis plus récentes d'abord. */
 export async function getAllAvailableListings(): Promise<Listing[]> {
   const all = await getAllListings();
   return all
-    .filter((l) => l.statut === "disponible")
+    .filter((l) => l.statut === "disponible" || l.statut === "compromis")
     .sort((a, b) => {
+      // Sous compromis : encore visible, mais après les biens disponibles.
+      if (a.statut !== b.statut) return a.statut === "compromis" ? 1 : -1;
       if (!!a.miseEnAvant !== !!b.miseEnAvant) return a.miseEnAvant ? -1 : 1;
       return a.publishedAt < b.publishedAt ? 1 : -1;
     });
@@ -145,10 +207,7 @@ export async function getAllAvailableListings(): Promise<Listing[]> {
 export async function getListingBySlug(
   slug: string,
 ): Promise<Listing | undefined> {
-  const statik = LISTINGS.find((l) => l.slug === slug);
-  if (statik) return statik;
-  const db = await getPublishedDbListings();
-  return db.find((l) => l.slug === slug);
+  return (await getAllListings()).find((l) => l.slug === slug);
 }
 
 /** Slugs de toutes les annonces (pour generateStaticParams / sitemap). */
@@ -175,7 +234,7 @@ export async function getSimilarListings(
   limit = 3,
 ): Promise<Listing[]> {
   const autres = (await getAllAvailableListings()).filter(
-    (l) => l.slug !== current.slug,
+    (l) => l.slug !== current.slug && l.statut === "disponible",
   );
 
   const score = (l: Listing) =>

@@ -47,11 +47,12 @@ export type ListingFormInitial = {
   ges?: string | null;
   description?: string | null;
   atouts?: string[] | null;
-  photos?: { url: string; alt: string }[] | null;
+  photos?: { url: string; alt: string; isProjection?: boolean }[] | null;
   mise_en_avant?: boolean | null;
+  published_at?: string | null;
 };
 
-type Photo = { url: string; alt: string };
+type Photo = { url: string; alt: string; isProjection?: boolean };
 
 export function ListingForm({
   listingId,
@@ -97,18 +98,17 @@ export function ListingForm({
   const set = <K extends keyof typeof f>(k: K, v: (typeof f)[K]) =>
     setF((prev) => ({ ...prev, [k]: v }));
 
-  // Slugs déjà pris (statiques + base, hors annonce courante) pour l'unicité.
+  // Slugs déjà pris (historiques + base, hors annonce courante) pour l'unicité.
   useEffect(() => {
     let alive = true;
     (async () => {
-      const staticSlugs = LISTINGS.map((l) => l.slug);
       const { data } = await supabase
         .from("listings")
         .select("id, slug")
         .neq("id", listingId);
       if (!alive) return;
       setTakenSlugs([
-        ...staticSlugs,
+        ...LISTINGS.map((l) => l.slug),
         ...((data as { slug: string }[] | null)?.map((r) => r.slug) ?? []),
       ]);
     })();
@@ -118,11 +118,16 @@ export function ListingForm({
   }, [listingId]);
 
   const computedSlug = useMemo(() => {
-    if (status === "published" && initial?.slug) return initial.slug; // figé après publication
-    if (slugUnlocked && slugOverride.trim())
+    if (slugUnlocked && slugOverride.trim()) {
+      if (slugOverride.trim() === initial?.slug) return initial.slug;
       return uniqueSlug(slugOverride, takenSlugs);
+    }
+    // Une annonce déjà publiée une fois garde son lien, même dépubliée puis
+    // remise en ligne ou renommée : sinon les liens partagés tombent en 404.
+    if (initial?.slug && (status === "published" || initial.published_at))
+      return initial.slug;
     return uniqueSlug(f.titre || "annonce", takenSlugs);
-  }, [status, initial?.slug, slugUnlocked, slugOverride, f.titre, takenSlugs]);
+  }, [status, initial?.slug, initial?.published_at, slugUnlocked, slugOverride, f.titre, takenSlugs]);
 
   /* ---------- Photos ---------- */
   const onFiles = async (files: FileList | null) => {
@@ -228,7 +233,7 @@ export function ListingForm({
         atouts,
         photos,
         mise_en_avant: f.mise_en_avant,
-        ...(nextStatus === "published"
+        ...(nextStatus === "published" && status !== "published"
           ? { published_at: new Date().toISOString() }
           : {}),
       };
@@ -639,15 +644,19 @@ export function ListingForm({
                   disabled={saving}
                   onClick={() => persist("draft")}
                 >
-                  {saving ? "…" : "Enregistrer le brouillon"}
+                  {saving
+                    ? "…"
+                    : status === "published"
+                      ? "Dépublier"
+                      : "Enregistrer le brouillon"}
                 </Button>
                 {status === "published" ? (
                   <Button
-                    variant="primary"
+                    variant="cta"
                     disabled={saving}
-                    onClick={() => persist("draft")}
+                    onClick={() => persist("published")}
                   >
-                    Dépublier
+                    {saving ? "…" : "Enregistrer les modifications"}
                   </Button>
                 ) : (
                   <Button

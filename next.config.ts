@@ -55,6 +55,12 @@ const nextConfig: NextConfig = {
         destination: "/gestion-locative",
         statusCode: 301,
       },
+      // Garage loué, annonce retirée à la demande de Tony (29/12/2026).
+      {
+        source: "/annonces/garage-a-louer-villeurbanne-laurent-bonnevay",
+        destination: "/annonces",
+        statusCode: 301,
+      },
     ];
   },
 
@@ -64,7 +70,9 @@ const nextConfig: NextConfig = {
       { source: "/videos/:path*", headers: [{ key: "Cache-Control", value: oneWeek }] },
       { source: "/brand/:path*", headers: [{ key: "Cache-Control", value: oneWeek }] },
       { source: "/vendus/:path*", headers: [{ key: "Cache-Control", value: oneWeek }] },
-      { source: "/annonces/:path*", headers: [{ key: "Cache-Control", value: oneWeek }] },
+      // Photos seulement : sans l'extension, les FICHES étaient gardées 7 jours
+      // par le navigateur et les modifications de Tony restaient invisibles.
+      { source: "/annonces/:slug/:photo(.+\\.(?:jpe?g|png|webp|avif))", headers: [{ key: "Cache-Control", value: oneWeek }] },
     ];
   },
 };

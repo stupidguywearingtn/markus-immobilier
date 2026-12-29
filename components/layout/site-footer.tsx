@@ -24,6 +24,9 @@ const AGENCE = [
   { href: "/agence-immobiliere-cusset", label: "Agence à Cusset" },
   { href: "/agence-immobiliere-charpennes", label: "Agence aux Charpennes" },
   { href: "/agence-immobiliere-gratte-ciel", label: "Agence à Gratte-Ciel" },
+  // Pages créées par Tony dans l'éditeur (demande du 29/12/2026).
+  { href: "/agence-immobiliere-decines-charpieu", label: "Immobilier à Décines-Charpieu" },
+  { href: "/qui-sommes-nous", label: "Qui sommes-nous" },
   { href: "/equipe", label: "Notre équipe" },
   { href: "/blog", label: "Blog" },
   { href: "/honoraires", label: "Nos honoraires" },

@@ -72,7 +72,9 @@ export async function GET() {
       }`,
   ).join(" · ")}
 - [Contact](${BASE}/contact): adresse, téléphone et horaires de l'agence
-- [Recrutement](${BASE}/recrutement): l'agence recrute des agents commerciaux indépendants sur Villeurbanne et Lyon — ce que propose l'agence (outil d'estimation, accompagnement par un coach dédié, formations, communauté Discord), et un formulaire de candidature. Agence indépendante, 7 ans d'expérience, plus de 250 biens accompagnés.
+- [Recrutement](${BASE}/recrutement): l'agence recrute des agents commerciaux indépendants sur Villeurbanne et Lyon — ce que propose l'agence (outil d'estimation, accompagnement par un coach dédié, formations, communauté Discord), et un formulaire de candidature. Agence indépendante.
+- [Qui sommes-nous](${BASE}/qui-sommes-nous): agence ouverte en avril 2026 par Tony Pistilli, dans l'immobilier depuis 2019, avec David Pistilli, associé
+- [Immobilier à Décines-Charpieu](${BASE}/agence-immobiliere-decines-charpieu): prix au m² 2025, quartiers, transports, vente et location
 
 ## Annonces (biens à vendre / à louer)
 - [Toutes nos annonces](${BASE}/annonces): biens à vendre et à louer à Villeurbanne et Lyon

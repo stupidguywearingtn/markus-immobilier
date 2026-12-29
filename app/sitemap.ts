@@ -6,6 +6,13 @@ import { getPublishedPage, getPublishedPagesForSitemap } from "@/lib/page-builde
 
 const BASE = "https://www.markusimmobilier.fr";
 
+/**
+ * Rendu à la demande : généré statiquement, le sitemap restait figé au dernier
+ * déploiement (29/12/2026 : 2 annonces et 2 pages publiées par Tony absentes).
+ * Les lectures en base restent mises en cache (voir serverSupabase()).
+ */
+export const dynamic = "force-dynamic";
+
 type Freq = NonNullable<MetadataRoute.Sitemap[number]["changeFrequency"]>;
 
 /** Priorités et fréquences inchangées depuis l'origine du fichier. */

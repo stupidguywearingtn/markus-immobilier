@@ -370,10 +370,8 @@ export const DEFINITIONS: Record<string, Def> = {
       titre: "La confiance,",
       titreAccent: "ça se mesure.",
       items: [
-        { valeur: 7, suffixe: "", label: "Ans d'expérience" },
-        { valeur: 250, suffixe: "+", label: "Biens accompagnés" },
-        { valeur: 40, suffixe: "M€", label: "de projets" },
-        { valeur: 300, suffixe: "+", label: "Clients accompagnés" },
+        { valeur: 2, suffixe: "", label: "Interlocuteurs directs" },
+        { valeur: 2, suffixe: " min", label: "Pour estimer en ligne" },
       ],
       fond: "anthracite",
       espacement: "normal",

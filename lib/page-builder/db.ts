@@ -44,7 +44,7 @@ export async function getPublishedPage(slug: string): Promise<PublishedPage | nu
 
 /** Pages libres publiées et indexables — pour le sitemap. */
 export async function getPublishedPagesForSitemap(): Promise<{ slug: string; publishedAt: string | null }[]> {
-  const sb = serverSupabase(3600);
+  const sb = serverSupabase(60);
   if (!sb) return [];
   try {
     const { data, error } = await sb

@@ -4,19 +4,11 @@ import Image from "next/image";
 import { Eyebrow } from "@/components/ui/eyebrow";
 import { Button, ArrowRight } from "@/components/ui/button";
 import { Reveal } from "@/components/reveal";
-import { Counter } from "@/components/ui/counter";
 import { SectionVideoBg } from "@/components/ui/section-video-bg";
 import { EditableText } from "@/components/backoffice/EditableText";
 import { EditableImage } from "@/components/backoffice/EditableImage";
 import { useV } from "@/hooks/useV";
 import { ScrollLine } from "./scroll-line";
-
-const STATS = [
-  { target: 7, suffix: "", label: "Ans d'expérience" },
-  { target: 250, suffix: "+", label: "Biens accompagnés" },
-  { target: 40, suffix: "M€", label: "de projets" },
-  { target: 300, suffix: "+", label: "Clients accompagnés" },
-];
 
 export function About() {
   const v = useV();
@@ -100,7 +92,7 @@ export function About() {
                 )}
               />
             </p>
-            <p className="text-blanc/85 mb-2 leading-relaxed">
+            <p className="text-blanc/85 mb-9 leading-relaxed">
               Notre indépendance, c&apos;est la liberté de vous conseiller{" "}
               <strong className="font-semibold text-blanc">
                 en toute transparence
@@ -109,21 +101,6 @@ export function About() {
               chaque instant. À vos côtés à chaque étape, on écoute, on répond
               vite, on conseille et on protège votre projet.
             </p>
-
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-[18px] my-9">
-              {STATS.map((s, i) => (
-                <Reveal key={s.label} delay={i * 100}>
-                  <div>
-                    <div className="font-extrabold text-blanc leading-none text-[clamp(28px,3.4vw,40px)]">
-                      <Counter target={s.target} suffix={s.suffix} />
-                    </div>
-                    <div className="text-xs text-blanc/70 mt-1.5 tracking-[0.04em]">
-                      {s.label}
-                    </div>
-                  </div>
-                </Reveal>
-              ))}
-            </div>
 
             <Button href="/equipe" variant="ghost">
               Notre équipe

@@ -20,7 +20,7 @@ export type ListingType =
   | "immeuble";
 
 export type ListingTransaction = "vente" | "location";
-export type ListingStatut = "disponible" | "vendu" | "loue";
+export type ListingStatut = "disponible" | "compromis" | "vendu" | "loue";
 export type DpeLettre = "A" | "B" | "C" | "D" | "E" | "F" | "G";
 
 export type ListingPhoto = {
@@ -105,6 +105,7 @@ export const TYPE_LABEL: Record<ListingType, string> = {
 
 export const STATUT_LABEL: Record<ListingStatut, string> = {
   disponible: "Disponible",
+  compromis: "Sous compromis",
   vendu: "Vendu",
   loue: "Loué",
 };
@@ -228,65 +229,14 @@ export const LISTINGS: Listing[] = [
     publishedAt: "2026-07-20",
   },
   {
-    id: "garage-location-villeurbanne-laurent-bonnevay",
-    slug: "garage-a-louer-villeurbanne-laurent-bonnevay",
-    titre: "Garage fermé en sous-sol à louer — Villeurbanne (Laurent Bonnevay)",
-    type: "garage",
-    transaction: "location",
-    statut: "disponible",
-    prix: 100,
-    prixSuffixe: "/mois CC",
-    loyerHorsCharges: 90,
-    chargesMensuelles: 10,
-    disponibilite: "Disponible rapidement",
-    adresse: "5 rue Bernard Lecache",
-    quartier: "Laurent Bonnevay",
-    ville: "Villeurbanne",
-    codePostal: "69100",
-    localisationTexte:
-      "à deux pas du métro Laurent Bonnevay (ligne A). Secteur très bien desservi : transports, commerces et accès rapide au périphérique.",
-    description:
-      "Ce garage fermé en sous-sol à louer à Villeurbanne, à deux pas du métro Laurent Bonnevay (ligne A), est proposé à 100 €/mois charges comprises (90 € hors charges + 10 € de charges). Idéalement situé et très bien desservi, il est pratique pour stationner un véhicule ou pour du stockage, dans un secteur où la demande de stationnement est forte.",
-    atouts: [
-      "Électricité dans le garage",
-      "Accès copropriété entièrement sécurisé par portail à badge",
-      "Proximité immédiate métro, commerces et périphérique",
-      "Disponible rapidement",
-    ],
-    photos: [
-      {
-        src: "/annonces/garage-a-louer-villeurbanne-laurent-bonnevay/garage-a-louer-villeurbanne-interieur-porte-ouverte.jpeg",
-        alt: "Garage fermé à louer à Villeurbanne près de Laurent Bonnevay, porte basculante ouverte et éclairage",
-      },
-      {
-        src: "/annonces/garage-a-louer-villeurbanne-laurent-bonnevay/garage-a-louer-villeurbanne-allee-sous-sol.jpeg",
-        alt: "Garage fermé à louer à Villeurbanne près de Laurent Bonnevay, allée du parking en sous-sol",
-      },
-      {
-        src: "/annonces/garage-a-louer-villeurbanne-laurent-bonnevay/garage-a-louer-villeurbanne-portail-acces-securise.jpeg",
-        alt: "Garage fermé à louer à Villeurbanne près de Laurent Bonnevay, portail d'accès sécurisé de la copropriété",
-      },
-    ],
-    contact: CONTACT_TONY,
-    seo: {
-      title:
-        "Garage fermé à louer à Villeurbanne (Laurent Bonnevay) – 100 €/mois | Markus Immobilier",
-      description:
-        "Garage fermé sécurisé à louer à Villeurbanne, proche métro Laurent Bonnevay (ligne A). Électricité, accès par badge. 100 €/mois charges comprises.",
-      h1: "Garage fermé à louer – Villeurbanne (Laurent Bonnevay)",
-    },
-    publishedAt: "2026-07-20",
-  },
-  {
     id: "studio-villeurbanne-tolstoi",
     slug: "studio-a-vendre-villeurbanne-tolstoi",
     titre: "Studio à rénover — Villeurbanne (Tolstoï)",
     type: "appartement",
     transaction: "vente",
-    statut: "disponible",
+    statut: "compromis",
     prix: 109000,
     prixMention: "Honoraires d'agence inclus · honoraires à la charge du vendeur",
-    disponibilite: "Libre de suite",
     adresse: "Résidence Le Lafayette II",
     quartier: "Tolstoï",
     ville: "Villeurbanne",
@@ -431,7 +381,8 @@ export const surfaceLabel = (m2: number) =>
  * (accueil + hub). `miseEnAvant` permet de pousser le bien le plus vendeur.
  */
 export function getAvailableListings(): Listing[] {
-  return getListingsByStatut("disponible").sort((a, b) => {
+  return LISTINGS.filter((l) => l.statut === "disponible" || l.statut === "compromis").sort((a, b) => {
+    if (a.statut !== b.statut) return a.statut === "compromis" ? 1 : -1;
     if (!!a.miseEnAvant !== !!b.miseEnAvant) return a.miseEnAvant ? -1 : 1;
     return a.publishedAt < b.publishedAt ? 1 : -1;
   });

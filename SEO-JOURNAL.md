@@ -49,9 +49,9 @@ le 07/12.
    (vitrine + ventes déclarées), Bien'ici vitrine, Meilleurs Agents, Apple
    Business, OpenStreetMap, LinkedIn page entreprise. Détail : `GEO-SUIVI.md`
    § Micro-actions.
-5. **Accueil servi par l'éditeur SANS « Qui sommes-nous »** depuis le 30/10
-   (perte des chiffres validés 7 ans / 250+ / 40 M€ / 300+). Page de Tony :
-   on ne touche pas. Textes prêts à coller pour Tony dans le document du 07/12.
+5. **⛔ NE PLUS JAMAIS ÉCRIRE « 7 ans », « 250+ biens », « 300+ clients », « 40 M€ »** (demande de Tony, 29/12/2026) :
+   l'agence a ouvert en **avril 2026** ; ces chiffres sont le parcours de Tony AVANT l'agence. Formule autorisée :
+   « Tony est dans l'immobilier depuis 2019 ». Retirés du code le 29/12 ; seule sa page `/qui-sommes-nous` explique les 250 biens.
 6. **Cannibalisation** — traitée le 07/12 (`9ce4c55`, voir entrée), textes des liens internes alignés le 15/12.
    Search Console 15/11 → 12/12 : « gestion locative » = `/faire-gerer` 106 impr. pos. 38,6 vs `/gestion-locative` 92 impr.
    pos. 74,1 (23 jours sur 28 AVANT le correctif) ; 29/11 → 26/12 : 155 impr. pos. 41,8 vs 141 pos. 75,2 (8 jours sur 28 avant). **Juger le lundi 11/01** (28 jours pleins) : si `/faire-gerer` passe toujours
@@ -130,6 +130,14 @@ Yanis (voir entrée du jour).
 ---
 
 ## Chantiers faits (14 derniers jours)
+
+- **2026-12-29 (session de Yanis, demandes WhatsApp de Tony)** — Ne rien défaire. « 7 ans » / 250 / 300 / 40 M€ retirés (`/equipe`,
+  `/agence-immobiliere-villeurbanne`, `/recrutement`, 1 article, llms.txt, section « Qui sommes-nous », valeurs par défaut de l'éditeur).
+  **Annonces** : la base devient la source de vérité ; les biens historiques s'importent seuls à la 1re ouverture de `/admin/annonces`, liens gardés.
+  Garage à louer Bonnevay retiré (301 → `/annonces`), studio Tolstoï « Sous compromis ». Formulaire : bouton « Enregistrer les modifications »
+  (avant, modifier une annonce publiée la dépubliait), lien figé après la 1re publication. **Sitemap** rendu à la demande : il restait figé au dernier
+  déploiement (2 annonces et 2 pages de Tony absentes). **Cache** : les fiches étaient gardées 7 jours par le navigateur → photos seulement.
+  **Pages de Tony** : `/qui-sommes-nous` et `/agence-immobiliere-decines-charpieu` en pied de page et dans llms.txt ; marque en double retirée du title.
 
 - **2026-12-29 (mardi)** — MESURE seulement, aucun code (rien de libre ni de cassé). Client : rien (58 URL en 200, aucun noindex, aucune page de l'éditeur
   hors accueil, accueil = `DEFAULT_TITLE`). Aucun commit depuis le 28/12 hors journal GEO. GEO-SUIVI du 28/12 : aucune page recommandée.

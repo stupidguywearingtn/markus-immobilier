@@ -112,7 +112,7 @@ export default function AgenceVilleurbannePage() {
           </DrawOnScroll>
         }
         updated={UPDATED}
-        intro="Markus Immobilier est une agence immobilière indépendante installée à Villeurbanne depuis 7 ans, au 87 rue Édouard Vaillant. Plus de 250 biens accompagnés, 300 clients, 40 M€ de projets menés depuis ce secteur. Cette page répond aux questions qu'on nous pose le plus souvent avant de choisir une agence : ce que ça coûte, ce que ça couvre, et à quels prix se vendent réellement les biens du quartier."
+        intro="Markus Immobilier est une agence immobilière indépendante installée à Villeurbanne, au 87 rue Édouard Vaillant. Cette page répond aux questions qu'on nous pose le plus souvent avant de choisir une agence : ce que ça coûte, ce que ça couvre, et à quels prix se vendent réellement les biens du quartier."
         sections={[
           {
             eyebrow: "Honoraires",
@@ -273,7 +273,7 @@ export default function AgenceVilleurbannePage() {
                 Une agence indépendante fixe elle-même son barème et ses méthodes,
                 sans redevance ni process imposés par un siège — et vous parlez
                 directement à la personne qui décide. Markus Immobilier est
-                indépendante depuis 7 ans : deux interlocuteurs,{" "}
+                indépendante : deux interlocuteurs,{" "}
                 <Link href="/equipe" className={A}>
                   Tony et David Pistilli
                 </Link>

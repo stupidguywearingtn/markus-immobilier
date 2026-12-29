@@ -4,7 +4,6 @@ import { JsonLd, breadcrumbLd } from "@/components/seo/json-ld";
 import { Eyebrow } from "@/components/ui/eyebrow";
 import { Reveal } from "@/components/reveal";
 import { Button, ArrowRight } from "@/components/ui/button";
-import { Counter } from "@/components/ui/counter";
 import { PageHero } from "@/components/layout/page-hero";
 import { ApplicationForm } from "@/components/forms/application-form";
 import { ExcellenceIllust } from "@/components/illustrations/excellence";
@@ -133,16 +132,6 @@ export default function RecrutementPage() {
             </p>
           </Reveal>
 
-          {/* Stats — alignées sur la home (components/home/about.tsx) */}
-          <Reveal>
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-6 max-md:gap-4 mb-16 max-md:mb-10 bg-gris rounded-[20px] p-10 max-md:p-7">
-              <Stat target={7} suffix="" label="Ans d'expérience" />
-              <Stat target={250} suffix="+" label="Biens accompagnés" />
-              <Stat target={40} suffix="M€" label="de projets" />
-              <Stat target={300} suffix="+" label="Clients accompagnés" />
-            </div>
-          </Reveal>
-
           {/* Atouts grid */}
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 max-md:gap-5">
             {ATOUTS.map((a, i) => (
@@ -266,19 +255,6 @@ export default function RecrutementPage() {
         </div>
       </section>
     </>
-  );
-}
-
-function Stat({ target, suffix, label }: { target: number; suffix: string; label: string }) {
-  return (
-    <div className="text-center">
-      <div className="font-extrabold text-anthracite leading-none text-[clamp(28px,3.4vw,40px)]">
-        <Counter target={target} suffix={suffix} />
-      </div>
-      <div className="text-[11px] uppercase tracking-[0.1em] text-[#7a817f] mt-2.5 font-semibold">
-        {label}
-      </div>
-    </div>
   );
 }
 

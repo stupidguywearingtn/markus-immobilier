@@ -7,7 +7,7 @@ export const RESERVED_SLUGS = new Set([
   "acheter", "admin", "annonces", "api", "blog", "confidentialite", "contact", "cookies",
   "equipe", "espace-client", "estimation", "estimation-immobiliere-lyon",
   "estimation-immobiliere-villeurbanne", "faire-gerer", "gestion-locative", "honoraires",
-  "mentions-legales", "radar", "recrutement", "signin", "vendre",
+  "mentions-legales", "radar", "recrutement", "signin", "vendre", "vendre-meyzieu",
   "agence-immobiliere-villeurbanne", "agence-immobiliere-gratte-ciel",
   "agence-immobiliere-charpennes", "agence-immobiliere-cusset",
   "sitemap.xml", "robots.txt", "llms.txt", "manifest.webmanifest", "opengraph-image",

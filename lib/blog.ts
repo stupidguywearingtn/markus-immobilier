@@ -1802,7 +1802,7 @@ export const ARTICLES: Article[] = [
 
       { type: "h2", text: "Que voit un conseiller qu'un outil ne voit pas ?" },
       { type: "p", text: "Un conseiller qui se déplace constate ce qui ne figure dans aucun fichier : la lumière réelle à l'heure de la visite, le bruit de la rue, l'état des parties communes, les travaux votés en assemblée, la qualité d'une rénovation. Il connaît aussi les biens comparables réellement vendus dans le secteur, et pas seulement les prix affichés dans les annonces." },
-      { type: "p", text: "C'est l'étape qui transforme une fourchette en prix de mise en vente. Chez Markus Immobilier, elle s'appuie sur 7 ans d'expérience sur ce marché et plus de 250 biens accompagnés depuis Villeurbanne. Les conseillers qui assurent ces visites sont présentés sur [notre équipe](/equipe), avec leur poste, leur e-mail et leur ligne directe." },
+      { type: "p", text: "C'est l'étape qui transforme une fourchette en prix de mise en vente. Les conseillers de Markus Immobilier qui assurent ces visites sont présentés sur [notre équipe](/equipe), avec leur poste, leur e-mail et leur ligne directe." },
 
       { type: "h2", text: "Faut-il faire les deux, et dans quel ordre ?" },
       { type: "p", text: "Commencez par l'estimation en ligne, puis faites-la confirmer sur place. L'outil donne une fourchette chiffrée en moins de deux minutes et évite de partir d'une idée fausse ; la visite resserre cette fourchette en un prix. L'ordre inverse vous prive du repère qui permet de vérifier ce qu'on vous annonce." },

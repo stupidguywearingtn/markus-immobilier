@@ -15,6 +15,9 @@ export const revalidate = 60;
 
 type Props = { params: Promise<{ slug: string }> };
 
+/** Le layout ajoute déjà « · Markus Immobilier » : on retire celui saisi à la main. */
+const sansMarque = (t: string) => t.replace(/\s*[·|–—-]\s*Markus Immobilier\s*$/i, "").trim() || t;
+
 async function load(slug: string) {
   if (RESERVED_SLUGS.has(slug) || !/^[a-z0-9-]+$/.test(slug)) return null;
   return getPublishedPage(slug);
@@ -26,7 +29,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!page) return {};
   const seo = rootSeo(page.data);
   return {
-    title: seo.title ?? page.titre,
+    title: sansMarque(seo.title ?? page.titre),
     description: seo.description,
     alternates: { canonical: `/${slug}` },
     ...(seo.noindex ? { robots: { index: false, follow: true } } : {}),

@@ -65,7 +65,7 @@ export function ListingDetail({
     description: l.seo.description,
     url: `${BASE}/annonces/${l.slug}`,
     datePosted: l.publishedAt,
-    image: l.photos.map((p) => `${BASE}${p.src}`),
+    image: l.photos.map((p) => (p.src.startsWith("http") ? p.src : `${BASE}${p.src}`)),
     mainEntity: {
       "@type": ACCOMMODATION_TYPE[l.type],
       name: l.titre,
@@ -129,7 +129,9 @@ export function ListingDetail({
         : { businessFunction: "http://purl.org/goodrelations/v1#Sell" }),
       availability: dispo
         ? "https://schema.org/InStock"
-        : "https://schema.org/SoldOut",
+        : l.statut === "compromis"
+          ? "https://schema.org/Reserved"
+          : "https://schema.org/SoldOut",
       url: `${BASE}/annonces/${l.slug}`,
       seller: {
         "@type": "RealEstateAgent",
