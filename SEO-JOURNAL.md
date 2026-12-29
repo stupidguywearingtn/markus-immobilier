@@ -18,7 +18,7 @@
 
 ---
 
-## TOP 10 BACKLOG (priorisé, mis à jour le 2026-12-28 — rien de neuf : actions Tony du 21/12 redemandées le 28/12)
+## TOP 10 BACKLOG (priorisé, mis à jour le 2026-12-29 — relevés réels du 28/12 ajoutés au n°6 et n°7 ; actions Tony du 21/12 redemandées le 28/12)
 
 **Hors-site d'abord** (c'est là que Markus perd : 0/10 sur les questions posées aux
 IA, 11 runs GEO de suite — voir `GEO-SUIVI.md`). Ces actions viennent de Tony ou
@@ -54,7 +54,7 @@ le 07/12.
    on ne touche pas. Textes prêts à coller pour Tony dans le document du 07/12.
 6. **Cannibalisation** — traitée le 07/12 (`9ce4c55`, voir entrée), textes des liens internes alignés le 15/12.
    Search Console 15/11 → 12/12 : « gestion locative » = `/faire-gerer` 106 impr. pos. 38,6 vs `/gestion-locative` 92 impr.
-   pos. 74,1 (23 jours sur 28 AVANT le correctif). **Juger le lundi 11/01** (28 jours pleins) : si `/faire-gerer` passe toujours
+   pos. 74,1 (23 jours sur 28 AVANT le correctif) ; 29/11 → 26/12 : 155 impr. pos. 41,8 vs 141 pos. 75,2 (8 jours sur 28 avant). **Juger le lundi 11/01** (28 jours pleins) : si `/faire-gerer` passe toujours
    devant, proposer la fusion à Yanis (c'est lui qui décide : arbitrage du 07/12). À surveiller dans la
    Search Console (tâche hebdo du lundi) : `/gestion-locative`, `/faire-gerer`,
    `/acheter`, `/estimation` ne doivent plus partager leurs requêtes. « frais d'agence
@@ -65,7 +65,7 @@ le 07/12.
    **07/02/2027** ; `/estimation` H1 ✅ fait le 13/12 (prochaine retouche ≥ 13/03/2027) ; `/agence-immobiliere-charpennes` title 70 car. → libre le
    **02/01/2027** ; `/agence-immobiliere-gratte-ciel` title 64 car. → libre le
    **04/02/2027** ; `/equipe` H1 ✅ fait le 12/12 ; `/blog/faire-offre-achat` title 91 car. (178 impr., pos. 8,
-   0 clic au 21/12 : meilleure occasion de clics du site) → libre le **21/02/2027** ; `/agence-immobiliere-cusset`
+   0 clic au 21/12, 254 impr. pos. 8,5 et 1 clic au 28/12 : meilleure occasion de clics du site) → libre le **21/02/2027** ; `/agence-immobiliere-cusset`
    (lastmod 08/10) libre le **06/01/2027** : l'accueil lui prend « cusset » (google.fr 8e le 21/12) — liens de
    pied de page ajoutés le 22/12, juger le 04/01 avant de toucher la page.
 8. **Loyer de référence mal libellé** (chantier n°1 du site depuis le 03/12) —
@@ -130,6 +130,16 @@ Yanis (voir entrée du jour).
 ---
 
 ## Chantiers faits (14 derniers jours)
+
+- **2026-12-29 (mardi)** — MESURE seulement, aucun code (rien de libre ni de cassé). Client : rien (58 URL en 200, aucun noindex, aucune page de l'éditeur
+  hors accueil, accueil = `DEFAULT_TITLE`). Aucun commit depuis le 28/12 hors journal GEO. GEO-SUIVI du 28/12 : aucune page recommandée.
+  **Relevés réels du 28/12 repris des emails** dans `docs/positions.csv` : google.fr Cusset 8e → **7e (toujours l'ACCUEIL)**, les 9 autres >10 ;
+  Search Console 41 clics (67), 1 830 impr. (+74 %), pos. 26,2 (16,6) ; « agence immobilière villeurbanne » 135 impr. pos. 36,3 ; `/agence-immobiliere-villeurbanne`
+  pos. 16,8 → 36 ; `/blog/faire-offre-achat` 254 impr. pos. 8,5, 1 clic ; 41 pages indexées, 19 « explorées non indexées » (liste non fournie).
+  **NON fait** (actions proposées par le relevé) : fusion `/faire-gerer` + `/gestion-locative` (décision de Yanis, à juger le 11/01 : 155 impr. pos. 41,8 vs 141
+  pos. 75,2, période à moitié avant le correctif du 07/12) ; title `faire-offre-achat` (90 jours → 21/02) ; accueil vs page agence : l'accueil est une page de
+  l'éditeur (Tony) et ne cible pas la requête dans son texte — c'est la marque qui la porte, pas un défaut corrigeable côté code ; page Cusset (existe déjà, juger le 04/01).
+  Pas d'email (rien de nouveau pour Tony depuis lundi).
 
 - **2026-12-28 (lundi)** — NON-CONTENU, priorité 1 (mesure + email + archivage). Client : rien (58 URL en 200, aucun noindex, aucune page de
   l'éditeur, accueil = `DEFAULT_TITLE`). Aucun commit depuis le 24/12 hors journal GEO. GEO-SUIVI du 24/12 : aucune page recommandée.
