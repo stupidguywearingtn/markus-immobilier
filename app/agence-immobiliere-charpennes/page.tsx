@@ -59,7 +59,7 @@ const PRIX_AFFICHE_INVEST = 5120;
 const ECART_INVEST = Math.round((PRIX_AFFICHE_INVEST / Q.median - 1) * 100);
 
 export const metadata: Metadata = {
-  title: "Agence immobilière Charpennes (Villeurbanne) — prix et rendement réels",
+  title: "Agence immobilière Charpennes (Villeurbanne) : prix réels",
   description: `Prix médian à Charpennes – Tonkin : ${fmtM2(Q.median)} sur les ${Q.n} ventes d'appartements de 2025 (base DVF), ${fmtPct(Q.vs2022)} depuis 2022. Markus Immobilier : estimation gratuite, vente, location et gestion locative.`,
   alternates: { canonical: "/agence-immobiliere-charpennes" },
   ...shareMeta({

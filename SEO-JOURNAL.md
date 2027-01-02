@@ -62,8 +62,8 @@ le 07/12.
    (barème > 500 000 € corrigé sur cette page le même jour).
 7. **Titles / H1 bloqués par la règle des 90 jours** (ne pas toucher avant) :
    `/vendre` H1 slogan « Vendre, et savoir ce qu'il reste. » → libre le
-   **07/02/2027** ; `/estimation` H1 ✅ fait le 13/12 (prochaine retouche ≥ 13/03/2027) ; `/agence-immobiliere-charpennes` title 70 car. → libre le
-   **02/01/2027** ; `/agence-immobiliere-gratte-ciel` title 64 car. → libre le
+   **07/02/2027** ; `/estimation` H1 ✅ fait le 13/12 (prochaine retouche ≥ 13/03/2027) ; `/agence-immobiliere-charpennes` title ✅ fait le 02/01
+   (70 → 57 car., prochaine retouche ≥ 02/04/2027) ; `/agence-immobiliere-gratte-ciel` title 64 car. → libre le
    **04/02/2027** ; `/equipe` H1 ✅ fait le 12/12 ; `/blog/faire-offre-achat` title 91 car. (178 impr., pos. 8,
    0 clic au 21/12, 254 impr. pos. 8,5 et 1 clic au 28/12 : meilleure occasion de clics du site) → libre le **21/02/2027** ; `/agence-immobiliere-cusset`
    (lastmod 08/10) libre le **06/01/2027** : l'accueil lui prend « cusset » (google.fr 8e le 21/12) — liens de
@@ -130,6 +130,16 @@ Yanis (voir entrée du jour).
 ---
 
 ## Chantiers faits (14 derniers jours)
+
+- **2027-01-02 (samedi)** — NON-CONTENU, priorité 2 (title libéré ce jour). Pas de run du 30/12 au 01/01. Client : rien de neuf depuis la session
+  de Yanis du 29/12 (61 URL ; éditeur = `/qui-sommes-nous` et `/agence-immobiliere-decines-charpieu`, lastmod 29/12 16h, avant ce commit ; 200, pas de
+  noindex, chiffres sourcés DVF, accueil = `DEFAULT_TITLE`). GEO-SUIVI du 31/12 : aucune page recommandée.
+  **`/agence-immobiliere-charpennes`** : title « … (Villeurbanne) — prix et rendement réels » (70) → « … (Villeurbanne) : prix réels » (57).
+  Retiré du title : « rendement », au-delà de la limite de 60 (reste dans le texte et la FAQ). H1, texte, FAQ, JSON-LD intacts. SERP « extended » :
+  occupée par l'homonyme « Agence Charpennes Rolin Bainson » (annuaires) → garder la requête exacte en tête.
+  **À vérifier (email Yanis)** : title de `/qui-sommes-nous` (page de Tony) = « Qui sommes-nous : agence immobilière à Villeurbanne » → vise la requête
+  de `/agence-immobiliere-villeurbanne` (arbitrage du 29/10, pos. SC 16,8 → 36). Pas corrigé (page de l'éditeur).
+  **NON fait** : Cusset (juger le 04/01) ; pas d'email « 3 actions » (samedi).
 
 - **2026-12-29 (session de Yanis, demandes WhatsApp de Tony)** — Ne rien défaire. « 7 ans » / 250 / 300 / 40 M€ retirés (`/equipe`,
   `/agence-immobiliere-villeurbanne`, `/recrutement`, 1 article, llms.txt, section « Qui sommes-nous », valeurs par défaut de l'éditeur).
